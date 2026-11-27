@@ -2,18 +2,22 @@ import tempfile
 import unittest
 from gzip import compress
 from io import BytesIO
+import json
 from pathlib import Path
 from struct import pack, pack_into
+from subprocess import CompletedProcess
 from unittest.mock import patch
 from zipfile import ZipFile
 
 from libarchive import file_writer
 
+from gamedb.explorer.soundtrack_audio import flac_formats
 from gamedb.vgm.amiga import AMIGA_CD32
 from gamedb.vgm.archives import open_vgm_location
 from gamedb.vgm.importer import resolve
-from gamedb.vgm.inventory import C64, GB, GBC, PLAYSTATION, PSF_COLLECTION, SNES, ST, Soundtrack, identify, scan
+from gamedb.vgm.inventory import C64, GB, GBC, PLAYSTATION, PSF_COLLECTION, SNES, ST, Soundtrack, _music_suffixes, identify, scan
 from gamedb.vgm.matching import TitleIndex, match_sid, psf_album, reviewed_titles, sid_claim
+from gamedb.vgm.stream_formats import vgmstream_formats
 from gamedb.vgm.tags import add_track_tags, read_tags, stream_tags
 
 
@@ -31,6 +35,32 @@ def stored_lha_member(name, contents):
 
 
 class InventoryTests(unittest.TestCase):
+    def test_decoder_formats_are_shared_by_archive_inventory_and_playback(self):
+        info = {"extensions": {"vgm": ["VSV", "svag", "spc", "txth"], "common": ["mp+", "mp3"]}}
+        vgmstream_formats.cache_clear()
+        _music_suffixes.cache_clear()
+        self.addCleanup(vgmstream_formats.cache_clear)
+        self.addCleanup(_music_suffixes.cache_clear)
+        with patch("gamedb.vgm.stream_formats.which", return_value="/test/vgmstream-cli"), patch(
+            "gamedb.vgm.stream_formats.subprocess.run",
+            return_value=CompletedProcess([], 1, stdout=json.dumps(info).encode()),
+        ) as probe, tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive = root / "JoshW/psf2/e/Example (2004-01-01)(Studio)[PS2].7z"
+            archive.parent.mkdir(parents=True)
+            with file_writer(str(archive), "7zip") as stream:
+                for name in ("Opening.vsv", "Stage.svag", "Credits.mp+", "Stage.txth"):
+                    stream.add_file_from_memory(name, 4, b"data")
+
+            album, = scan(root)
+            self.assertEqual({asset["format"] for asset in album.assets if asset["kind"] == "track"},
+                             {"vsv", "svag", "mp+"})
+            self.assertEqual({asset["format"] for asset in album.assets if asset["kind"] == "support"}, {"txth"})
+            formats = flac_formats()
+            self.assertTrue({"vsv", "svag", "mp+", "spc", "mp3"}.issubset(formats))
+            self.assertNotIn("txth", formats)
+            probe.assert_called_once_with(["/test/vgmstream-cli", "-V"], capture_output=True, timeout=5)
+
     def test_playstation_7zip_album_indexes_psf_tracks_and_dependencies(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

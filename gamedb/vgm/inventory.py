@@ -3,6 +3,7 @@
 import os
 import re
 from dataclasses import dataclass, field
+from functools import cache
 from hashlib import sha256
 from pathlib import Path, PurePosixPath
 from stat import S_ISREG
@@ -15,6 +16,7 @@ from gamedb.launchbox.matching import literal_title_key
 from .amiga import AMIGA, AMIGA_CD32, AMIGA_CDTV, apply_game_notes, archived_game_alias, module_format
 from .archives import members as archive_members, safe_member
 from .joshw import COLLECTION as JOSHW_COLLECTION, PSF_COLLECTION, platform as joshw_platform, soundtrack_name
+from .stream_formats import STREAM_RECIPES, vgmstream_formats
 
 NES = ("Nintendo", "Nintendo Entertainment System")
 GB = ("Nintendo", "Game Boy")
@@ -57,7 +59,9 @@ SET_FOLDERS = {
 }
 ARCHIVES = {".zip", ".rar", ".7z", ".rsn", ".vgm7z", ".lha", ".iso", ".d64", ".d71", ".d81", ".dfi"}
 BROWSER_AUDIO = {".mp3", ".flac", ".ogg", ".opus", ".wav", ".m4a", ".aac"}
-DEPENDENCIES = {".psflib", ".psf2lib", ".snsflib", ".m3u", ".m3u8", ".cue", ".wd", ".wi", ".sep", ".seb"}
+DEPENDENCIES = {".psflib", ".psf2lib", ".snsflib", ".m3u", ".m3u8", ".cue", ".wd", ".wi", ".sep", ".seb"} | {
+    f".{format_name}" for format_name in STREAM_RECIPES
+}
 HANDHELD_STREAMS = {".at9", ".bcstm", ".bcwav", ".bfstm", ".bfwav", ".xvag"}
 PS2_STREAMS = {
     ".asf", ".fsb", ".int", ".joe", ".lasf", ".mic", ".mp2", ".mss", ".npsf",
@@ -241,11 +245,16 @@ def packed_tracks(root, asset, *, amiga=False, formats=None):
         yield track
 
 
+@cache
+def _music_suffixes():
+    return SUFFIXES | {f".{format_name}" for format_name in vgmstream_formats()}
+
+
 def tracks_for_set(root, album):
     assets = album.assets
     if album.collection != JOSHW_COLLECTION and any(asset["kind"] == "track" for asset in assets):
         return
-    formats = SUFFIXES - ARCHIVES
+    formats = _music_suffixes() - ARCHIVES
     if album.collection == JOSHW_COLLECTION:
         formats = formats | JOSHW_TRACKS | JOSHW_LIBRARIES | {".txt"}
         if album.system == PS2:
@@ -286,6 +295,7 @@ def scan(root: Path, *, subdirectory: Path | None = None, source_paths: set[str]
         raise error
 
     sets = {}
+    suffixes = _music_suffixes()
     for directory, directories, files in os.walk(source, onerror=fail):
         directories[:] = sorted(n for n in directories if not n.startswith((".", "@")))
         for name in sorted(files):
@@ -298,7 +308,7 @@ def scan(root: Path, *, subdirectory: Path | None = None, source_paths: set[str]
             joshw = relative.parts[0] == JOSHW_COLLECTION
             if name.startswith(".") or (name.startswith("@") and not joshw):
                 continue
-            if suffix not in SUFFIXES and not is_note and not (joshw and suffix in JOSHW_TRACKS):
+            if suffix not in suffixes and not is_note and not (joshw and suffix in JOSHW_TRACKS):
                 continue
             stat = path.lstat()
             if not S_ISREG(stat.st_mode):

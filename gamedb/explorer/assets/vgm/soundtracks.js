@@ -38,6 +38,7 @@ soundtrackTemplate.innerHTML = `
 `;
 
 const browserMusicFormats = new Set(["aac", "flac", "m4a", "mp3", "ogg", "opus", "wav"]);
+const preferStreamConversion = new Set(["adx", "genh", "hps", "xa"]);
 const trackOrder = new Intl.Collator(undefined, {numeric: true, sensitivity: "base"});
 let activeSoundtrack;
 let soundtrackVolume = 1;
@@ -310,6 +311,21 @@ function renderSoundtracks(container, soundtracks, {compact = false} = {}) {
     error = "";
     phase = "loading";
     volume.value = soundtrackVolume;
+    const {asset} = selected;
+    const canEmulate = canPlayVgm(asset);
+    const playDirect = () => startBrowserMusic(asset, callbacks);
+    const emulate = () => startVgmPlayback(asset, libraries, callbacks);
+    const convert = asset.playbackUrl
+      ? () => startBrowserMusic({...asset, url: asset.playbackUrl}, callbacks)
+      : null;
+    let primary = emulate;
+    let fallback = convert;
+    if (asset.playable) {
+      primary = playDirect;
+    } else if (convert && (!canEmulate || preferStreamConversion.has(asset.format))) {
+      primary = convert;
+      fallback = canEmulate ? emulate : null;
+    }
     const callbacks = {
       volume: soundtrackVolume,
       subsong: selected.playlistSong || subtune,
@@ -325,6 +341,18 @@ function renderSoundtracks(container, soundtracks, {compact = false} = {}) {
       },
       ended(message) {
         if (request !== revision) return;
+        if (message && !ready && fallback) {
+          const retry = fallback;
+          fallback = null;
+          transport?.stop();
+          try {
+            transport = retry();
+            if (phase === "paused") transport.pause();
+            return;
+          } catch {
+            message = "The playback engine could not start.";
+          }
+        }
         const following = message || phase === "paused" ? null : neighbor(1);
         stop();
         if (following) selectTrack(following.track, following.tune, true);
@@ -335,13 +363,10 @@ function renderSoundtracks(container, soundtracks, {compact = false} = {}) {
       },
     };
 
+    activeSoundtrack = {root, stop};
+    clock = setInterval(updateTimeline, 200);
     try {
-      const {asset} = selected;
-      transport = asset.playable || asset.playbackUrl
-        ? startBrowserMusic({...asset, url: asset.playbackUrl || asset.url}, callbacks)
-        : startVgmPlayback(asset, libraries, callbacks);
-      activeSoundtrack = {root, stop};
-      clock = setInterval(updateTimeline, 200);
+      transport = primary();
     } catch {
       callbacks.ended("The playback engine could not start.");
     }
