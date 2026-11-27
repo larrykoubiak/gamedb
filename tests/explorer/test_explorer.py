@@ -9,6 +9,7 @@ from gamedb.explorer.server import (
     _corrections_enabled,
     _database_error,
     _load_project_environment,
+    _library_home,
     _resolve_explorer_port,
     _resolve_media_path,
     _resolve_rom_path,
@@ -27,6 +28,26 @@ from gamedb.explorer.repository import (
 
 
 class ExplorerTests(unittest.TestCase):
+    def test_home_requires_local_retail_games_or_an_available_archive_fallback(self):
+        template = b"""
+            <a class="catalog-card" href="/catalog/gba">GBA</a>
+            <a class="catalog-card" href="/catalog/3ds">3DS</a>
+            <a class="catalog-card" href="/catalog/psvita" data-archive="/archive?system=vita">Vita</a>
+            <a class="catalog-card" href="/catalog/lynx" data-archive="/archive?system=lynx">Lynx</a>
+            <a class="catalog-card" href="/catalog/gamate" data-archive="/archive?system=gamate">Gamate</a>
+        """
+        repository = Mock()
+        repository.published_retail_platforms.return_value = ["gba", "3ds", "psvita"]
+        repository.locally_backed_retail_platforms.return_value = ["gba", "3ds"]
+        repository.systems.return_value = [
+            {"key": "lynx", "gameCount": 10}, {"key": "vita", "gameCount": 6},
+        ]
+        html = _library_home(template, repository)
+        for slug in ("gba", "3ds", "lynx"):
+            self.assertIn(f'href="/catalog/{slug}"'.encode(), html)
+        for slug in ("psvita", "gamate"):
+            self.assertNotIn(f'href="/catalog/{slug}"'.encode(), html)
+
     def test_sql_templates_do_not_reinterpret_tokens_in_bound_literals(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "query.sql"

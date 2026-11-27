@@ -15,6 +15,7 @@ import subprocess
 import threading
 from urllib.parse import parse_qs, quote, unquote, urlparse
 
+from bs4 import BeautifulSoup
 from sqlalchemy.exc import SQLAlchemyError
 
 from gamedb.arcade.bundle import prepare_manifest, public_manifest, write_bundle
@@ -89,6 +90,25 @@ VGM_STATIC_TYPES = {
     SNDH_DECODER_PREFIX + "ym2149_wasm_bg.wasm": "application/wasm",
     SNDH_DECODER_PREFIX + "LICENSE.txt": "text/plain; charset=utf-8",
 }
+
+
+def _library_home(body, repository):
+    published = set(repository.published_retail_platforms())
+    backed = set(repository.locally_backed_retail_platforms(published))
+    archive_keys = None
+    page = BeautifulSoup(body, "html.parser")
+    for card in page.select(".catalog-card[href]"):
+        platform = card.get("data-catalog") or card["href"].rsplit("/", 1)[-1]
+        if platform in backed:
+            continue
+        archive = card.get("data-archive", "").removeprefix("/archive?system=")
+        if platform not in published and archive:
+            if archive_keys is None:
+                archive_keys = {system["key"] for system in repository.systems() if system["gameCount"] > 0}
+            if archive in archive_keys:
+                continue
+        card.decompose()
+    return page.encode("utf-8")
 
 
 def _metadata_filters(query):
@@ -657,6 +677,8 @@ class ExplorerHandler(BaseHTTPRequestHandler):
 
     def _asset_response(self, name, content_type, cache_control="no-store"):
         body = (ASSET_DIRECTORY / name).read_bytes()
+        if name == "index.html":
+            body = _library_home(body, self.server.repository)
         self.send_response(HTTPStatus.OK)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))

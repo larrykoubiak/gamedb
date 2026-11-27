@@ -356,6 +356,33 @@ class CatalogRepository:
             WHERE to_regclass(relation) IS NOT NULL
         """)
 
+    def locally_backed_retail_platforms(self, published):
+        """Find published catalogs with an original match or a reviewed local variant."""
+        tables = [(platform, retail_tables(platform)[0]) for platform in sorted(published)]
+        if not tables:
+            return []
+        revisions = " UNION ALL ".join(
+            f"SELECT {quote_sql_text(platform)} AS platform, published_at FROM {table} WHERE singleton"
+            for platform, table in tables
+        )
+        revision = self._read_listing(f"""
+            SELECT coalesce(jsonb_object_agg(platform, published_at), '{{}}'::jsonb)
+            FROM ({revisions}) AS snapshots
+        """)
+        available = " UNION ALL ".join(
+            f"""SELECT {quote_sql_text(platform)} AS platform FROM {table}
+                WHERE singleton AND (coalesce((payload #>> '{{summary,gamesWithMatches}}')::integer, 0) > 0
+                    OR coalesce((payload #>> '{{summary,prepatchedVariants}}')::integer, 0) > 0)"""
+            for platform, table in tables
+        )
+        return self.listing_cache.get_or_load(
+            "local-retail\n" + json.dumps(revision, sort_keys=True),
+            lambda: self._read_listing(f"""
+                SELECT coalesce(jsonb_agg(platform ORDER BY platform), '[]'::jsonb)
+                FROM ({available}) AS catalogs
+            """),
+        )
+
     def retail_has_archive(self, platform, signature):
         if not self.retail_available(platform):
             return False
