@@ -16,7 +16,6 @@ from gamedb.catalog.references import MAME, MAME_RAW, read_index
 from gamedb.catalog.retail_media import add_descriptions_and_art
 from gamedb.catalog.soundtracks import add_soundtracks
 from gamedb.config import PROJECT_ROOT
-from gamedb.database import create_database_engine
 
 
 SYSTEM = ("Nintendo", "Nintendo Entertainment System")
@@ -104,35 +103,27 @@ def seed_nes(html_path=None, report=None, *, publish_catalog=False, sources=None
     catalog["enrichmentSources"] = [{"url": source.url, "sha256": source.digest}
                                     for source in (*indexes.values(), *manual_sources)]
     hardware = list(cartridge_records(indexes["mame-nes.xml"].content))
-    engine = create_database_engine()
-    try:
-        with engine.connect().execution_options(isolation_level="REPEATABLE READ") as connection, connection.begin():
-            if publish_catalog:
-                connection.exec_driver_sql("SELECT pg_advisory_xact_lock(hashtext('gamedb.nes-retail'))")
-            else:
-                connection.exec_driver_sql("SET TRANSACTION READ ONLY")
-            archives = retail.read_archives(connection, *SYSTEM, verified)
-            roms = list(connection.execute(VERIFIED_ROM_SQL, {"signatures": [archive["signature"] for archive in archives]}))
-            banks = ines_fingerprints(directory / "rom-fingerprints.json", roms)
-            fingerprints = {rom.signature: (bank["prg"], bank["chr"]) for rom in roms
-                            if (bank := banks.get(rom.sha1)) is not None}
-            retail.match_archives(catalog, archives, aliases, verified)
-            related = list(retail.cartridge_group_matches(catalog, archives, fingerprints, hardware))
-            retail.match_archives(catalog, archives, aliases, [*verified, *related])
-            add_cartridge_details(catalog, fingerprints, hardware)
-            add_descriptions_and_art(connection, catalog, indexes, reference, platforms={SYSTEM[1]},
-                                     thumbnails=THUMBNAILS, thumbnail_key="nes")
-            add_manuals(catalog, manuals, aliases)
-            catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog)
-            catalog["summary"]["soundtracks"] = add_soundtracks(
-                connection, catalog, platform=SYSTEM, secondary_platform=None, formats=("nsf", "nsfe", "vgm", "vgz"),
-                aliases=[{"edition": alias["edition"], "title": alias["archiveTitle"]} for alias in aliases],
-            )
-            add_retail_addon(connection, catalog, directory, ADDONS["nes"], retail.ARCHIVE_MARKETS)
-            if publish_catalog:
-                retail.publish(connection, catalog, "nes")
-    finally:
-        engine.dispose()
+    with retail.catalog_transaction("nes" if publish_catalog else None) as connection:
+        archives = retail.read_archives(connection, *SYSTEM, verified)
+        roms = list(connection.execute(VERIFIED_ROM_SQL, {"signatures": [archive["signature"] for archive in archives]}))
+        banks = ines_fingerprints(directory / "rom-fingerprints.json", roms)
+        fingerprints = {rom.signature: (bank["prg"], bank["chr"]) for rom in roms
+                        if (bank := banks.get(rom.sha1)) is not None}
+        retail.match_archives(catalog, archives, aliases, verified)
+        related = list(retail.cartridge_group_matches(catalog, archives, fingerprints, hardware))
+        retail.match_archives(catalog, archives, aliases, [*verified, *related])
+        add_cartridge_details(catalog, fingerprints, hardware)
+        add_descriptions_and_art(connection, catalog, indexes, reference, platforms={SYSTEM[1]},
+                                 thumbnails=THUMBNAILS, thumbnail_key="nes")
+        add_manuals(catalog, manuals, aliases)
+        catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog)
+        catalog["summary"]["soundtracks"] = add_soundtracks(
+            connection, catalog, platform=SYSTEM, secondary_platform=None, formats=("nsf", "nsfe", "vgm", "vgz"),
+            aliases=[{"edition": alias["edition"], "title": alias["archiveTitle"]} for alias in aliases],
+        )
+        add_retail_addon(connection, catalog, directory, ADDONS["nes"], retail.ARCHIVE_MARKETS)
+        if publish_catalog:
+            retail.publish(connection, catalog, "nes")
     if report is not None:
         retail.write_report(report, catalog)
     return {"revision": catalog["source"]["revision"], "published": publish_catalog, **catalog["summary"]}

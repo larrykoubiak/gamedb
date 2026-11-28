@@ -4,7 +4,6 @@ from collections import defaultdict
 import json
 
 from gamedb.config import PROJECT_ROOT
-from gamedb.database import create_database_engine
 from gamedb.vgm.inventory import BROWSER_AUDIO
 
 from . import retail
@@ -100,31 +99,23 @@ def seed_playstation(report=None, *, publish_catalog=False, sources=None):
     catalog["enrichmentSources"] = [{"url": source.url, "sha256": source.digest}
                                     for source in (*checklist, thumbs, *manual_sources)]
 
-    engine = create_database_engine()
-    try:
-        with engine.connect().execution_options(isolation_level="REPEATABLE READ") as connection, connection.begin():
-            if publish_catalog:
-                connection.exec_driver_sql("SELECT pg_advisory_xact_lock(hashtext('gamedb.playstation-retail'))")
-            else:
-                connection.exec_driver_sql("SET TRANSACTION READ ONLY")
-            archives = redump_archives(connection, *SYSTEM, MARKETS["NA"])
-            aliases = match_releases(catalog, archives, reviews)
-            add_descriptions_and_art(connection, catalog, {"thumbs-playstation.json": thumbs}, reference,
-                                     platforms={"Sony Playstation"}, thumbnails=THUMBNAILS, thumbnail_key="playstation")
-            apply_reviewed_artwork(catalog, reviews)
-            add_pressings(catalog, archives, reviews)
-            add_manuals(catalog, manuals, reviews)
-            catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog, MARKETS)
-            catalog["summary"]["soundtracks"] = add_soundtracks(
-                connection, catalog, platform=SYSTEM, secondary_platform=None,
-                formats=sorted(SOUNDTRACK_FORMATS),
-                joshw_archive_bucket="psf",
-                aliases=[{"edition": item["edition"], "title": item["archiveTitle"]} for item in aliases],
-            )
-            if publish_catalog:
-                retail.publish(connection, catalog, "playstation")
-    finally:
-        engine.dispose()
+    with retail.catalog_transaction("playstation" if publish_catalog else None) as connection:
+        archives = redump_archives(connection, *SYSTEM, MARKETS["NA"])
+        aliases = match_releases(catalog, archives, reviews)
+        add_descriptions_and_art(connection, catalog, {"thumbs-playstation.json": thumbs}, reference,
+                                 platforms={"Sony Playstation"}, thumbnails=THUMBNAILS, thumbnail_key="playstation")
+        apply_reviewed_artwork(catalog, reviews)
+        add_pressings(catalog, archives, reviews)
+        add_manuals(catalog, manuals, reviews)
+        catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog, MARKETS)
+        catalog["summary"]["soundtracks"] = add_soundtracks(
+            connection, catalog, platform=SYSTEM, secondary_platform=None,
+            formats=sorted(SOUNDTRACK_FORMATS),
+            joshw_archive_bucket="psf",
+            aliases=[{"edition": item["edition"], "title": item["archiveTitle"]} for item in aliases],
+        )
+        if publish_catalog:
+            retail.publish(connection, catalog, "playstation")
     if report is not None:
         retail.write_report(report, catalog)
     return {"revision": catalog["source"]["revision"], "published": publish_catalog, **catalog["summary"]}

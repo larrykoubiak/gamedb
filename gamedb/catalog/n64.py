@@ -18,7 +18,6 @@ from gamedb.catalog.references import MAME, MAME_RAW, read_index
 from gamedb.catalog.retail_media import add_descriptions_and_art
 from gamedb.catalog.soundtracks import add_soundtracks
 from gamedb.config import PROJECT_ROOT
-from gamedb.database import create_database_engine
 
 
 PLATFORM = "n64"
@@ -142,38 +141,30 @@ def seed_n64(html_path=None, report=None, *, publish_catalog=False, sources=None
     })
     catalog["enrichmentSources"] = [{"url": source.url, "sha256": source.digest} for source in indexes.values()]
     records = list(cartridge_records(indexes[MAME_FILE].content)) if MAME_FILE in indexes else []
-    engine = create_database_engine()
-    try:
-        with engine.connect().execution_options(isolation_level="REPEATABLE READ") as connection, connection.begin():
-            if publish_catalog:
-                connection.exec_driver_sql("SELECT pg_advisory_xact_lock(hashtext('gamedb.n64-retail'))")
-            else:
-                connection.exec_driver_sql("SET TRANSACTION READ ONLY")
-            match_game_paks(connection, catalog, records, reference, directory)
-            add_descriptions_and_art(connection, catalog, indexes, reference, platforms={"Nintendo 64"},
-                                     thumbnails=THUMBNAILS, thumbnail_key=PLATFORM, country_markets=SCAN_MARKETS)
-            add_reviewed_artwork(catalog, reference.get("artwork", ()))
-            warnings.extend(add_manuals(catalog, indexes, reference, directory))
-            catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog, ARCHIVE_MARKETS)
-            catalog["summary"]["mediaTitles"] = dict(Counter(
-                field for game in catalog["games"]
-                for field in ("manuals", "artwork") if any(release.get(field) for release in game["releases"])
-            ))
-            soundtrack_aliases = [*reference.get("soundtrackAliases", ()), *(
-                {"edition": alias["edition"], "title": alias["archiveTitle"]}
-                for alias in reference.get("archiveAliases", ())
-            )]
-            catalog["summary"]["soundtracks"] = add_soundtracks(
-                connection, catalog, platform=SYSTEM, secondary_platform=None, formats=("usf", "miniusf"),
-                aliases=soundtrack_aliases,
-            )
-            if warnings:
-                catalog["summary"]["sourceWarnings"] = warnings
-            add_retail_addon(connection, catalog, directory, ADDONS[PLATFORM], ARCHIVE_MARKETS)
-            if publish_catalog:
-                retail.publish(connection, catalog, PLATFORM)
-    finally:
-        engine.dispose()
+    with retail.catalog_transaction("n64" if publish_catalog else None) as connection:
+        match_game_paks(connection, catalog, records, reference, directory)
+        add_descriptions_and_art(connection, catalog, indexes, reference, platforms={"Nintendo 64"},
+                                 thumbnails=THUMBNAILS, thumbnail_key=PLATFORM, country_markets=SCAN_MARKETS)
+        add_reviewed_artwork(catalog, reference.get("artwork", ()))
+        warnings.extend(add_manuals(catalog, indexes, reference, directory))
+        catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog, ARCHIVE_MARKETS)
+        catalog["summary"]["mediaTitles"] = dict(Counter(
+            field for game in catalog["games"]
+            for field in ("manuals", "artwork") if any(release.get(field) for release in game["releases"])
+        ))
+        soundtrack_aliases = [*reference.get("soundtrackAliases", ()), *(
+            {"edition": alias["edition"], "title": alias["archiveTitle"]}
+            for alias in reference.get("archiveAliases", ())
+        )]
+        catalog["summary"]["soundtracks"] = add_soundtracks(
+            connection, catalog, platform=SYSTEM, secondary_platform=None, formats=("usf", "miniusf"),
+            aliases=soundtrack_aliases,
+        )
+        if warnings:
+            catalog["summary"]["sourceWarnings"] = warnings
+        add_retail_addon(connection, catalog, directory, ADDONS[PLATFORM], ARCHIVE_MARKETS)
+        if publish_catalog:
+            retail.publish(connection, catalog, PLATFORM)
     if report is not None:
         retail.write_report(report, catalog)
     return {"revision": catalog["source"]["revision"], "published": publish_catalog, **catalog["summary"]}

@@ -20,7 +20,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from gamedb.arcade.bundle import prepare_manifest, public_manifest, write_bundle
 from gamedb.catalog.disc_catalog import DISC_ADDON_PARENTS
-from gamedb.catalog.retail import RETAIL_PLATFORMS
+from gamedb.catalog.retail import RETAIL_PLATFORMS, V2_CATALOG_PLATFORMS
 from gamedb.catalog.translations import TRANSLATION_ROOTS
 from gamedb.config import ProjectEnvironment
 from gamedb.database import create_database_engine
@@ -32,7 +32,7 @@ from gamedb.explorer.previews import ArtworkPreviewCache
 from gamedb.explorer.related_media import (
     add_local_manuals, add_local_translations, add_translation_availability, serve as serve_related_media,
     serve_retail_manual, serve_retail_manual_pages, serve_retail_translation, serve_retail_translation_rom, serve_vgm,
-    translation_index_revision,
+    translation_index_revision, translation_roots,
 )
 from gamedb.explorer.repository import CatalogChanged, CatalogRepository, validate_metadata_filters
 from gamedb.launchbox.image_cache import LaunchBoxImageCache, valid_filename
@@ -45,8 +45,9 @@ SYSTEM_TITLES = re.compile(r"/api/systems/([0-9]+)/titles")
 SOFTWARE_RELEASES = re.compile(r"/api/software/([0-9]+)/releases")
 SOFTWARE_VGM = re.compile(r"/api/(?:v1/)?software/([0-9]+)/soundtracks")
 RETAIL_SYSTEM = "(" + "|".join(RETAIL_PLATFORMS) + ")"
-RETAIL_API = re.compile(rf"/api/{RETAIL_SYSTEM}-retail")
-RETAIL_PAGE = re.compile(rf"/catalog/{RETAIL_SYSTEM}")
+V2_CATALOG_SYSTEM = "(" + "|".join(V2_CATALOG_PLATFORMS) + ")"
+RETAIL_API = re.compile(rf"/api/{V2_CATALOG_SYSTEM}-retail")
+RETAIL_PAGE = re.compile(rf"/catalog/{V2_CATALOG_SYSTEM}")
 RETAIL_MANUAL_PATH = rf"{RETAIL_SYSTEM}-manual/([0-9a-f]{{64}})"
 RETAIL_MANUAL = re.compile("/related-media/" + RETAIL_MANUAL_PATH)
 RETAIL_MANUAL_PAGES = re.compile(RETAIL_MANUAL.pattern + r"/pages(?:/([1-9][0-9]{0,8})\.webp)?")
@@ -93,12 +94,15 @@ VGM_STATIC_TYPES = {
 
 
 def _library_home(body, repository):
-    published = set(repository.published_retail_platforms())
+    published = set(repository.published_retail_platforms(catalog_only=True))
     backed = set(repository.locally_backed_retail_platforms(published))
     archive_keys = None
     page = BeautifulSoup(body, "html.parser")
     for card in page.select(".catalog-card[href]"):
         platform = card.get("data-catalog") or card["href"].rsplit("/", 1)[-1]
+        if platform not in V2_CATALOG_PLATFORMS:
+            card.decompose()
+            continue
         if platform in backed:
             continue
         archive = card.get("data-archive", "").removeprefix("/archive?system=")
@@ -340,7 +344,7 @@ class ExplorerHandler(BaseHTTPRequestHandler):
                         catalog.setdefault("soundtracks", []).extend(albums)
                 return self._json_response(catalog)
             if parsed.path == "/api/capabilities":
-                published = set(self.server.repository.published_retail_platforms())
+                published = set(self.server.repository.published_retail_platforms(catalog_only=True))
                 return self._json_response({
                     "softwareCorrections": self.server.corrections_enabled,
                     "vgm": bool(self.server.vgm_root),
@@ -932,13 +936,7 @@ class ExplorerServer(ThreadingHTTPServer):
         self.vgm_root = Path(vgm_root) if vgm_root else None
         self.joshw_audio = JoshwAudioCache(self.preview_cache.root, self.vgm_root)
         self.retail_manual_roots = manual_roots()
-        self.retail_translation_roots = {
-            platform: Path(os.environ.get(f"GAMEDB_{platform.upper()}_TRANSLATION_ROOT") or root)
-            for platform, root in TRANSLATION_ROOTS.items()
-        }
-        for addon, parent in DISC_ADDON_PARENTS.items():
-            if not os.environ.get(f"GAMEDB_{addon.upper()}_TRANSLATION_ROOT"):
-                self.retail_translation_roots[addon] = self.retail_translation_roots[parent] / addon
+        self.retail_translation_roots = translation_roots()
         self.rom_root = Path(os.environ.get("GAMEDB_ROM_ROOT", "/data/roms"))
 
     def server_close(self):

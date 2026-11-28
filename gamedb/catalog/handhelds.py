@@ -9,7 +9,7 @@ from xml.etree import ElementTree
 from sqlalchemy import text
 
 from gamedb.config import PROJECT_ROOT, ProjectEnvironment
-from gamedb.database import create_database_engine
+from gamedb.derive.parser.classifier import LANGUAGES
 from gamedb.launchbox.matching import title_key
 from gamedb.vgm.joshw import HANDHELD_BUCKETS
 
@@ -85,6 +85,15 @@ GAME_WATCH = re.compile(
 WATCH_EDITIONS = re.compile(r"\s+\((?:Silver|Gold|Wide Screen|New Wide Screen|Table Top|Panorama Screen|"
                             r"Multi Screen|[^()]+ version|version [^()]+)\)$")
 
+LANGUAGE_CODE = "(?:" + "|".join(code.capitalize() for code in sorted(LANGUAGES)) + ")"
+LANGUAGE_GROUP = f"{LANGUAGE_CODE}(?:,{LANGUAGE_CODE})*"
+HANDHELD_ARCHIVE_TAGS = {
+    "gba": ("No-Intro", rf"^{LANGUAGE_GROUP}(?:\+{LANGUAGE_GROUP})+$"),
+    "psp": ("Redump", r"^FW[0-9]+\.[0-9]+$"),
+    # Benesse cartridge product codes can appear as untyped DAT tags.
+    **dict.fromkeys(("pocketchallengev2", "pocketchallengew"), (None, r"^[0-9][A-Z]{2}[0-9]{3}[A-Z]{0,3}$")),
+}
+
 LOCAL_RELEASES = text(f"""
     SELECT release.display_title AS title, title.display_title AS "preferredTitle",
            software.id AS "softwareId", {retail.SOFTWARE_KEY_SQL} AS "softwareKey",
@@ -115,7 +124,10 @@ LOCAL_RELEASES = text(f"""
                    SELECT FROM derived.tag_classification tag
                    WHERE tag.archive_name_id = part.source_archive_name_id AND tag.record_index = part.source_record_index
                      AND tag.classification_status <> 'classified'
-                     AND NOT coalesce(tag.value = ANY(:reviewed_tags) OR tag.value ~ :reviewed_serial, false)
+                     AND NOT coalesce(tag.value = ANY(:reviewed_tags) OR (
+                         p.source_collection = coalesce(:tag_collection, p.source_collection)
+                         AND tag.value ~ :tag_pattern
+                     ), false)
                )) AS verified,
                CASE WHEN count(*) = 1 THEN min(files.program) END AS program
         FROM catalog.release_package part
@@ -321,12 +333,12 @@ class HandheldCatalog:
 def _local_games(connection, builder):
     platform = builder.platform
     manufacturer, system, _ = retail.HANDHELD_SYSTEMS[platform]
+    tag_collection, tag_pattern = HANDHELD_ARCHIVE_TAGS.get(platform, (None, None))
     params = {"manufacturer": manufacturer, "system": system, "select_nointro": platform in NO_INTRO_SCOPES,
               "no_intro": list(NO_INTRO_SCOPES.get(platform, ())),
               "tosec": list(TOSEC_SCOPES.get(platform, ())), "independent": platform in DOWNLOAD_PLATFORMS,
               "reviewed_tags": ["Design Cartridges"] if platform == "designmaster" else [],
-              # Benesse cartridge product codes can appear as untyped DAT tags.
-              "reviewed_serial": r"^[0-9][A-Z]{2}[0-9]{3}[A-Z]{0,3}$" if platform.startswith("pocketchallenge") else None}
+              "tag_collection": tag_collection, "tag_pattern": tag_pattern}
     rows = connection.execute(LOCAL_RELEASES, params).mappings()
     software = {}
     for row in rows:
@@ -600,54 +612,46 @@ def seed_handheld(platform, report=None, *, publish_catalog=False, sources=None)
         _source_index(directory, f"thumbs-{platform}.json", url, indexes, warnings)
     read_handheld_sources(platform, directory, indexes, warnings, _source_index)
 
-    engine = create_database_engine()
-    try:
-        with engine.connect().execution_options(isolation_level="REPEATABLE READ") as connection, connection.begin():
-            if publish_catalog:
-                connection.execute(text("SELECT pg_advisory_xact_lock(hashtext(:catalog))"), {"catalog": f"gamedb.{platform}-retail"})
-            else:
-                connection.exec_driver_sql("SET TRANSACTION READ ONLY")
-            _local_games(connection, builder)
-            if mame_index:
-                _mame_games(builder, mame_index, mame, reference.get("mameArtwork", {}),
-                            set(reference.get("retailReview", {}).get("mameRecords", ())))
-            if watch:
-                _game_watch(builder, watch)
-            add_handheld_sources(builder, indexes, reference)
-            launchbox = LAUNCHBOX_PLATFORMS.get(platform)
-            if launchbox:
-                _add_launchbox(connection, builder, launchbox)
-            catalog = builder.payload()
-            apply_handheld_retail_review(catalog, reference)
-            if not catalog["games"]:
-                raise ValueError(f"No documented releases found for {retail.HANDHELD_PLATFORMS[platform]}")
-            catalog["enrichmentSources"] = [{"url": item.url, "sha256": item.digest} for item in indexes.values()]
-            add_descriptions_and_art(connection, catalog, indexes, reference, platforms={launchbox} if launchbox else set(),
-                                     thumbnails=THUMBNAILS, thumbnail_key=platform, country_markets=COUNTRIES,
-                                     include_unmatched=True, known_launchbox=builder.launchbox)
-            add_handheld_manuals(platform, catalog, indexes, reference)
-            if variants := reference.get("prepatchedVariants"):
-                catalog["summary"]["prepatchedVariants"] = add_disc_variants(
-                    connection, catalog, retail.HANDHELD_SYSTEMS[platform][:2], markets,
-                    reviewed=variants, reviewed_only=True,
-                    status="Prepatched UMD image" if platform == "psp" else "Prepatched game archive",
-                )
-            catalog["summary"]["soundtracks"] = add_soundtracks(
-                connection, catalog, platform=retail.HANDHELD_SYSTEMS[platform][:2], secondary_platform=None,
-                formats=TRACK_FORMATS, aliases=reference.get("soundtrackAliases", ()),
-                joshw_archive_bucket=HANDHELD_BUCKETS.get(platform), include_unmatched=True,
+    with retail.catalog_transaction(platform if publish_catalog else None) as connection:
+        _local_games(connection, builder)
+        if mame_index:
+            _mame_games(builder, mame_index, mame, reference.get("mameArtwork", {}),
+                        set(reference.get("retailReview", {}).get("mameRecords", ())))
+        if watch:
+            _game_watch(builder, watch)
+        add_handheld_sources(builder, indexes, reference)
+        launchbox = LAUNCHBOX_PLATFORMS.get(platform)
+        if launchbox:
+            _add_launchbox(connection, builder, launchbox)
+        catalog = builder.payload()
+        apply_handheld_retail_review(catalog, reference)
+        if not catalog["games"]:
+            raise ValueError(f"No documented releases found for {retail.HANDHELD_PLATFORMS[platform]}")
+        catalog["enrichmentSources"] = [{"url": item.url, "sha256": item.digest} for item in indexes.values()]
+        add_descriptions_and_art(connection, catalog, indexes, reference, platforms={launchbox} if launchbox else set(),
+                                 thumbnails=THUMBNAILS, thumbnail_key=platform, country_markets=COUNTRIES,
+                                 include_unmatched=True, known_launchbox=builder.launchbox)
+        add_handheld_manuals(platform, catalog, indexes, reference)
+        if variants := reference.get("prepatchedVariants"):
+            catalog["summary"]["prepatchedVariants"] = add_disc_variants(
+                connection, catalog, retail.HANDHELD_SYSTEMS[platform][:2], markets,
+                reviewed=variants, reviewed_only=True,
+                status="Prepatched UMD image" if platform == "psp" else "Prepatched game archive",
             )
-            catalog["summary"]["soundtrackSources"] = add_handheld_soundtracks(platform, catalog, indexes)
-            catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog, markets=markets)
-            catalog["summary"]["mediaTitles"] = {field: sum(any(release.get(field) for release in game["releases"])
-                for game in catalog["games"]) for field in ("artwork", "manuals")}
-            fill_handheld_artwork(catalog, platform, thumbnail_root(), artwork_sources().get(platform, {}))
-            if warnings:
-                catalog["summary"]["sourceWarnings"] = warnings
-            if publish_catalog:
-                retail.publish(connection, catalog, platform)
-    finally:
-        engine.dispose()
+        catalog["summary"]["soundtracks"] = add_soundtracks(
+            connection, catalog, platform=retail.HANDHELD_SYSTEMS[platform][:2], secondary_platform=None,
+            formats=TRACK_FORMATS, aliases=reference.get("soundtrackAliases", ()),
+            joshw_archive_bucket=HANDHELD_BUCKETS.get(platform), include_unmatched=True,
+        )
+        catalog["summary"]["soundtrackSources"] = add_handheld_soundtracks(platform, catalog, indexes)
+        catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog, markets=markets)
+        catalog["summary"]["mediaTitles"] = {field: sum(any(release.get(field) for release in game["releases"])
+            for game in catalog["games"]) for field in ("artwork", "manuals")}
+        fill_handheld_artwork(catalog, platform, thumbnail_root(), artwork_sources().get(platform, {}))
+        if warnings:
+            catalog["summary"]["sourceWarnings"] = warnings
+        if publish_catalog:
+            retail.publish(connection, catalog, platform)
     if report:
         retail.write_report(report, catalog)
     return {"published": publish_catalog, **catalog["summary"]}

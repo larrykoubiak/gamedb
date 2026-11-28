@@ -6,7 +6,6 @@ import re
 from xml.etree import ElementTree
 
 from gamedb.config import PROJECT_ROOT
-from gamedb.database import create_database_engine
 from gamedb.vgm.inventory import BROWSER_AUDIO
 
 from . import retail
@@ -221,43 +220,35 @@ def seed_saturn(html_path=None, report=None, *, publish_catalog=False, sources=N
             warnings.append(f"{filename}: {error}")
     catalog["enrichmentSources"] = [{"url": source.url, "sha256": source.digest} for source in indexes.values()]
     records = list(mame_records(indexes[MAME_FILE].content)) if MAME_FILE in indexes else []
-    engine = create_database_engine()
-    try:
-        with engine.connect().execution_options(isolation_level="REPEATABLE READ") as connection, connection.begin():
-            if publish_catalog:
-                connection.exec_driver_sql("SELECT pg_advisory_xact_lock(hashtext('gamedb.saturn-retail'))")
-            else:
-                connection.exec_driver_sql("SET TRANSACTION READ ONLY")
-            archives = redump_archives(connection, *SYSTEM, set().union(*ARCHIVE_MARKETS.values()))
-            headers = load_headers(connection, archives, directory / "boot-headers.json")
-            aliases = match_releases(catalog, archives, headers, records, reference)
-            _add_native_titles(catalog, records)
-            add_descriptions_and_art(connection, catalog, indexes, reference, platforms={"Sega Saturn"},
-                                     thumbnails=THUMBNAILS, thumbnail_key=PLATFORM, country_markets=SCAN_MARKETS)
-            add_reviewed_covers(catalog, reference.get("covers", ()))
-            add_manuals(catalog, reference, indexes[COLLECTION_FILE].content if COLLECTION_FILE in indexes else None, aliases)
-            add_soundtracks(
-                connection, catalog, platform=SYSTEM, secondary_platform=None, formats=sorted(FORMATS),
-                aliases=[{"edition": item["edition"], "title": item["archiveTitle"]} for item in aliases] +
-                reference.get("soundtrackAliases", []),
-            )
-            merge_packaging_editions(catalog, reference.get("packagingEditions", ()))
-            retail.summarize_matches(catalog, catalog["summary"]["eligibleArchives"], ARCHIVE_MARKETS)
-            catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog, ARCHIVE_MARKETS)
-            catalog["summary"]["mediaTitles"] = dict(Counter(
-                field for game in catalog["games"] for field in ("manuals", "artwork")
-                if any(release.get(field) for release in game["releases"])
-            ))
-            catalog["summary"]["soundtracks"] = {
-                "titles": sum(bool(game.get("soundtrackLinks")) for game in catalog["games"]),
-                "sets": sum(len(game.get("soundtrackLinks", ())) for game in catalog["games"]),
-            }
-            if warnings:
-                catalog["summary"]["sourceWarnings"] = warnings
-            if publish_catalog:
-                retail.publish(connection, catalog, PLATFORM)
-    finally:
-        engine.dispose()
+    with retail.catalog_transaction("saturn" if publish_catalog else None) as connection:
+        archives = redump_archives(connection, *SYSTEM, set().union(*ARCHIVE_MARKETS.values()))
+        headers = load_headers(connection, archives, directory / "boot-headers.json")
+        aliases = match_releases(catalog, archives, headers, records, reference)
+        _add_native_titles(catalog, records)
+        add_descriptions_and_art(connection, catalog, indexes, reference, platforms={"Sega Saturn"},
+                                 thumbnails=THUMBNAILS, thumbnail_key=PLATFORM, country_markets=SCAN_MARKETS)
+        add_reviewed_covers(catalog, reference.get("covers", ()))
+        add_manuals(catalog, reference, indexes[COLLECTION_FILE].content if COLLECTION_FILE in indexes else None, aliases)
+        add_soundtracks(
+            connection, catalog, platform=SYSTEM, secondary_platform=None, formats=sorted(FORMATS),
+            aliases=[{"edition": item["edition"], "title": item["archiveTitle"]} for item in aliases] +
+            reference.get("soundtrackAliases", []),
+        )
+        merge_packaging_editions(catalog, reference.get("packagingEditions", ()))
+        retail.summarize_matches(catalog, catalog["summary"]["eligibleArchives"], ARCHIVE_MARKETS)
+        catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog, ARCHIVE_MARKETS)
+        catalog["summary"]["mediaTitles"] = dict(Counter(
+            field for game in catalog["games"] for field in ("manuals", "artwork")
+            if any(release.get(field) for release in game["releases"])
+        ))
+        catalog["summary"]["soundtracks"] = {
+            "titles": sum(bool(game.get("soundtrackLinks")) for game in catalog["games"]),
+            "sets": sum(len(game.get("soundtrackLinks", ())) for game in catalog["games"]),
+        }
+        if warnings:
+            catalog["summary"]["sourceWarnings"] = warnings
+        if publish_catalog:
+            retail.publish(connection, catalog, PLATFORM)
     if report is not None:
         retail.write_report(report, catalog)
     return {"revision": catalog["source"]["revision"], "published": publish_catalog, **catalog["summary"]}

@@ -15,7 +15,6 @@ from gamedb.catalog.addons import DISC_ADDONS, add_retail_addon
 from gamedb.catalog.retail_media import _scope_launchbox
 from gamedb.catalog.software_identity import SOFTWARE_KEY_SQL
 from gamedb.config import PROJECT_ROOT
-from gamedb.database import create_database_engine
 from gamedb.vgm.inventory import NEOGEO_COLLECTION
 
 
@@ -198,30 +197,22 @@ def seed_neogeo(report=None, *, publish_catalog=False):
     add_media(catalog, media)
     catalog["enrichmentSources"] = media["sources"]
     names = sorted({name for game in catalog["games"] for release in game["releases"] for name in release["setNames"]})
-    engine = create_database_engine()
-    try:
-        with engine.connect().execution_options(isolation_level="REPEATABLE READ") as connection, connection.begin():
-            if publish_catalog:
-                connection.exec_driver_sql("SELECT pg_advisory_xact_lock(hashtext('gamedb.neogeo-retail'))")
-            else:
-                connection.exec_driver_sql("SET TRANSACTION READ ONLY")
-            records = connection.execute(text(arcade_sets_sql("CAST(:names AS text[])")), {"names": names}).mappings()
-            add_arcade_sets(catalog["games"], [dict(row) for row in records])
-            descriptions = {game["title"]: {"descriptionId": record["launchboxId"]}
-                            for game in catalog["games"]
-                            if (record := media["games"].get(game["setName"], {})).get("launchboxId")}
-            _scope_launchbox(connection, catalog, descriptions, platforms={"Arcade", "SNK Neo Geo AES", "SNK Neo Geo MVS"})
-            for game in catalog["games"]:
-                if description := media["games"].get(game["setName"], {}).get("description"):
-                    game["description"] = description
-            add_soundtracks(connection, catalog, media)
-            catalog["summary"] = coverage(catalog)
-            markets = {**retail.ARCHIVE_MARKETS, "MVS": set(), "AES": set()}
-            add_retail_addon(connection, catalog, SOURCE_DIRECTORY, DISC_ADDONS[PLATFORM], markets)
-            if publish_catalog:
-                retail.publish(connection, catalog, PLATFORM)
-    finally:
-        engine.dispose()
+    with retail.catalog_transaction(PLATFORM if publish_catalog else None) as connection:
+        records = connection.execute(text(arcade_sets_sql("CAST(:names AS text[])")), {"names": names}).mappings()
+        add_arcade_sets(catalog["games"], [dict(row) for row in records])
+        descriptions = {game["title"]: {"descriptionId": record["launchboxId"]}
+                        for game in catalog["games"]
+                        if (record := media["games"].get(game["setName"], {})).get("launchboxId")}
+        _scope_launchbox(connection, catalog, descriptions, platforms={"Arcade", "SNK Neo Geo AES", "SNK Neo Geo MVS"})
+        for game in catalog["games"]:
+            if description := media["games"].get(game["setName"], {}).get("description"):
+                game["description"] = description
+        add_soundtracks(connection, catalog, media)
+        catalog["summary"] = coverage(catalog)
+        markets = {**retail.ARCHIVE_MARKETS, "MVS": set(), "AES": set()}
+        add_retail_addon(connection, catalog, SOURCE_DIRECTORY, DISC_ADDONS[PLATFORM], markets)
+        if publish_catalog:
+            retail.publish(connection, catalog, PLATFORM)
     if report is not None:
         retail.write_report(report, catalog)
     return {"revision": SOURCE["revision"], "published": publish_catalog, **catalog["summary"]}

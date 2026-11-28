@@ -11,6 +11,7 @@ CROSS JOIN LATERAL (
     SELECT jsonb_agg(jsonb_build_object(
         'name', asset.detail->'name', 'format', asset.detail->'format',
         'kind', asset.detail->'kind', 'playable', asset.detail->'playable',
+        'preferred', asset.detail->'preferred',
         'title', asset.detail->'title', 'artist', asset.detail->'artist',
         'subsongs', asset.detail->'subsongs', 'defaultSubsong', asset.detail->'default_subsong',
         'subsongTitles', asset.detail->'subsong_titles', 'playlistSongs', asset.detail->'playlist_songs',

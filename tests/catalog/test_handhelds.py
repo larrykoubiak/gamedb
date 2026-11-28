@@ -1,6 +1,8 @@
+import re
+
 from gamedb.catalog.handheld_artwork import fill_handheld_artwork
 from gamedb.catalog.handheld_media import _dat_games, _dsi_ware, _playdate_games
-from gamedb.catalog.handhelds import HandheldCatalog, apply_handheld_retail_review
+from gamedb.catalog.handhelds import HANDHELD_ARCHIVE_TAGS, HandheldCatalog, apply_handheld_retail_review
 from gamedb.catalog.references import SourceIndex
 from gamedb.catalog.retail import retail_tables
 from gamedb.explorer.related_media import _read_translation_index
@@ -60,6 +62,16 @@ def test_dsi_store_title_joins_by_product_code():
     assert release["titles"] == ["Example", "サンプル"]
     assert release["date"] == "2009-04-01"
     assert release["artwork"]["title"]["url"].endswith("/img/thumb/KEPJ.png")
+
+
+def test_compilation_and_firmware_labels_keep_verified_retail_archives_eligible():
+    gba_collection, gba_tag = HANDHELD_ARCHIVE_TAGS["gba"]
+    psp_collection, psp_tag = HANDHELD_ARCHIVE_TAGS["psp"]
+    assert gba_collection == "No-Intro" and psp_collection == "Redump"
+    assert re.fullmatch(gba_tag, "En+En,Ja,Fr,De,Es")
+    assert re.fullmatch(psp_tag, "FW6.00")
+    assert not re.fullmatch(gba_tag, "En+Demo")
+    assert not re.fullmatch(psp_tag, "FW6.00 Undub")
 
 
 def test_handheld_art_requires_a_unique_title_and_compatible_market(tmp_path):

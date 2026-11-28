@@ -2,8 +2,9 @@
 
 import argparse
 import json
+import sys
 
-from gamedb.catalog.retail import RETAIL_PLATFORMS
+from gamedb.catalog.retail import RETAIL_PLATFORMS, catalog_transaction
 from gamedb.config import ProjectEnvironment
 
 from .manuals import manual_roots, warm_manual_cache
@@ -20,7 +21,20 @@ def main(argv=None) -> int:
     warm = commands.add_parser("warm-manual-cache", help="Render indexed manual covers and pages into the Explorer cache")
     warm.add_argument("platform", choices=RETAIL_PLATFORMS)
     warm.add_argument("--workers", type=int, default=3)
+    completion = commands.add_parser("catalog-completion", help="Report published V2 title coverage by type and platform")
+    completion.add_argument("--format", choices=("json", "csv"), default="json")
     args = parser.parse_args(argv)
+    if args.command == "catalog-completion":
+        from .catalog_completion import catalog_completion, write_completion_csv
+
+        ProjectEnvironment().load()
+        with catalog_transaction() as connection:
+            report = catalog_completion(connection)
+        if args.format == "csv":
+            write_completion_csv(sys.stdout, report)
+        else:
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 0
     if args.command == "warm-manual-cache":
         ProjectEnvironment().load()
         root = manual_roots()[args.platform]

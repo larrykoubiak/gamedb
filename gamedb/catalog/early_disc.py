@@ -10,7 +10,6 @@ from urllib.parse import quote, unquote, urljoin
 from bs4 import BeautifulSoup
 
 from gamedb.config import PROJECT_ROOT
-from gamedb.database import create_database_engine
 from gamedb.vgm.inventory import BROWSER_AUDIO, PS2_STREAMS
 from gamedb.vgm.joshw import RETAIL_BUCKETS
 
@@ -288,39 +287,31 @@ def seed(platform, report=None, *, publish_catalog=False, sources=None):
         except (OSError, ValueError) as error:
             warnings.append(f"{filename}: {error}")
     catalog["enrichmentSources"] = [{"url": source.url, "sha256": source.digest} for source in indexes.values()]
-    engine = create_database_engine()
-    try:
-        with engine.connect().execution_options(isolation_level="REPEATABLE READ") as connection, connection.begin():
-            if publish_catalog:
-                connection.exec_driver_sql(f"SELECT pg_advisory_xact_lock(hashtext('gamedb.{platform}-retail'))")
-            else:
-                connection.exec_driver_sql("SET TRANSACTION READ ONLY")
-            match_discs(connection, catalog, platform, review)
-            if platform in retail.SIXTH_GENERATION_PLATFORMS or review.get("prepatchedVariants"):
-                catalog["summary"]["prepatchedVariants"] = add_disc_variants(
-                    connection, catalog, SYSTEMS[platform], MARKETS[platform], reviewed=review.get("prepatchedVariants", ()),
-                )
-            add_descriptions_and_art(connection, catalog, indexes, review, platforms={LAUNCHBOX.get(platform, SYSTEMS[platform][1])},
-                                     thumbnails=THUMBNAILS, thumbnail_key=platform, country_markets=SCAN_MARKETS)
-            if artwork := review.get("reviewedArtwork"):
-                add_reviewed_artwork(catalog, platform, indexes, artwork, thumbnails=THUMBNAILS)
-            manuals = list(review.get("manuals", ()))
-            if collection and collection[0] in indexes:
-                manuals.extend(_collection_manuals(catalog, indexes[collection[0]].content, collection, review))
-            add_manuals(catalog, {}, reviewed=manuals)
-            catalog["summary"]["soundtracks"] = add_optical_soundtracks(connection, catalog, platform, review)
-            add_soundtrack_sources(catalog, platform, review.get("soundtrackSources", ()))
-            catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog, MARKETS[platform])
-            catalog["summary"]["mediaTitles"] = dict(Counter(
-                field for game in catalog["games"] for field in ("manuals", "artwork")
-                if any(release.get(field) for release in game["releases"])
-            ))
-            if warnings:
-                catalog["summary"]["sourceWarnings"] = warnings
-            if publish_catalog:
-                retail.publish(connection, catalog, platform)
-    finally:
-        engine.dispose()
+    with retail.catalog_transaction(platform if publish_catalog else None) as connection:
+        match_discs(connection, catalog, platform, review)
+        if platform in retail.SIXTH_GENERATION_PLATFORMS or review.get("prepatchedVariants"):
+            catalog["summary"]["prepatchedVariants"] = add_disc_variants(
+                connection, catalog, SYSTEMS[platform], MARKETS[platform], reviewed=review.get("prepatchedVariants", ()),
+            )
+        add_descriptions_and_art(connection, catalog, indexes, review, platforms={LAUNCHBOX.get(platform, SYSTEMS[platform][1])},
+                                 thumbnails=THUMBNAILS, thumbnail_key=platform, country_markets=SCAN_MARKETS)
+        if artwork := review.get("reviewedArtwork"):
+            add_reviewed_artwork(catalog, platform, indexes, artwork, thumbnails=THUMBNAILS)
+        manuals = list(review.get("manuals", ()))
+        if collection and collection[0] in indexes:
+            manuals.extend(_collection_manuals(catalog, indexes[collection[0]].content, collection, review))
+        add_manuals(catalog, {}, reviewed=manuals)
+        catalog["summary"]["soundtracks"] = add_optical_soundtracks(connection, catalog, platform, review)
+        add_soundtrack_sources(catalog, platform, review.get("soundtrackSources", ()))
+        catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog, MARKETS[platform])
+        catalog["summary"]["mediaTitles"] = dict(Counter(
+            field for game in catalog["games"] for field in ("manuals", "artwork")
+            if any(release.get(field) for release in game["releases"])
+        ))
+        if warnings:
+            catalog["summary"]["sourceWarnings"] = warnings
+        if publish_catalog:
+            retail.publish(connection, catalog, platform)
     if report is not None:
         retail.write_report(report, catalog)
     return {"revision": roster["source"]["revision"], "published": publish_catalog, **catalog["summary"]}

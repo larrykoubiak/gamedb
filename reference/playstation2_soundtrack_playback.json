@@ -1,0 +1,1269 @@
+{
+  "psf2/0-9/007 - Everything or Nothing (2004-02-17)(EA Redwood Shores)(Electronic Arts)[PS2]": {
+    "preferred": "hud_bondsense_loop_01.asf"
+  },
+  "psf2/0-9/7 Wonders of the Ancient World (2007-11-20)(Hot Lava)(Mumbo Jumbo)[PS2]": {
+    "preferred": "me/BONUS12APPEAR.VAG"
+  },
+  "psf2/a/Ace Combat 4 - Shattered Skies [Ace Combat - Distant Thunder] (2001-09-13)(Namco)[PS2]": {
+    "streams": {
+      "music - 55.txtp": "",
+      "music - Aquila.txtp": "",
+      "music - Blockade.txtp": "",
+      "music - Breaking Arrows 2.txtp": "",
+      "music - Breaking Arrows.txtp": "",
+      "music - Comona.txtp": "",
+      "music - Deep Strike.txtp": "",
+      "music - Echo.txtp": "",
+      "music - Emancipation.txtp": "",
+      "music - Enemy Attack.txtp": "",
+      "music - Escort.txtp": "",
+      "music - Farbanti.txtp": "",
+      "music - Gateway.txtp": "",
+      "music - Heaven's Gate.txtp": "",
+      "music - Imminent Threat.txtp": "",
+      "music - Invincible Fleet.txtp": "",
+      "music - ISAF.txtp": "",
+      "music - Lifeline.txtp": "",
+      "music - Megafloat.txtp": "",
+      "music - Megalith -Agnus Dei-.txtp": "",
+      "music - Mobius.txtp": "",
+      "music - North Point.txtp": "",
+      "music - Operation Bunker Shot.txtp": "",
+      "music - Operation.txtp": "",
+      "music - Prevail.txtp": "",
+      "music - Requiem.txtp": "",
+      "music - Rex Tremendae (alt).txtp": "",
+      "music - Rex Tremendae.txtp": "",
+      "music - Safe Return.txtp": "",
+      "music - Scramble.txtp": "",
+      "music - Second Strike.txtp": "",
+      "music - Shattered Skies.txtp": "",
+      "music - Silent.txtp": "",
+      "music - Sitting Duck.txtp": "",
+      "music - Stardust.txtp": "",
+      "music - Stonehenge's Attack.txtp": "",
+      "music - Stonehenge.txtp": "",
+      "music - Tango Line.txtp": "",
+      "music - The Hangar.txtp": "",
+      "music - The Northern Eye.txtp": "",
+      "music - Whiskey Corridor.txtp": ""
+    }
+  },
+  "psf2/a/AirBlade (2001-11-09)(Criterion Games)(SCE Europe)[PS2]": {
+    "preferred": "AC3/L0.LAC3"
+  },
+  "psf2/a/Amplitude (2003-03-24)(Harmonix)(SCE America)[PS2]": {
+    "preferred": "AMP_A00001BD.ss2",
+    "downloads": [
+      "ARK/songs/tut2/alt1.str"
+    ]
+  },
+  "psf2/a/Ape Escape 3 [Saru Gecchu 3] (2005-07-14)(SCE Japan Studios)(SCE)[PS2]": {
+    "preferred": "mgm_b01.x",
+    "downloads": [
+      "bgm[unplayable]/b_1_or.hd",
+      "bgm[unplayable]/b_1_white_brass.hd",
+      "bgm[unplayable]/b_2_blue.hd",
+      "bgm[unplayable]/b_3_stage.hd"
+    ]
+  },
+  "psf2/a/Arc The Lad - End of Darkness [Arc the Lad - Generation] (2004-11-03)(Cattle Call)(SCE)[PS2]": {
+    "preferred": "BGM75.GENH",
+    "downloads": [
+      "BGM01.XWB"
+    ]
+  },
+  "psf2/a/Arc The Lad - Twilight of the Spirits [Arc The Lad - Shouryou no Tasogare] [Arc - Twilight of the Spirits] (2003-03-20)(Cattle Call)(SCE)[PS2]": {
+    "preferred": "MV000_A10001BD.ss2",
+    "downloads": [
+      "E00.XWB",
+      "E01.XWB",
+      "E02.XWB",
+      "E03.XWB"
+    ]
+  },
+  "psf2/a/Arena Football (2006-02-07)(EA Tiburon)(EA Sports)[PS2]": {
+    "preferred": "00000002.audio.asf",
+    "downloads": [
+      "00000000.mus",
+      "00000001.mus"
+    ]
+  },
+  "psf2/b/Bad Boys - Miami Takedown (2004-02)(Blitz)(Empire)[PS2]": {
+    "preferred": "VIDEO/BLITZ_A00001BD.ss2",
+    "downloads": [
+      "badboy.str",
+      "lv1stg1.str",
+      "lv1stg1.wav",
+      "mu_act01_action02.str",
+      "mu_act01_action02.wav",
+      "mu_act01_action03.str",
+      "mu_act01_action03.wav"
+    ]
+  },
+  "psf2/b/Bass Strike (2001-09-26)(Pai)(THQ)[PS2]": {
+    "preferred": "ENDING_A00001BD.ss2"
+  },
+  "psf2/b/Battlefield 2 - Modern Combat (2005-10-24)(Digital Illusions)(Electronic Arts)[PS2]": {
+    "preferred": "SINGLE/Localisation/act_1_briefing.asf"
+  },
+  "psf2/b/Brothers in Arms - Road to Hill 30 (2005-02-15)(Gearbox Software)(Ubisoft)[PS2][unsorted]": {
+    "preferred": "VIDEO/BIATUTORIAL_N_A10001BD.ss2",
+    "downloads": [
+      "SOUNDS/0D7_1300_NL.SB1"
+    ]
+  },
+  "psf2/b/Burnout (2001-11-01)(Criterion)(Acclaim)[PS2]": {
+    "preferred": "AC3/TRACK11.LAC3"
+  },
+  "psf2/c/CID the Dummy (2009-04-17)(Twelve)(Oxygen)[PS2]": {
+    "preferred": "Movies/Cutscene0_A00001BD.ss2"
+  },
+  "psf2/c/Call of Duty - World at War - Final Fronts (2008-11-10)(Rebellion)(Activision)[PS2]": {
+    "preferred": "(cs) L11_OUTR.ss2",
+    "downloads": [
+      "!mic_to_ss2.bms"
+    ]
+  },
+  "psf2/c/Call of Duty 2 - Big Red One (2005-11-01)(Treyarch)(Activision)[PS2]": {
+    "downloads": [
+      "BG_MX_DRA_E13.vgmstream",
+      "BG_MX_DRA_E14.vgmstream",
+      "BG_Mons_3_ChaseMX.vgmstream"
+    ]
+  },
+  "psf2/d/Dance Dance Revolution - Disney Channel Edition (2008-01-08)(Keen Games)(Konami)[PS2]": {
+    "preferred": "4fdd6800_00000000.audio.multi.bik"
+  },
+  "psf2/d/Darkwatch (2005-08-16)(High Moon)(Capcom)[PS2]": {
+    "preferred": "(cs) feed_evil.adx",
+    "downloads": [
+      "!audio_pck.bms"
+    ]
+  },
+  "psf2/d/Disgaea - Hour of Darkness [Makai Senki Disgaea] (2003-01-30)(Nippon Ichi Software)[PS2]": {
+    "streams": {
+      "jp/SNDPAK_0000000D (no loop).txtp": "",
+      "usa/SNDPAK_00000014 (no loop).txtp": ""
+    },
+    "preferred": "jp/SNDPAK_0000000D (no loop).txtp",
+    "downloads": [
+      "jp/snd_bgm_st_tbl.dat"
+    ]
+  },
+  "psf2/d/Drakan - The Ancients' Gates (2002-01-29)(Surreal Software)(Sony Computer Entertainment)[PS2]": {
+    "streams": {
+      "CastleShort.txtp": "",
+      "Combat1_22k+3.txtp": "",
+      "Combat2_22k+3.txtp": "",
+      "Combat3 Jade.txtp": "",
+      "Combat3_22k+3.txtp": "",
+      "Combat4_22k+3.txtp": "",
+      "Combat5_22k+3.txtp": "",
+      "Combat6_22k+3.txtp": "",
+      "ConcuSong_4mono_22k.txtp": "",
+      "Desert10String_22k.txtp": "",
+      "Desert11String_22k.txtp": "",
+      "Desert12String_22k.txtp": "",
+      "Desert13String_22k.txtp": "",
+      "Desert9String_22k+3.txtp": "",
+      "DesertDroneHigh_22k-mn-1max.txtp": "",
+      "DesertIntro_22k-mn-1max.txtp": "",
+      "DesertPerc16 (master).txtp": "",
+      "DesertPerc19 (master).txtp": "",
+      "DesertPerc20 (master).txtp": "",
+      "DesertPerc21 (master).txtp": "",
+      "DiscoveryGood.txtp": "",
+      "DiscoverySus1.txtp": "",
+      "DiscoverySus2.txtp": "",
+      "DiscoverySus3.txtp": "",
+      "DiscoverySus4 (master).txtp": "",
+      "Dream Sequence.txtp": "",
+      "Drone-Short.txtp": "",
+      "DualDragons_22k-mn-1max.txtp": "",
+      "FloatingIslandsIntro_22k-mn-1ma.txtp": "",
+      "FloatingIslandsMedium_22k-mn-1m.txtp": "",
+      "GoblinAmbient_22k-mn-1max.txtp": "",
+      "GoblinIntro_22k-mn-1max.txtp": "",
+      "GoblinStinger_22k-mn-1max.txtp": "",
+      "HalfMenBase_22k-mn-1max.txtp": "",
+      "HighAmbient10_22k+3.txtp": "",
+      "HIghAmbient1_22k+3.txtp": "",
+      "HIghAmbient2_22k+3.txtp": "",
+      "HighAmbient3_22k+3.txtp": "",
+      "HighAmbient4_22k+3.txtp": "",
+      "HighAmbient5_22k+3.txtp": "",
+      "HighAmbient6_22k+3.txtp": "",
+      "HighAmbient7_22k+3.txtp": "",
+      "HighAmbient8_22k+3.txtp": "",
+      "HIghAmbient9_22k+3.txtp": "",
+      "HighAmbientxtra_22k+3.txtp": "",
+      "IceWorld1_22k+3.txtp": "",
+      "IceWorld2_22k+3.txtp": "",
+      "IceWorld3_22k+3.txtp": "",
+      "IceWorld4_22k+3.txtp": "",
+      "IceWorld5_22k+3.txtp": "",
+      "JasadDuthane (master).txtp": "",
+      "Low Monks 80.txtp": "",
+      "LowAmbient10_22k+3.txtp": "",
+      "LowAmbient1_22k+3.txtp": "",
+      "LowAmbient2_22k+3.txtp": "",
+      "LowAmbient3_22k+3.txtp": "",
+      "LowAmbient4_22k+3.txtp": "",
+      "LowAmbient5_22k+3.txtp": "",
+      "LowAmbient6_22k+3.txtp": "",
+      "LowAmbient7_22k+3.txtp": "",
+      "LowAmbient8_22k+3.txtp": "",
+      "LowAmbient9_22k+3.txtp": "",
+      "Malguk_22k-mn-1max.txtp": "",
+      "MedAmbient10_22k+3.txtp": "",
+      "MedAmbient1_22k+3.txtp": "",
+      "MedAmbient2_22k+3.txtp": "",
+      "MedAmbient3_22k+3.txtp": "",
+      "MedAmbient4_22k+3.txtp": "",
+      "MedAmbient5_22k+3.txtp": "",
+      "MedAmbient6_22k+3.txtp": "",
+      "MedAmbient7_22k+3.txtp": "",
+      "MedAmbient8_22k+3.txtp": "",
+      "MedAmbient9_22k+3.txtp": "",
+      "NorthAction_22k-mn-1max.txtp": "",
+      "NorthMedium_22k-mn-1max.txtp": "",
+      "NorthSuperAmbient_22k-mn-1max.txtp": "",
+      "Sea10Flute_22k+3.txtp": "",
+      "Sea11Whistle_22k+3.txtp": "",
+      "Sea12Whistle_22k+3.txtp": "",
+      "Sea1Drums_22k+3.txtp": "",
+      "Sea2Drums_22k+3.txtp": "",
+      "Sea3Flute_22k+3.txtp": "",
+      "Sea4Flute_22k+3.txtp": "",
+      "Sea5Flute_22k+3.txtp": "",
+      "Sea6Flute_22k+3.txtp": "",
+      "Sea7Flute_22k+3.txtp": "",
+      "Sea8Flute_22k+3.txtp": "",
+      "Sea9Flute_22k+3.txtp": "",
+      "SeaHigh GUI.txtp": "",
+      "SeaHigh_22k-mn-1max.txtp": "",
+      "SeaIntro_22k-mn-1max.txtp": "",
+      "SeaLow_22k-mn-1max.txtp": "",
+      "SeaMedium_22k-mn-1max.txtp": "",
+      "SeaStinger1.txtp": "",
+      "SeaSupAmb1_22k-mn-1max.txtp": "",
+      "SeaSupAmb3_22k-mn-1max.txtp": "",
+      "SkeletonKing_22k-mn-1max.txtp": "",
+      "Stinger 1.txtp": "",
+      "Stinger 2.txtp": "",
+      "Stinger1_22k-mn-1max.txtp": "",
+      "Stinger2_22k-mn-1max.txtp": "",
+      "Stinger3_22k-mn-1max.txtp": "",
+      "Stinger4(Long)_22k-mn-1max.txtp": "",
+      "Stinger5 (master).txtp": "",
+      "Subterranian Fog Horns.txtp": "",
+      "SurdanaAmba (master).txtp": "",
+      "SurdanaAmbb (master).txtp": "",
+      "SurdanaAmbc (master).txtp": "",
+      "SurdanaAmbd (master).txtp": "",
+      "SurdanaAmbe (master).txtp": "",
+      "SurdanaAmbf (master).txtp": "",
+      "SurdanaAmbg (master).txtp": "",
+      "SurdanaMedium_22k-mn-1max.txtp": "",
+      "SurdanaTown1_22k-mn-1max.txtp": "",
+      "SurdanaTown2_22k-mn-1max.txtp": "",
+      "Wavedancer_22k-mn-1max.txtp": ""
+    },
+    "preferred": "CastleShort.txtp"
+  },
+  "psf2/d/Driv3r (2004-06-21)(Reflections)(Atari)[PS2]": {
+    "preferred": "(mov) ATTRACT.ss2",
+    "downloads": [
+      "admin/!RXAV_extract_audio.bms",
+      "admin/func_header_SS2.bms",
+      "admin/gen~gensplit_genscan.bms",
+      "admin/header_SS2.bms"
+    ]
+  },
+  "psf2/e/ESPN NFL PrimeTime 2002 (2001-10-30)(Farsight Technologies)(Konami)[PS2]": {
+    "preferred": "RESOURCE_00018_A00001BD.ss2"
+  },
+  "psf2/e/Everblue 2 (2003-02-24)(Arika)(Capcom)[PS2]": {
+    "preferred": "event-fuan.psf2"
+  },
+  "psf2/f/Fatal Frame II - Crimson Butterfly [Zero - Akai Chou] [Project Zero II - Crimson Butterfly] (2003-11-27)(-)(Tecmo)[PS2]": {
+    "preferred": "movie/00003283_A00001BD.ss2",
+    "downloads": [
+      "00001928.hxd",
+      "00001928.str",
+      "00001930.hxd",
+      "00001930.str",
+      "00001932.hxd",
+      "00001932.str",
+      "00001934.hxd",
+      "00001934.str"
+    ]
+  },
+  "psf2/f/Fatal Frame III - The Tormented [Zero - Shisei no Koe] (2005-07-28)(-)(Tecmo)[PS2]": {
+    "preferred": "PSS_0.ss2",
+    "downloads": [
+      "BGM_00_TITLE_STR.hxd",
+      "BGM_00_TITLE_STR.str",
+      "BGM_01_MENU1_STR.hxd",
+      "BGM_01_MENU1_STR.str",
+      "BGM_02_MENU2_STR.hxd",
+      "BGM_02_MENU2_STR.str",
+      "BGM_03_MENU3_STR.hxd",
+      "BGM_03_MENU3_STR.str"
+    ]
+  },
+  "psf2/f/Fatal Frame III - The Tormented [Zero - Shisei no Koe] [Project Zero 3 - The Tormented] (2005-07-28)(-)(Tecmo)[PS2]": {
+    "preferred": "PSS_0.ss2",
+    "downloads": [
+      "BGM_00_TITLE_STR.hxd",
+      "BGM_00_TITLE_STR.str",
+      "BGM_01_MENU1_STR.hxd",
+      "BGM_01_MENU1_STR.str",
+      "BGM_02_MENU2_STR.hxd",
+      "BGM_02_MENU2_STR.str",
+      "BGM_03_MENU3_STR.hxd",
+      "BGM_03_MENU3_STR.str"
+    ]
+  },
+  "psf2/f/Fatal Frame [Zero] [Project Zero] (2001-12-13)(-)(Tecmo)[PS2]": {
+    "preferred": "MOVIE/DUMMY_A00001BD.ss2"
+  },
+  "psf2/f/Ferrari Challenge - Trofeo Pirelli (2008-08-26)(Eutechnyx)(Activision)[PS2]": {
+    "streams": {
+      "TRACK01.txtp": "",
+      "TRACK02.txtp": "",
+      "TRACK03.txtp": "",
+      "TRACK04.txtp": "",
+      "TRACK05.txtp": "",
+      "TRACK06.txtp": "",
+      "TRACK07.txtp": "",
+      "TRACK08.txtp": "",
+      "TRACK09.txtp": "",
+      "TRACK10.txtp": "",
+      "TRACK11.txtp": "",
+      "TRACK12.txtp": "",
+      "TRACK13.txtp": "",
+      "TRACK14.txtp": "",
+      "TRACK15.txtp": "",
+      "TRACK16.txtp": "",
+      "TRACK17.txtp": "",
+      "TRACK18.txtp": "",
+      "TRACK19.txtp": "",
+      "TRACK20.txtp": "",
+      "TRACK21.txtp": "",
+      "TRACK22.txtp": ""
+    },
+    "preferred": "TRACK01.txtp",
+    "downloads": [
+      "audio/MUSIC.dat"
+    ]
+  },
+  "psf2/f/Final Fantasy X (2001-07-19)(Square)[PS2]": {
+    "downloads": [
+      "bgm_nowd/music_047.bgm",
+      "bgm_nowd/music_052.bgm",
+      "bgm_nowd/music_080.bgm"
+    ]
+  },
+  "psf2/f/Ford Racing 3 (2004-10-29)(Razorworks)(Take-Two)[PS2]": {
+    "preferred": "mfblched.ss2",
+    "downloads": [
+      "!dat,hdr.bms"
+    ]
+  },
+  "psf2/f/Frogger - The Great Quest (2002-05-24)(KCE Papa Yeti)(Konami)[PS2]": {
+    "preferred": "SNDCHUNK.SCK.vgmstream",
+    "downloads": [
+      "SNDCHUNK.IDX"
+    ]
+  },
+  "psf2/f/Frogger's Adventures - The Rescue (2004-10-11)(KCE Hawaii, Hudson Soft)(Konami)[PS2]": {
+    "streams": {
+      "FROG_SND.AFP.txth": "",
+      "FROG_SND.PFP.txth": ""
+    },
+    "preferred": "FROG_SND.AFP.txth",
+    "downloads": [
+      "PS2FGSD.BIN"
+    ]
+  },
+  "psf2/g/Gallop Racer 2004 (2004-02-19)(Tecmo)[PS2]": {
+    "preferred": "ENDING_A00001BD.ss2",
+    "downloads": [
+      "BGM_ENDING.HXD",
+      "BGM_ENDING.STR",
+      "BGM_EXTRA.HXD",
+      "BGM_EXTRA.STR",
+      "BGM_G1_WIN01.HXD",
+      "BGM_G1_WIN01.STR",
+      "BGM_G1_WIN02.STR",
+      "se/BATTLE.HXD"
+    ]
+  },
+  "psf2/g/Gallop Racer 2006 (2005-12-15)(Tecmo)[PS2]": {
+    "preferred": "00002367_A00001BD.ss2",
+    "downloads": [
+      "00001178.hxd",
+      "00001178.str",
+      "00001180.hxd",
+      "00001180.str",
+      "00001182.hxd",
+      "00001182.str",
+      "00001184.str",
+      "se/00001170.hxd"
+    ]
+  },
+  "psf2/g/Genji - Dawn of the Samurai [Genji] (2005-06-30)(Game Republic)(SCE America)[PS2]": {
+    "preferred": "ac3/MVS0010.ac3",
+    "downloads": [
+      "BGM_000__MS_01.xwb"
+    ]
+  },
+  "psf2/g/Godzilla Unleashed (2007-11-20)(Pipeworks)(Atari)[PS2]": {
+    "preferred": "(mov) Atari_Logo.ss2",
+    "downloads": [
+      "!gz3ps2.bms",
+      "!mic_to_ss2.bms"
+    ]
+  },
+  "psf2/g/Grand Theft Auto - Liberty City Stories (2006-06-06)(Rockstar North, Rockstar Leeds)(Rockstar)[PS2]": {
+    "preferred": "MOVIES/DM_A00001BD.ss2"
+  },
+  "psf2/g/Grand Theft Auto - San Andreas (2004-10-26)(Rockstar North)(Rockstar)[PS2]": {
+    "preferred": "!MOVIES/OPEN1_A00001BD.ss2",
+    "downloads": [
+      "Police/AA_001.vgmstream"
+    ]
+  },
+  "psf2/h/Headhunter (2002-03-22)(Amuze)(Acclaim)[PS2]": {
+    "preferred": "AlertModeLongGM.ss2",
+    "downloads": [
+      "!admin/ahv2ss2.bms",
+      "!admin/headhunter_extractor.bms"
+    ]
+  },
+  "psf2/h/Headhunter - Redemption (2004-08-27)(Amuze)(Sega)[PS2]": {
+    "preferred": "(mov) FSKOLME_0x3d0ba69d.ss2",
+    "downloads": [
+      "!HHR_DAT.bms"
+    ]
+  },
+  "psf2/h/Herdy Gerdy (2002-02-22)(Core Design)(Eidos Interactive)[PS2]": {
+    "streams": {
+      "MUSIC.CLU.txth": ""
+    },
+    "preferred": "MUSIC.CLU.txth"
+  },
+  "psf2/h/History Channel, The - Battle For The Pacific (2007-12-04)(Sand Grain)(Activision)[PS2]": {
+    "preferred": "(mov) CS_01_01.ss2",
+    "downloads": [
+      "!to_ss2.bms"
+    ]
+  },
+  "psf2/h/Hitman 2 - Silent Assassin (2002-10-01)(IO)(Eidos)[PS2]": {
+    "preferred": "HM2INTRO.ss2",
+    "downloads": [
+      "!wav_whd.bms"
+    ]
+  },
+  "psf2/i/Innocent Life - A Futuristic Harvest Moon (Special Edition) [Shin Bokujou Monogatari - Pure Innocent Life] (2007-03-29)(ArtePiazza)(Marvelous)[PS2]": {
+    "preferred": "(mov) 009_TI~1.ss2",
+    "downloads": [
+      "!sdl_to_raw_ADPCM.bms"
+    ]
+  },
+  "psf2/i/Inuyasha - Feudal Combat (2005-06-15)(Eighting)(Bandai)[PS2]": {
+    "preferred": "Movie/EXTEND_A00001BD.ADS"
+  },
+  "psf2/i/Iridium Runners (2008-02-20)(Playstos)(SouthPeak)[PS2]": {
+    "preferred": "MUSICS_1.ss2",
+    "downloads": [
+      "!mb2_idx.bms"
+    ]
+  },
+  "psf2/k/Katamari Damacy (2004-03-18)(Namco)[PS2]": {
+    "preferred": "movie/FILE_00_00_A10001BD.ss2"
+  },
+  "psf2/k/Klonoa 2 - Lunatea's Veil [Kaze no Klonoa 2 - Sekai ga Nozonda Wasuremono] (2001-03-22)(Namco)[PS2]": {
+    "streams": {
+      "bgmpack.bin.txth": ""
+    }
+  },
+  "psf2/l/Legaia 2 - Duel Saga [Legaia - Duel Saga] (2001-11-29)(Prokion)(SCE)[PS2]": {
+    "preferred": "MOVIE_A00001BD.ss2",
+    "downloads": [
+      "sq/demo01.snd"
+    ]
+  },
+  "psf2/l/Lord of the Rings, The - The Third Age [Lord of the Rings - Nakatsu Kuni Daisanki] (2004-11-02)(-)(Electronic Arts)[PS2]": {
+    "preferred": "(cs) E01C01_1.ss2",
+    "downloads": [
+      "!split_by_zero_at_blockend.bms"
+    ]
+  },
+  "psf2/m/MLB 06 - The Show (2006-02-28)(SCE San Diego)(SCE America)[PS2]": {
+    "streams": {
+      "MUSIC.SKX": "vgmstream"
+    },
+    "header": "subfile_offset = 0x800\nsubfile_size = 0x190800\nsubfile_extension = vpk\n",
+    "preferred": "MUSIC.SKX"
+  },
+  "psf2/m/MLB 2005 (2004-03-16)(989 Sports)(SCE America)[PS2]": {
+    "streams": {
+      "MUSIC.SKX": "vgmstream"
+    },
+    "header": "subfile_offset = 0x800\nsubfile_size = 0x190800\nsubfile_extension = vpk\n",
+    "preferred": "MUSIC.SKX"
+  },
+  "psf2/m/MX vs. ATV Unleashed (2005-03-16)(Rainbow Studios)(THQ)[PS2]": {
+    "preferred": "attract_A00001BD.ss2"
+  },
+  "psf2/m/Makai Kingdom - Chronicles of The Sacred Tome [Phantom Kingdom] (2005-03-17)(Nippon Ichi Software)[PS2]": {
+    "preferred": "SNDPAK_00000006_00.minipsf2",
+    "downloads": [
+      "snd_bgm_st_tbl.dat"
+    ]
+  },
+  "psf2/m/Max Payne (2001-12-06)(Rockstar Toronto)(Rockstar)[PS2]": {
+    "preferred": "SOUND_004_0x1e9e7c77.vag",
+    "downloads": [
+      "!dir_emm.bms",
+      "!iadp.bms"
+    ]
+  },
+  "psf2/m/Maximo - Ghosts to Glory [Maximo] (2001-12-27)(Capcom Digital Studios)(Capcom)[PS2]": {
+    "preferred": "MOVIES/ENDING_A00001BD.ss2",
+    "downloads": [
+      "CASTLE1.VGM",
+      "CASTLE2.VGM",
+      "CREDITS.VGM",
+      "C_BOSS1.VGM",
+      "C_BOSS2.VGM",
+      "GRAVE1.VGM",
+      "GRAVE2.VGM",
+      "GRAVEHUB.VGM",
+      "G_BOSS.VGM",
+      "ICE1.VGM",
+      "ICE2.VGM",
+      "ICEHUB.VGM",
+      "I_BOSS.VGM",
+      "SORC.VGM",
+      "SWAMP1.VGM",
+      "SWAMP2.VGM",
+      "SWAMPHUB.VGM",
+      "S_BOSS.VGM",
+      "TITLE.VGM",
+      "UNDER1.VGM",
+      "UNDER2.VGM",
+      "UNDERHUB.VGM",
+      "U_BOSS.VGM"
+    ]
+  },
+  "psf2/m/Maximo vs. Army of Zin [Makai Eiyuuki Maximo - Machine Monster no Yabou] (2003-09-18)(Capcom Production Studio 8)(Capcom)[PS2]": {
+    "preferred": "MOVIES/BONUS2_A00001BD.ss2",
+    "downloads": [
+      "ACHILLE.VGM",
+      "BATTLE.VGM",
+      "CREDITS.VGM",
+      "CRYS1.VGM",
+      "CRYS2.VGM",
+      "CRYSBOS.VGM",
+      "DEATH.VGM",
+      "DSEA1.VGM",
+      "DSEA2.VGM",
+      "DSEABOS.VGM",
+      "FRST1.VGM",
+      "FRST2.VGM",
+      "FRSTBOS.VGM",
+      "GNGM2.VGM",
+      "GRIM.VGM",
+      "MAP.VGM",
+      "SHORT.VGM",
+      "SOUL1.VGM",
+      "SOUL2.VGM",
+      "TITLE.VGM",
+      "VLG1.VGM",
+      "VLG2.VGM",
+      "VLGBOSS.VGM"
+    ]
+  },
+  "psf2/m/McFarlane's Evil Prophecy [McFarlane's Monsters] (2004-06-15)(Konami)[PS2]": {
+    "preferred": "(mov) DELPHINE.ss2"
+  },
+  "psf2/m/Medal of Honor - Frontline (2002-05-29)(EA Los Angeles)(EA Games)[PS2]": {
+    "preferred": "SHELL1.ASF",
+    "downloads": [
+      "1_1M.MUS",
+      "1_1M.mpf",
+      "1_2M.MUS",
+      "1_2M.mpf",
+      "1_3M.MUS",
+      "1_3M.mpf",
+      "1_4M.MUS",
+      "1_4M.mpf"
+    ]
+  },
+  "psf2/m/Monster Lab (2008-11-04)(Backbone)(Eidos)[PS2]": {
+    "preferred": "FILEPILE_505.vag",
+    "downloads": [
+      "!filepile.bms"
+    ]
+  },
+  "psf2/m/MotoGP (2000-10-12)(Namco)[PS2]": {
+    "streams": {
+      "extensionless_sshd_ssbd/bgm1": "ss2",
+      "extensionless_pss_demuxed/end1": "ss2",
+      "extensionless_pss_demuxed/op1": "ss2",
+      "extensionless_pss_demuxed/op2": "ss2",
+      "extensionless_sshd_ssbd/bgm10": "ss2",
+      "extensionless_sshd_ssbd/bgm11": "ss2",
+      "extensionless_sshd_ssbd/bgm12": "ss2",
+      "extensionless_sshd_ssbd/bgm13": "ss2",
+      "extensionless_sshd_ssbd/bgm2": "ss2",
+      "extensionless_sshd_ssbd/bgm3": "ss2",
+      "extensionless_sshd_ssbd/bgm4": "ss2",
+      "extensionless_sshd_ssbd/bgm5": "ss2",
+      "extensionless_sshd_ssbd/bgm6": "ss2",
+      "extensionless_sshd_ssbd/bgm7": "ss2",
+      "extensionless_sshd_ssbd/bgm8": "ss2",
+      "extensionless_sshd_ssbd/bgm9": "ss2"
+    },
+    "preferred": "extensionless_sshd_ssbd/bgm1"
+  },
+  "psf2/m/MotorStorm - Arctic Edge (2009-10-09)(Virtuos)(SCE Europe)[PS2]": {
+    "preferred": "(licensed) 01 - Fake Blood - Blood Splashing (Fake Blood Theme).ss2",
+    "downloads": [
+      "!Motorstorm_PAK.bms"
+    ]
+  },
+  "psf2/n/NBA Street (2001-06-18)(NuFX)(EA Sports Big)[PS2]": {
+    "preferred": "XPS2INNT.asf",
+    "downloads": [
+      "BACKSPIN.MUS",
+      "FE_RAM1.MUS",
+      "FE_RAM2.MUS",
+      "FE_RAM3.MUS"
+    ]
+  },
+  "psf2/n/NBA Street V3 (2005-02-08)(Electronic Arts Canada)(EA Sports BIG)[PS2]": {
+    "preferred": "RAM20.bnk",
+    "downloads": [
+      "EATRAX.mus"
+    ]
+  },
+  "psf2/n/Naruto - Ultimate Ninja [Naruto - Narutimate Hero] (2003-10-23)(CyberConnect2)(Bandai)[PS2]": {
+    "preferred": "NARUTO (JP).ss2",
+    "downloads": [
+      "DATA/BGM.BIN"
+    ]
+  },
+  "psf2/n/Need for Speed - Carbon (2006-10-31)(Black Box)(Electronic Arts)[PS2]": {
+    "downloads": [
+      "CB_MUS_0.MUS",
+      "CB_MUS_1.MPF",
+      "CB_MUS_1.MUS",
+      "CB_MUS_2.MPF",
+      "CB_MUS_2.MUS"
+    ]
+  },
+  "psf2/n/Need for Speed - Most Wanted (2005-11-15)(Black Box)(Electronic Arts)[PS2]": {
+    "preferred": "MW_MUSIC.MPF",
+    "downloads": [
+      "MW_MUSIC.MUS",
+      "MW_MUS_1.MPF",
+      "MW_MUS_1.MUS",
+      "MW_MUS_2.MPF",
+      "MW_MUS_2.MUS"
+    ]
+  },
+  "psf2/n/Need for Speed - Underground 2 (2004-11-15)(Black Box)(Electronic Arts)[PS2]": {
+    "streams": {
+      "Song 1.txtp": ""
+    },
+    "preferred": "Song 1.txtp"
+  },
+  "psf2/p/PaRappa the Rapper 2 (2001-08-30)(NanaOn-Sha)(SCE)[PS2]": {
+    "preferred": "STBN0.WP2"
+  },
+  "psf2/p/Pac-Man World 2 (2002-02-24)(Namco)[PS2]": {
+    "preferred": "ENDING_A00001BD.ss2"
+  },
+  "psf2/p/Pac-Man World 3 (2005-11-15)(Blitz)(Namco)[PS2]": {
+    "downloads": [
+      "ambience_goen_2.wav",
+      "ambience_gogekka2_start.str",
+      "ambience_gogekka2_start.wav",
+      "ambience_museum.str",
+      "ambience_museum.wav",
+      "at_setpiece01_bossintro.wav",
+      "cs5.wav",
+      "cutscene3_sound.wav",
+      "cutscene5_sound.wav",
+      "cutscene7_sound.wav",
+      "ep_robot_arm_1.wav",
+      "ep_robot_arm_2.wav",
+      "erwin_destroy.wav",
+      "erwin_pit_complete.wav",
+      "gc2_setpieceaudio01.wav",
+      "gc2_setpieceaudio02.wav",
+      "gk2_crane.wav",
+      "gk3_setpiece_bombdestroy.wav",
+      "mn1_setpieceaudio01.wav",
+      "mn1_setpieceaudio_boss_ent.wav",
+      "mn3_lummox_entrance.wav",
+      "mu_ancienttemple_1.wav",
+      "mu_ancienttemple_2.wav",
+      "mu_ancienttemple_3.wav",
+      "mu_end_credits.wav",
+      "mu_erwinpit_action.wav",
+      "mu_erwinpit_explore.wav",
+      "mu_frontend.wav",
+      "mu_goen1_ambient.wav",
+      "mu_goen1_combat1.wav",
+      "mu_goen1_explore.wav",
+      "mu_goen1_puzzle1.wav",
+      "mu_goen1_reveal.wav",
+      "mu_goen_combat1.wav",
+      "mu_goen_combat2.wav",
+      "mu_goen_combat3.wav",
+      "mu_gogekka2_start.wav",
+      "mu_gogekka_combat_3.wav",
+      "mu_gogekka_explore_3.wav",
+      "mu_gogekka_puzzle_3.wav",
+      "mu_gogekka_puzzle_4.wav",
+      "mu_gogekka_reveal.wav",
+      "mu_mountains1_action_1.wav",
+      "mu_mountains1_action_2.wav",
+      "mu_mountains1_boss.wav",
+      "mu_mountains1_explore_1.wav",
+      "mu_mountains1_explore_2.wav",
+      "mu_mountains2_explore.wav",
+      "mu_mountains3_action.wav",
+      "mu_mountains3_explore.wav",
+      "mu_mountains3_puzzle.wav",
+      "mu_outpost1_explore.wav",
+      "mu_outpost2_explore.wav",
+      "mu_spectral1_action.wav",
+      "mu_spectral1_explore_1.wav",
+      "mu_spectral1_explore_2.wav",
+      "mu_spectral1_puzzle_1.wav",
+      "mu_spectral2_explore_1.wav",
+      "mu_spectral2_explore_2.wav",
+      "mu_spectral2_final_combat.wav",
+      "mu_spectral2_puzzle.wav",
+      "mu_spectral2_start.wav",
+      "mu_spectral3_explore.wav",
+      "mu_spectral3_puzzle.wav",
+      "mu_spectral3_reveal.wav",
+      "mu_spectral_incursion_1.wav",
+      "mu_spectral_incursion_2.wav",
+      "mu_tocman_battle.wav",
+      "mu_vr_maze.wav",
+      "oo2_lummox_entrance.wav",
+      "scene2_audio_complete.wav",
+      "scene4_audio_complete.wav",
+      "scene6_audio_complete.wav",
+      "sp2_setpiece.wav",
+      "sp3_setpiece01.wav",
+      "sr1_setpieceaudio01.wav",
+      "sr1_setpieceaudio02.wav",
+      "sr1_setpieceaudio03.wav",
+      "sr1_setpieceaudio04.wav"
+    ]
+  },
+  "psf2/p/Phantom Brave (2004-01-22)(Nippon Ichi Software, O-Two)(Nippon Ichi Software)[PS2]": {
+    "streams": {
+      "SNDPAK_00000031 (no loop).txtp": ""
+    },
+    "preferred": "SNDPAK_00000031 (no loop).txtp"
+  },
+  "psf2/p/Primal [Saints - Seinaru Mamono] (2003-03-25)(SCE Studio Cambridge)(SCE America)[PS2]": {
+    "preferred": "(cs) PRIMAL_01_1643.ss2"
+  },
+  "psf2/p/Punisher, The (2005-01-17)(Volition)(THQ)[PS2]": {
+    "preferred": "Movies/(mov) ATTRACT.bik"
+  },
+  "psf2/r/Radiata Stories (2005-01-27)(tri-Ace)(Square Enix)[PS2]": {
+    "streams": {
+      "00000042": "laac",
+      "00000043": "laac",
+      "00000044": "laac",
+      "00000045": "laac",
+      "00000046": "laac",
+      "00000047": "laac",
+      "00000048": "laac",
+      "00000049": "laac",
+      "00000050": "laac",
+      "00000051": "laac",
+      "00000052": "laac",
+      "00000053": "laac",
+      "00000054": "laac",
+      "00000055": "laac",
+      "00000056": "laac",
+      "00000057": "laac",
+      "00000058": "laac",
+      "00000059": "laac",
+      "00000060": "laac",
+      "00000061": "laac",
+      "00000062": "laac",
+      "00000063": "laac",
+      "00000064": "laac",
+      "00000065": "laac",
+      "00000066": "laac",
+      "00000067": "laac",
+      "00000068": "laac",
+      "00000069": "laac",
+      "00000070": "laac",
+      "00000071": "laac",
+      "00000072": "laac",
+      "00000073": "laac",
+      "00000074": "laac",
+      "00000075": "laac",
+      "00000076": "laac",
+      "00000077": "laac",
+      "00000078": "laac",
+      "00000079": "laac",
+      "00000080": "laac",
+      "00000081": "laac",
+      "00000082": "laac",
+      "00000083": "laac",
+      "00000084": "laac",
+      "00000085": "laac",
+      "00000086": "laac",
+      "00000087": "laac",
+      "00000088": "laac",
+      "00000089": "laac",
+      "00000090": "laac",
+      "00000091": "laac",
+      "00000092": "laac",
+      "00000093": "laac",
+      "00000094": "laac",
+      "00000095": "laac",
+      "00000096": "laac",
+      "00000097": "laac",
+      "00000098": "laac",
+      "00000099": "laac",
+      "00000100": "laac",
+      "00000101": "laac",
+      "00000102": "laac",
+      "00000103": "laac",
+      "00000104": "laac",
+      "00000105": "laac",
+      "00000106": "laac",
+      "00000107": "laac",
+      "00000108": "laac",
+      "00000109": "laac",
+      "00000110": "laac",
+      "00000111": "laac",
+      "00000112": "laac",
+      "00000113": "laac",
+      "00000114": "laac",
+      "00000115": "laac",
+      "00000117": "laac",
+      "00000118": "laac",
+      "00000119": "laac",
+      "00000120": "laac",
+      "00000121": "laac",
+      "00000122": "laac",
+      "00000123": "laac",
+      "00000124": "laac",
+      "00000125": "laac",
+      "00000126": "laac",
+      "00000127": "laac",
+      "00000128": "laac",
+      "00000129": "laac",
+      "00000130": "laac",
+      "00000131": "laac",
+      "00000132": "laac",
+      "00000133": "laac",
+      "00000134": "laac",
+      "00000135": "laac",
+      "00000136": "laac",
+      "00000137": "laac",
+      "00000138": "laac",
+      "00000139": "laac",
+      "00000140": "laac",
+      "00000141": "laac",
+      "00000142": "laac",
+      "00000143": "laac",
+      "00000144": "laac",
+      "00000145": "laac",
+      "00000146": "laac",
+      "00000147": "laac",
+      "00000148": "laac",
+      "00000149": "laac",
+      "00000150": "laac",
+      "00000151": "laac",
+      "00000152": "laac",
+      "00000153": "laac",
+      "00000154": "laac",
+      "00000155": "laac",
+      "00000156": "laac",
+      "00000157": "laac",
+      "00000158": "laac",
+      "00000159": "laac",
+      "00000160": "laac",
+      "00000161": "laac",
+      "00000162": "laac",
+      "00000163": "laac",
+      "00000164": "laac",
+      "00000165": "laac",
+      "00000166": "laac",
+      "00000167": "laac",
+      "00000168": "laac",
+      "00000169": "laac",
+      "00000170": "laac",
+      "00000171": "laac",
+      "00000172": "laac",
+      "00000173": "laac",
+      "00000174": "laac",
+      "00000175": "laac"
+    },
+    "preferred": "00000042"
+  },
+  "psf2/r/Rayman 3 - Hoodlum Havoc (2003-03-18)(Ubi Pictures)(Ubisoft)[PS2][unsorted]": {
+    "preferred": "VIDEOS/BALLOON_900001BD.vag",
+    "downloads": [
+      "SOUND/BALLMAP.HX2",
+      "SOUND/COMMANDO.HX2",
+      "SOUND/CRUSH.HX2"
+    ]
+  },
+  "psf2/r/Rayman Arena (2001-11-30)(Ubi Pictures, Ubisoft Milan)(Ubisoft)[PS2][unsorted]": {
+    "exclude": true
+  },
+  "psf2/r/Ready 2 Rumble Boxing - Round 2 (2000-10-23)(Midway)[PS2]": {
+    "exclude": true
+  },
+  "psf2/r/Red Faction (2001-05-22)(Volition)(THQ)[PS2]": {
+    "preferred": "Movies/ENDING_A00001BD.ss2"
+  },
+  "psf2/r/Return to Castle Wolfenstein - Operation Resurrection (2003-05-30)(Raster)(Activision)[PS2]": {
+    "preferred": "!TRACK01.tak"
+  },
+  "psf2/r/Riding Spirits [RS - Riding Spirits] (2002-07-25)(Spike)(Bam Entertainment)[PS2]": {
+    "preferred": "RS - Riding Spirits_00000002_A00001BD.ss2"
+  },
+  "psf2/r/Rygar - The Legendary Adventure [Argus no Senshi] (2002-11-25)(Tecmo)[PS2]": {
+    "preferred": "MOVIE1_A00001BD.ss2"
+  },
+  "psf2/s/SOCOM - U.S. Navy SEALs (2002-08-27)(Zipper)(SCE America)[PS2]": {
+    "preferred": "endcredits.ss2"
+  },
+  "psf2/s/SOCOM - U.S. Navy SEALs - Combined Assault (2006-11-07)(Zipper)(SCE America)[PS2]": {
+    "preferred": "VAGSTORE_1601_0x73b77c52 ~ layer1.ss2"
+  },
+  "psf2/s/SOCOM 3 - U.S. Navy SEALs (2005-10-11)(Zipper)(SCE America)[PS2]": {
+    "preferred": "MBLD3TR2 ~ layer1.ss2"
+  },
+  "psf2/s/SSX 3 (2003-10-20)(EA Canada)(Electronic Arts)[PS2]": {
+    "preferred": "abullys.mpf",
+    "downloads": [
+      "abloops0.mus"
+    ]
+  },
+  "psf2/s/Samurai Western [Samurai Western - Katsugeki Samurai-dou] (2005-06-07)(Acquire)(Atlus)[PS2]": {
+    "preferred": "STAFF_A00001BD.ss2"
+  },
+  "psf2/s/Second Sight (2004-09-03)(Free Radical)(Codemasters)[PS2]": {
+    "preferred": "cs_a0_end_may19_32.ss2"
+  },
+  "psf2/s/Shox [Rally Shox] (2002-09-27)(EA UK)(Electronic Arts)[PS2]": {
+    "downloads": [
+      "DESERT01.MUS",
+      "DESERT02.MPF",
+      "DESERT02.MUS",
+      "FEDESERT.MPF",
+      "FEDESERT.MUS"
+    ]
+  },
+  "psf2/s/Silent Hill - Shattered Memories (2010-01-19)(Climax Group)(Konami)[PS2]": {
+    "preferred": "AFX_20_21.ss2"
+  },
+  "psf2/s/Sims 2, The (2005-10-24)(Maxis)(Electronic Arts)[PS2]": {
+    "streams": {
+      "music_48_title_track": "vgmstream",
+      "music_24_bbcas1": "vgmstream",
+      "music_24_bbcas2": "vgmstream",
+      "music_24_bbcas3": "vgmstream",
+      "music_24_djbooth_fast": "vgmstream",
+      "music_24_djbooth_general_midi": "vgmstream",
+      "music_24_djbooth_med": "vgmstream",
+      "music_24_djbooth_slow": "vgmstream",
+      "stereo_altrock1": "vgmstream",
+      "stereo_altrock2": "vgmstream",
+      "stereo_altrock3": "vgmstream",
+      "stereo_altrock4": "vgmstream",
+      "stereo_amdub1": "vgmstream",
+      "stereo_amdub2": "vgmstream",
+      "stereo_amdub3": "vgmstream",
+      "stereo_amdub4": "vgmstream",
+      "stereo_blue1": "vgmstream",
+      "stereo_blue2": "vgmstream",
+      "stereo_blue3": "vgmstream",
+      "stereo_blue4": "vgmstream",
+      "stereo_blue5": "vgmstream",
+      "stereo_dance1": "vgmstream",
+      "stereo_dance2": "vgmstream",
+      "stereo_dance3": "vgmstream",
+      "stereo_fischer": "vgmstream",
+      "stereo_goth1": "vgmstream",
+      "stereo_goth2": "vgmstream",
+      "stereo_goth3": "vgmstream",
+      "stereo_goth4": "vgmstream",
+      "stereo_kittyshack": "vgmstream",
+      "stereo_lounge1": "vgmstream",
+      "stereo_lounge2": "vgmstream",
+      "stereo_lounge3": "vgmstream",
+      "stereo_lounge4": "vgmstream",
+      "stereo_lounge5": "vgmstream",
+      "stereo_mxpx": "vgmstream",
+      "stereo_numetal1": "vgmstream",
+      "stereo_numetal2": "vgmstream",
+      "stereo_numetal3": "vgmstream",
+      "stereo_paramore": "vgmstream",
+      "stereo_pop1": "vgmstream",
+      "stereo_pop2": "vgmstream",
+      "stereo_punkpop1": "vgmstream",
+      "stereo_punkpop2": "vgmstream",
+      "stereo_reggie": "vgmstream",
+      "stereo_ryan": "vgmstream",
+      "stereo_trivium": "vgmstream"
+    },
+    "header": "codec = PSX\nchannels = @0x08\nsample_rate = @0x0c\ninterleave = @0x10\nstart_offset = @0x00\nnum_samples = data_size\n",
+    "preferred": "music_48_title_track"
+  },
+  "psf2/s/Sims, The - Bustin' Out (2003-12-16)(Maxis)(Electronic Arts)[PS2]": {
+    "streams": {
+      "beaumont": "vgmstream",
+      "devilsdream": "vgmstream",
+      "loadloop": "vgmstream",
+      "sallygoodin": "vgmstream",
+      "sbo_bb1": "vgmstream",
+      "sbo_bb10": "vgmstream",
+      "sbo_bb2": "vgmstream",
+      "sbo_bb3": "vgmstream",
+      "sbo_bb4": "vgmstream",
+      "sbo_bb5": "vgmstream",
+      "sbo_bb6": "vgmstream",
+      "sbo_bb7": "vgmstream",
+      "sbo_bb8": "vgmstream",
+      "sbo_bb9": "vgmstream",
+      "sbo_jazz1": "vgmstream",
+      "sbo_jazz2": "vgmstream",
+      "sbo_jazz3": "vgmstream",
+      "sbo_jazz4": "vgmstream",
+      "sbo_jazz5": "vgmstream",
+      "sbo_pop1": "vgmstream",
+      "sbo_pop2": "vgmstream",
+      "sbo_pop3": "vgmstream",
+      "sbo_pop4": "vgmstream",
+      "sbo_pop5": "vgmstream",
+      "sbo_rap1": "vgmstream",
+      "sbo_rap2": "vgmstream",
+      "sbo_rap3": "vgmstream",
+      "sbo_rap4": "vgmstream",
+      "sbo_rap5": "vgmstream",
+      "sbo_rock1": "vgmstream",
+      "sbo_rock2": "vgmstream",
+      "sbo_rock3": "vgmstream",
+      "sbo_rock4": "vgmstream",
+      "sbo_rock5": "vgmstream",
+      "sbo_tek1": "vgmstream",
+      "sbo_tek2": "vgmstream",
+      "sbo_tek3": "vgmstream",
+      "sbo_tek4": "vgmstream",
+      "sbo_tek5": "vgmstream"
+    },
+    "preferred": "beaumont"
+  },
+  "psf2/s/Siren [Forbidden Siren] (2004-04-20)(SCE Japan Studio)(SCEA)[PS2]": {
+    "preferred": "data01_A00001BD.ss2"
+  },
+  "psf2/s/Sly 2 - Band of Thieves [Kaitou Sly Cooper 2] (2004-09-14)(Sucker Punch)(SCE America)[PS2]": {
+    "preferred": "04_Episode Select.vpk"
+  },
+  "psf2/s/Sly 2 - Band of Thieves [Kaitou Sly Cooper 2] (2004-09-26)(Sucker Punch)(SCE America)[PS2]": {
+    "preferred": "27_Dominate the Dance Floor.vpk"
+  },
+  "psf2/s/Smash Court Tennis Pro Tournament 2 (2004-06-08)(Namco)[PS2]": {
+    "preferred": "SXP0_00000000_A10001BD.ss2"
+  },
+  "psf2/s/Soul Nomad & The World Eaters [Soul Cradle - Sekai wo Kurau Mono] (2007-02-15)(-)(Nippon Ichi Software)[PS2]": {
+    "preferred": "SNDPAK_0000002C.vgmstream",
+    "downloads": [
+      "snd_bgm_st_tbl.dat"
+    ]
+  },
+  "psf2/s/SoulCalibur II [Arcade](2002)(Project Soul)(Namco)[PS2]": {
+    "streams": {
+      "0000.txtp": ""
+    },
+    "preferred": "0000.txtp"
+  },
+  "psf2/s/Spy Hunter 2 (2003-11-24)(Angel Studios)(Midway)[PS2]": {
+    "preferred": "asia_take2_48k.lstm"
+  },
+  "psf2/s/Star Ocean - Till the End of Time (2004-01-22)(tri-Ace)(Square Enix)[PS2]": {
+    "streams": {
+      "00001035": "laac"
+    },
+    "preferred": "00001035"
+  },
+  "psf2/s/Star Trek - Encounters (2006-10-04)(4J Studios)(Bethesda Softworks)[PS2]": {
+    "streams": {
+      "MUS_GEN.txth": ""
+    },
+    "preferred": "MUS_GEN.txth"
+  },
+  "psf2/s/Star Wars - Battlefront (2004-09-17)(Pandemic Studios)(LucasArts)[PS2]": {
+    "streams": {
+      "BES_0000.emo_": "vgmstream"
+    },
+    "preferred": "BES_0000.emo_"
+  },
+  "psf2/s/Star Wars - Bounty Hunter [Star Wars - Jango Fett] (2002-11-19)(-)(Lucasarts)[PS2]": {
+    "preferred": "(mov) 01TRAILR.adx"
+  },
+  "psf2/s/Street Fighter EX3 (2000-03-04)(Arika)(Capcom)[PS2]": {
+    "streams": {
+      "atrc.txtp": ""
+    },
+    "preferred": "atrc.txtp"
+  },
+  "psf2/s/Super Dragon Ball Z (2006-07-18)(Crafts & Meister)(Atari SA)[PS2]": {
+    "preferred": "OKR.ADX"
+  },
+  "psf2/t/Taz Wanted (2002-09-17)(Blitz)(Infogrames)[PS2]": {
+    "exclude": true
+  },
+  "psf2/t/Technic Beat (2002-11-07)(Arika)[PS2]": {
+    "streams": {
+      "ch_sel.txtp": ""
+    },
+    "preferred": "ch_sel.txtp"
+  },
+  "psf2/t/Tekken 5 (2005-02-24)(Namco)[PS2]": {
+    "preferred": "BGM_etc01.nps"
+  },
+  "psf2/t/The Mummy Returns (2001-10-03)(Blitz Games)(Universal Interactive)[PS2]": {
+    "downloads": [
+      "musicaction1.wav",
+      "musicaction2.str",
+      "musicaction2.wav",
+      "musicaction3.str",
+      "musicaction3.wav",
+      "musicaction4.wav",
+      "musicapartment.wav",
+      "musicbelgravia.wav",
+      "musiccairo.wav",
+      "musicjungle.wav",
+      "musickarnak.wav",
+      "musiclibrary.wav",
+      "musicmuseum.wav",
+      "musicnetherworld.wav",
+      "musicscorpionking.wav",
+      "musictemple.wav"
+    ]
+  },
+  "psf2/t/Tiger Woods PGA Tour 2002 (2002-02-26) (Electronic Arts Redwood Shores Studio)(EA Sports)[PS2]": {
+    "streams": {
+      "593 - AudioStm_03b60000.PS2": "vgmstream"
+    },
+    "preferred": "593 - AudioStm_03b60000.PS2"
+  },
+  "psf2/t/Tiger Woods PGA Tour 2005 (2004-09-20)(EA Redwood Shores)(Electronic Arts)[PS2]": {
+    "streams": {
+      "AUDIOSTM.SAB.txth": ""
+    },
+    "preferred": "AUDIOSTM.SAB.txth"
+  },
+  "psf2/t/Time Crisis - Crisis Zone [Crisis Zone] (2004-10-19)(TOSE)(Namco)[PS2]": {
+    "streams": {
+      "BGM01.NSF": "nsf",
+      "BGM02.NSF": "nsf",
+      "BGM03.NSF": "nsf",
+      "BGM04.NSF": "nsf",
+      "BGM05.NSF": "nsf",
+      "BGM06.NSF": "nsf",
+      "BGM07.NSF": "nsf",
+      "BGM08.NSF": "nsf",
+      "BGM09.NSF": "nsf",
+      "BGM10.NSF": "nsf",
+      "BGM11.NSF": "nsf",
+      "BGM12.NSF": "nsf",
+      "BGM13.NSF": "nsf",
+      "BGM14.NSF": "nsf",
+      "BGM15.NSF": "nsf",
+      "BGM16.NSF": "nsf",
+      "BGM17.NSF": "nsf",
+      "BGM18.NSF": "nsf",
+      "BGM19.NSF": "nsf",
+      "BGM20.NSF": "nsf",
+      "BGM21.NSF": "nsf",
+      "BGM22.NSF": "nsf",
+      "BGM23.NSF": "nsf",
+      "BGM24.NSF": "nsf",
+      "BGM25.NSF": "nsf",
+      "BGM26.NSF": "nsf",
+      "BGM27.NSF": "nsf",
+      "BGM28.NSF": "nsf",
+      "BGM29.NSF": "nsf",
+      "BGM30.NSF": "nsf"
+    },
+    "preferred": "BGM01.NSF"
+  },
+  "psf2/t/Tokobot Plus - Mysteries of The Karakuri [Korobot Adventure] (2006-10-24)(-)(Tecmo)[PS2]": {
+    "preferred": "movie/demo_movie_02_A00001BD.ss2"
+  },
+  "psf2/t/Tom Clancy's Ghost Recon 2 (2004-11-30)(Red Storm Entertainment)(Ubisoft)[PS2]": {
+    "preferred": "GR2MOVIE/(mov NK) AFTER_S01_04_PAL.ss2"
+  },
+  "psf2/t/Tom Clancy's Ghost Recon 2 (2004-11-30)(Red Storm)(Ubisoft)[PS2]": {
+    "preferred": "GR2MOVIE/(mov NK) AFTER_S01_04_PAL.ss2"
+  },
+  "psf2/t/Transformers (2003-10-30)(Winkysoft)(Atlus)[PS2]": {
+    "preferred": "D_MOVIE.BIN_00000001_A00001BD.ss2"
+  },
+  "psf2/t/Turok - Evolution (2002-08-28)(-)(Acclaim)[PS2]": {
+    "preferred": "sound0_22415_0x041d1d02.ss2"
+  },
+  "psf2/u/Under the Skin [Meiwaku Seijin - Panic Maker] (2004-10-12)(Capcom)[PS2]": {
+    "preferred": "MEGARPG_A00001BD.ss2"
+  },
+  "psf2/v/Valkyrie Profile 2 - Silmeria (2006-06-22)(tri-Ace)(Square Enix)[PS2]": {
+    "streams": {
+      "00000023": "laac"
+    },
+    "preferred": "00000023"
+  },
+  "psf2/w/WWE Smackdown vs. Raw 2008 (2007-11-09)(Yuke's)(THQ)[PS2]": {
+    "preferred": "(mov) LOGOS.adx"
+  },
+  "psf2/w/Wave Rally (2001-11-26)(Opus)(Eidos)[PS2]": {
+    "preferred": "WAVE_A00001BD.ss2"
+  },
+  "psf2/x/XIII (2003-11-18)(Ubisoft Paris)(Ubisoft)[PS2][unsorted]": {
+    "exclude": true
+  },
+  "psf2/y/Yu-Gi-Oh! Capsule Monster Coliseum (2004-10-26)(WinkySoft)(Konami)[PS2]": {
+    "preferred": "MOV000_A00001BD.ss2"
+  },
+  "psf2/y/Yu-Gi-Oh! GX The Beginning of Destiny [Yu-Gi-Oh! GX Tag Force Evolution] (2007-12-06)(Konami)[PS2]": {
+    "preferred": "MV08_A_A00001BD.ss2"
+  },
+  "psf2/z/Zapper - One Wicked Cricket! (2002-11-03)(Blitz)(Infogrames)[PS2]": {
+    "preferred": "VIDEO/BLITZ_25_A00001BD.ss2"
+  },
+  "psf2/z/Zatch Bell Mamodo Battles [Konjiki no Gash Bell!! Yuujou Tag Battle 2] (2005-10-19)(Eighting)(Bandai)[PS2]": {
+    "preferred": "JP/CM0_A00001BD.ss2"
+  },
+  "psf2/z/Zatch Bell! Mamodo Fury [Konjiki no Gash Bell!! Gekitou! Saikyou no Mamonotachi] (2006-09-19)(Mechanic Arms)(Bandai)[PS2]": {
+    "streams": {
+      "gameover.txtp": ""
+    },
+    "preferred": "gameover.txtp"
+  }
+}

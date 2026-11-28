@@ -10,7 +10,9 @@ import subprocess
 from gamedb.catalog.cartridges import verified_roms_sql
 from gamedb.catalog.neogeo import PLATFORM as NEOGEO, SET_NAME as NEOGEO_SET, add_arcade_sets, arcade_sets_sql
 from gamedb.catalog.disc_catalog import DISC_ADDON_PARENTS, DISC_SYSTEMS
-from gamedb.catalog.retail import HANDHELD_PLATFORMS, RETAIL_PLATFORMS, retail_tables
+from gamedb.catalog.retail import (
+    HANDHELD_CATALOG_PLATFORMS, RETAIL_PLATFORMS, V2_CATALOG_PLATFORMS, published_platforms_sql, retail_tables,
+)
 from gamedb.catalog.software_identity import SOFTWARE_KEY_SQL
 from gamedb.config import PROJECT_ROOT
 from gamedb.explorer.cache import JsonResponseCache
@@ -348,13 +350,9 @@ class CatalogRepository:
         table, _, _ = retail_tables(platform)
         return self._read_listing(f"SELECT to_jsonb(to_regclass('{table}') IS NOT NULL)")
 
-    def published_retail_platforms(self):
-        tables = ", ".join(f"('{platform}', '{retail_tables(platform)[0]}')" for platform in RETAIL_PLATFORMS)
-        return self._read_listing(f"""
-            SELECT coalesce(jsonb_agg(platform ORDER BY platform), '[]'::jsonb)
-            FROM (VALUES {tables}) AS retail(platform, relation)
-            WHERE to_regclass(relation) IS NOT NULL
-        """)
+    def published_retail_platforms(self, *, catalog_only=False):
+        platforms = V2_CATALOG_PLATFORMS if catalog_only else RETAIL_PLATFORMS
+        return self._read_listing(published_platforms_sql(platforms))
 
     def locally_backed_retail_platforms(self, published):
         """Find published catalogs with an original match or a reviewed local variant."""
@@ -477,7 +475,7 @@ class CatalogRepository:
                     release->'artwork'->'marquee', release->'artwork'->'cartridge',
                     release->'artwork'->'title', release->'artwork'->'snap', release->'artwork'->'logo'
                 ], NULL))[2],
-            """ if platform in HANDHELD_PLATFORMS or platform == "virtualboy" else "",
+            """ if platform in HANDHELD_CATALOG_PLATFORMS else "",
         ))
 
     def retail_browse_revision(self, platform):

@@ -12,7 +12,6 @@ from bs4 import BeautifulSoup
 from sqlalchemy import text
 
 from gamedb.config import PROJECT_ROOT
-from gamedb.database import create_database_engine
 
 from . import retail
 from .cartridges import COUNTRY_MARKETS, VERIFIED_ROM_SQL
@@ -468,32 +467,26 @@ def seed_cartridge(platform, report=None, *, publish_catalog=False, sources=None
     catalog["enrichmentSources"] = [
         *reference.get("additionalSources", ()), *({"url": source.url, "sha256": source.digest} for source in indexes.values()),
     ]
-    engine = create_database_engine()
-    try:
-        with engine.connect().execution_options(isolation_level="REPEATABLE READ") as connection, connection.begin():
-            connection.exec_driver_sql(f"SELECT pg_advisory_xact_lock(hashtext('gamedb.{platform}-retail'))"
-                                       if publish_catalog else "SET TRANSACTION READ ONLY")
-            _match(connection, platform, catalog, reference, indexes, markets)
-            add_descriptions_and_art(connection, catalog, indexes, reference,
-                                     platforms={LAUNCHBOX[platform], *({"Philips Videopac+"} if platform == "odyssey2" else ())},
-                                     thumbnails=THUMBNAILS, thumbnail_key=platform, country_markets=COUNTRIES)
-            if artwork := reference.get("reviewedArtwork"):
-                add_reviewed_artwork(catalog, platform, indexes, artwork, thumbnails=THUMBNAILS)
-            add_manuals(catalog, {}, reviewed=_manual_matches(platform, catalog, reference, indexes.get("manuals.html")))
-            soundtrack_review = reference.get("soundtracks", {})
-            formats = ("vgm", "vgz", "kss", "mp3", "ogg", "flac") if platform == "virtualboy" else ("vgm", "vgz", "kss")
-            catalog["summary"]["soundtracks"] = add_soundtracks(
-                connection, catalog, platform=tuple(soundtrack_review.get("system", SYSTEMS[platform])),
-                secondary_platform=None, formats=soundtrack_review.get("formats", formats),
-                aliases=soundtrack_review.get("aliases", ()), reviewed_sources=soundtrack_review.get("sources"),
-            )
-            catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog, markets=markets)
-            if issues:
-                catalog["summary"]["sourceWarnings"] = issues
-            if publish_catalog:
-                retail.publish(connection, catalog, platform)
-    finally:
-        engine.dispose()
+    with retail.catalog_transaction(platform if publish_catalog else None) as connection:
+        _match(connection, platform, catalog, reference, indexes, markets)
+        add_descriptions_and_art(connection, catalog, indexes, reference,
+                                 platforms={LAUNCHBOX[platform], *({"Philips Videopac+"} if platform == "odyssey2" else ())},
+                                 thumbnails=THUMBNAILS, thumbnail_key=platform, country_markets=COUNTRIES)
+        if artwork := reference.get("reviewedArtwork"):
+            add_reviewed_artwork(catalog, platform, indexes, artwork, thumbnails=THUMBNAILS)
+        add_manuals(catalog, {}, reviewed=_manual_matches(platform, catalog, reference, indexes.get("manuals.html")))
+        soundtrack_review = reference.get("soundtracks", {})
+        formats = ("vgm", "vgz", "kss", "mp3", "ogg", "flac") if platform == "virtualboy" else ("vgm", "vgz", "kss")
+        catalog["summary"]["soundtracks"] = add_soundtracks(
+            connection, catalog, platform=tuple(soundtrack_review.get("system", SYSTEMS[platform])),
+            secondary_platform=None, formats=soundtrack_review.get("formats", formats),
+            aliases=soundtrack_review.get("aliases", ()), reviewed_sources=soundtrack_review.get("sources"),
+        )
+        catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog, markets=markets)
+        if issues:
+            catalog["summary"]["sourceWarnings"] = issues
+        if publish_catalog:
+            retail.publish(connection, catalog, platform)
     if report is not None:
         retail.write_report(report, catalog)
     return {"published": publish_catalog, **catalog["summary"]}

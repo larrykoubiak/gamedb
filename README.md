@@ -127,7 +127,7 @@ consoles where applicable, with an **Others** row for the remaining handhelds.
 Each card has a system wordmark. Accessories such as PocketStation
 and the Dreamcast VMU appear in their host console’s generation. The section
 covers cartridges, PSP UMDs, DSiWare, dedicated Game & Watch units, and the
-downloadable libraries of systems such as Playdate and P-ECE.
+downloadable libraries of systems such as P-ECE.
 The catalogs show a release’s market when the source records one and offer
 archive downloads when the local inventory confirms the original files.
 
@@ -150,11 +150,34 @@ verifies the patch against the matching local ROM. It stores its index and
 patch files under `data/media/handheld-translations/<platform>`. GBA and
 Nintendo DS xdelta patches use `xdelta3`.
 
-The catalog uses the indexed VGM library for cartridge and DS music. PSP,
-Nintendo 3DS, and Vita game pages also offer matching JoshW archives and
-load their supported tracks on demand. The original 3DS and Vita releases
-in this pass use external release metadata. Retained 3DS undubs appear where
-their title, market, and local archive could be confirmed.
+The catalog uses the indexed VGM library for cartridge and DS music. PSP
+game pages also offer matching JoshW archives and load their supported tracks
+on demand.
+
+## V2 catalog completion
+
+The V2 retail catalog covers hardware through the seventh generation. The
+read-only completion report uses the same platform scope, groups Home consoles
+and Handhelds by platform, and includes subtotals for each type.
+
+```sh
+mkdir -p data/logs
+docker compose --profile public exec -T explorer \
+  python -m gamedb.explorer catalog-completion --format csv > data/logs/retail-catalog-completion.csv
+```
+
+Each title coverage rate uses the platform's published titles across its listed
+markets as the denominator. Add-on releases count toward their parent
+platform's title coverage. A ROM match can be a verified original or a reviewed
+local prepatched archive. The report also counts titles with linked artwork,
+linked box art, locally available indexed manuals, indexed soundtrack tracks
+or archives, and on-demand soundtrack sources.
+
+The translation counts show indexed entries with a local patch file and the
+distinct indexed targets in the verified retail ROM inventory. A target can be
+a cartridge revision, a disc set, or a complete arcade set. Several translations
+can share a target. Use `--format json` for structured output with the generation
+time and platform keys.
 
 ## Neo Geo retail catalog
 

@@ -191,18 +191,6 @@
   --era-wash: #222d2d;
 }
 
-[data-era="8th"] {
-  --era-accent: #e7aabd;
-  --era-band: #382a32;
-  --era-wash: #2c2428;
-}
-
-[data-era="9th"] {
-  --era-accent: #cbd394;
-  --era-band: #323726;
-  --era-wash: #282d22;
-}
-
 .system-matrix th,
 .system-matrix td {
   text-align: start;

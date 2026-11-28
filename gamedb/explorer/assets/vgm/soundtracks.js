@@ -405,7 +405,7 @@ function renderSoundtracks(container, soundtracks, {compact = false} = {}) {
     picker.value = String(index);
     playable = album.tracks.filter(track => track.playable);
     libraries = album.assets.filter(asset => asset.kind !== "archive").map(({name, url}) => ({name, url}));
-    selected = playable[0];
+    selected = playable.find(track => track.asset.preferred) || playable[0];
     highlighted = null;
     subtune = 0;
     count.textContent = `${album.tracks.length} ${album.tracks.length === 1 ? "track" : "tracks"}`;

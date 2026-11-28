@@ -18,6 +18,7 @@ from gamedb.vgm.importer import resolve
 from gamedb.vgm.inventory import C64, GB, GBC, PLAYSTATION, PSF_COLLECTION, SNES, ST, Soundtrack, _music_suffixes, identify, scan
 from gamedb.vgm.matching import TitleIndex, match_sid, psf_album, reviewed_titles, sid_claim
 from gamedb.vgm.stream_formats import vgmstream_formats
+from gamedb.vgm.stream_layout import stage_stream_companions, stage_stream_recipe
 from gamedb.vgm.tags import add_track_tags, read_tags, stream_tags
 
 
@@ -35,6 +36,51 @@ def stored_lha_member(name, contents):
 
 
 class InventoryTests(unittest.TestCase):
+    def test_restores_named_stream_header_and_name_table_from_archive(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive = root / "JoshW/psf2/e/Example (2004-01-01)(Studio)[PS2].7z"
+            archive.parent.mkdir(parents=True)
+            header = b"codec = PSX\nname_table = *\nsample_rate = name_value\n"
+            names = b"Opening: 44100\n"
+            with file_writer(str(archive), "7zip") as stream:
+                for name, content in (("music/Opening.vgmstream", b"data"), ("music/.vgmstream.txth", header),
+                                      ("music/.names.txt", names), ("other/.names.txt", b"unused")):
+                    stream.add_file_from_memory(name, len(content), content)
+            album, = scan(root)
+            track = next(asset for asset in album.assets if asset["kind"] == "track")
+            original = root / track["name"]
+            original.write_bytes(b"data")
+
+            self.assertTrue(stage_stream_companions(root, track, original))
+            self.assertEqual((root / ".vgmstream.txth").read_bytes(), header)
+            self.assertEqual((root / ".names.txt").read_bytes(), names)
+            self.assertEqual(original.read_bytes(), b"data")
+
+    def test_reviewed_ps2_playlist_stages_only_its_archive_local_audio(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            name = "example (2004-01-01)(Studio)[PS2]"
+            archive = root / f"JoshW/psf2/e/{name}.7z"
+            archive.parent.mkdir(parents=True)
+            playlist = b"audio/Music.SDB#2\n"
+            with file_writer(str(archive), "7zip") as stream:
+                for filename, content in (("Opening.txtp", playlist), ("audio/Music.SDB", b"audio"),
+                                          ("Invalid.txtp", b"../secret.wav\n")):
+                    stream.add_file_from_memory(filename, len(content), content)
+            review = {f"psf2/e/{name}": {"streams": {"Opening.txtp": ""}, "preferred": "Opening.txtp"}}
+            with patch("gamedb.vgm.inventory.ps2_playback_reviews", return_value=review):
+                album, = scan(root)
+            opening = next(asset for asset in album.assets if asset["kind"] == "track")
+            self.assertEqual(opening["format"], "vgmstream")
+            self.assertTrue(opening["preferred"])
+            stage_stream_recipe(root, opening, root / opening["name"])
+            self.assertEqual((root / "Opening.txtp").read_bytes(), playlist)
+            self.assertEqual((root / "audio/Music.SDB").read_bytes(), b"audio")
+            invalid = next(asset for asset in album.assets if asset["name"] == "Invalid.txtp")
+            with self.assertRaisesRegex(ValueError, "Invalid soundtrack companion path"):
+                stage_stream_recipe(root, invalid, root / invalid["name"])
+
     def test_decoder_formats_are_shared_by_archive_inventory_and_playback(self):
         info = {"extensions": {"vgm": ["VSV", "svag", "spc", "txth"], "common": ["mp+", "mp3"]}}
         vgmstream_formats.cache_clear()

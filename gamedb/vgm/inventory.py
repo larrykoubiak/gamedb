@@ -16,6 +16,7 @@ from gamedb.launchbox.matching import literal_title_key
 from .amiga import AMIGA, AMIGA_CD32, AMIGA_CDTV, apply_game_notes, archived_game_alias, module_format
 from .archives import members as archive_members, safe_member
 from .joshw import COLLECTION as JOSHW_COLLECTION, PSF_COLLECTION, platform as joshw_platform, soundtrack_name
+from .playback_reviews import apply_playback_review, ps2_playback_reviews
 from .stream_formats import STREAM_RECIPES, vgmstream_formats
 
 NES = ("Nintendo", "Nintendo Entertainment System")
@@ -78,7 +79,7 @@ NATIVE_AUDIO = {
     ".nsf", ".nsfe", ".sid", ".gbs", ".ay", ".ym", ".snd", ".sndh", ".sc68", ".vgm", ".vgz",
     ".spc", ".sgc", ".psf", ".minipsf", ".psf2", ".minipsf2", ".snsf", ".minisnsf", ".vsv",
     ".mib", ".ss2", ".genh", ".xa", ".str", ".bgm", ".mod", ".xm", ".stx", ".sa", ".mid",
-    ".mmf", ".ape", ".aif", ".aiff", ".aifc", ".it", ".s3m", ".med", ".okt",
+    ".mmf", ".ape", ".aif", ".aiff", ".aifc", ".tak", ".it", ".s3m", ".med", ".okt",
 }
 SUFFIXES = ARCHIVES | BROWSER_AUDIO | NATIVE_AUDIO | DEPENDENCIES
 NOTES_COLLECTIONS = frozenset({
@@ -226,13 +227,13 @@ def zip_tracks(root: Path, asset: dict, *, formats=SUFFIXES - ARCHIVES):
                                 size=member.file_size, crc=f"{member.CRC:08x}")
 
 
-def packed_tracks(root, asset, *, amiga=False, formats=None):
+def packed_tracks(root, asset, *, amiga=False, formats=None, reviewed_members=()):
     path = asset["source_path"]
     archive = root / path
     stat = archive.stat()
     for number, name, size in archive_members(archive, asset["format"]):
         suffix = PurePosixPath(name).suffix.strip().lower()
-        if formats is not None and suffix not in formats:
+        if formats is not None and suffix not in formats and name not in reviewed_members:
             continue
         track = asset_for(path, stat, member_no=number, member_name=name, size=size)
         if amiga:
@@ -265,6 +266,8 @@ def tracks_for_set(root, album):
         formats = formats | {".txt"}
     elif album.collection in {NEOGEO_COLLECTION, SMS_POWER_COLLECTION}:
         formats = {".vgm", ".vgz", ".txt"}
+    reviewed_members = (ps2_playback_reviews().get(album.source_name, {}).get("streams", {})
+                        if album.system == PS2 and album.collection == JOSHW_COLLECTION else ())
     for asset in assets[:]:
         try:
             if asset["format"] == "zip":
@@ -275,7 +278,8 @@ def tracks_for_set(root, album):
                 tracks = list(packed_tracks(root, asset, formats={".gbs", ".m3u", ".txt"}))
             elif asset["format"] == "7z" and album.collection in {JOSHW_COLLECTION, PSF_COLLECTION, NEOGEO_COLLECTION}:
                 amiga = album.system in {AMIGA, AMIGA_CD32, AMIGA_CDTV}
-                tracks = list(packed_tracks(root, asset, amiga=amiga, formats=None if amiga else formats))
+                tracks = list(packed_tracks(root, asset, amiga=amiga, formats=None if amiga else formats,
+                                            reviewed_members=reviewed_members))
             else:
                 continue
         except (BadZipFile, ArchiveError):
@@ -346,6 +350,10 @@ def scan(root: Path, *, subdirectory: Path | None = None, source_paths: set[str]
         if soundtrack.collection == JOSHW_COLLECTION:
             package = next((asset for asset in assets if asset["kind"] == "archive"), assets[0])
             soundtrack.source_evidence = {"joshwPath": package["source_path"].partition("/")[2]}
+            if soundtrack.system == PS2 and (review := ps2_playback_reviews().get(soundtrack.source_name)):
+                apply_playback_review(assets, review)
+                if review.get("exclude"):
+                    soundtrack.review_only = True
             if soundtrack.system in {AMIGA_CD32, AMIGA_CDTV} and (alias := archived_game_alias(root, soundtrack)):
                 title, entry = alias
                 soundtrack.aliases = tuple(dict.fromkeys((*soundtrack.aliases, title)))

@@ -15,7 +15,6 @@ from gamedb.catalog.references import MAME, MAME_RAW, read_index
 from gamedb.catalog.retail_media import add_descriptions_and_art
 from gamedb.catalog.soundtracks import add_soundtracks
 from gamedb.config import PROJECT_ROOT
-from gamedb.database import create_database_engine
 
 
 PLATFORM = "pcengine"
@@ -126,31 +125,23 @@ def seed_pcengine(html_path=None, report=None, *, publish_catalog=False, sources
     catalog["enrichmentSources"] = [{"url": source.url, "sha256": source.digest} for source in sources_used]
     records = [record for filename in SOFTWARE_LISTS if filename in indexes
                for record in hucard_records(indexes[filename].content, filename)]
-    engine = create_database_engine()
-    try:
-        with engine.connect().execution_options(isolation_level="REPEATABLE READ") as connection, connection.begin():
-            if publish_catalog:
-                connection.exec_driver_sql("SELECT pg_advisory_xact_lock(hashtext('gamedb.pcengine-retail'))")
-            else:
-                connection.exec_driver_sql("SET TRANSACTION READ ONLY")
-            match_hucards(connection, catalog, records, reference)
-            add_descriptions_and_art(connection, catalog, indexes, reference, platforms={"NEC TurboGrafx-16"},
-                                     thumbnails=THUMBNAILS, thumbnail_key=PLATFORM, country_markets=COUNTRY_MARKETS)
-            add_manuals(catalog, indexes, reference, scans)
-            catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog, ARCHIVE_MARKETS)
-            catalog["summary"]["mediaTitles"] = dict(Counter(
-                field for game in catalog["games"]
-                for field in ("manuals", "artwork") if any(release.get(field) for release in game["releases"])
-            ))
-            catalog["summary"]["soundtracks"] = _add_hucard_soundtracks(connection, catalog, reference)
-            if warnings:
-                catalog["summary"]["sourceWarnings"] = warnings
-            for addon in (ADDONS[PLATFORM], DISC_ADDONS[PLATFORM]):
-                add_retail_addon(connection, catalog, directory, addon, ARCHIVE_MARKETS)
-            if publish_catalog:
-                retail.publish(connection, catalog, PLATFORM)
-    finally:
-        engine.dispose()
+    with retail.catalog_transaction("pcengine" if publish_catalog else None) as connection:
+        match_hucards(connection, catalog, records, reference)
+        add_descriptions_and_art(connection, catalog, indexes, reference, platforms={"NEC TurboGrafx-16"},
+                                 thumbnails=THUMBNAILS, thumbnail_key=PLATFORM, country_markets=COUNTRY_MARKETS)
+        add_manuals(catalog, indexes, reference, scans)
+        catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog, ARCHIVE_MARKETS)
+        catalog["summary"]["mediaTitles"] = dict(Counter(
+            field for game in catalog["games"]
+            for field in ("manuals", "artwork") if any(release.get(field) for release in game["releases"])
+        ))
+        catalog["summary"]["soundtracks"] = _add_hucard_soundtracks(connection, catalog, reference)
+        if warnings:
+            catalog["summary"]["sourceWarnings"] = warnings
+        for addon in (ADDONS[PLATFORM], DISC_ADDONS[PLATFORM]):
+            add_retail_addon(connection, catalog, directory, addon, ARCHIVE_MARKETS)
+        if publish_catalog:
+            retail.publish(connection, catalog, PLATFORM)
     if report is not None:
         retail.write_report(report, catalog)
     return {"revision": catalog["source"]["revision"], "published": publish_catalog, **catalog["summary"]}

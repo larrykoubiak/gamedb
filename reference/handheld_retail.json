@@ -1369,6 +1369,12 @@
       "source": "http://redump.org/discs/system/psp/",
       "reason": "U.S. retail UMDs, excluding demo, kiosk, sampler and installer discs.",
       "markets": ["NA"],
+      "mergedTitles": {
+        "Everybody's Golf 2": "Hot Shots Golf - Open Tee 2",
+        "Final Fantasy II": "Final Fantasy II - 20th Anniversary Edition",
+        "Metal Gear Acid": "Metal Gear Ac!d",
+        "Metal Gear Acid 2": "Metal Gear Ac!d^2"
+      },
       "excludedTitles": [
         "7 At One Stroke - UMD Demo by Sony DCE",
         "Demo Disc for PSP Vol. 1",

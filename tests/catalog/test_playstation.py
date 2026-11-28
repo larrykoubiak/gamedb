@@ -145,6 +145,7 @@ class PlaystationArchiveTests(unittest.TestCase):
             """)
             result = connection.execute(sql, {
                 "manufacturer": "Sony", "system": "PlayStation", "regions": ["US"],
+                "collection": "Redump", "inferred_region": None, "archive_names": None,
             }).mappings().all()
         release, = result
         self.assertEqual(release["archiveNames"], ["1.zip", "2.zip"])

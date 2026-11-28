@@ -1,6 +1,7 @@
 """Match and publish retail catalogs against GameDB inventory."""
 
 from collections import Counter, defaultdict
+from contextlib import contextmanager
 import csv
 from itertools import product
 import json
@@ -13,6 +14,7 @@ from sqlalchemy import text
 
 from gamedb.catalog.retail_source import known_credit
 from gamedb.catalog.software_identity import SOFTWARE_KEY_SQL
+from gamedb.database import create_database_engine
 from gamedb.launchbox.matching import title_key
 
 
@@ -82,11 +84,36 @@ HANDHELD_SYSTEMS = {
     "megaduck": ("Welback", "Mega Duck / Cougar Boy", "Mega Duck / Cougar Boy"),
 }
 HANDHELD_PLATFORMS = {key: label for key, (_, _, label) in HANDHELD_SYSTEMS.items()}
+HANDHELD_CATALOG_PLATFORMS = (*HANDHELD_PLATFORMS, "virtualboy")
 RETAIL_PLATFORMS = {"snes": "SNES", "megadrive": "Mega Drive", "nes": "NES / Famicom",
                     "playstation": "PlayStation (US)", "neogeo": "Neo Geo", "mastersystem": "Master System",
                     "pcengine": "PC Engine / TurboGrafx-16", "n64": "Nintendo 64", "saturn": "Sega Saturn",
                     "jaguar": "Atari Jaguar", **OPTICAL_RETAIL_PLATFORMS, **CLASSIC_CARTRIDGE_PLATFORMS,
                     **HANDHELD_PLATFORMS}
+RETAIL_GENERATIONS = {
+    platform: generation
+    for generation, platforms in {
+        2: ("advision", "arcadia", "astrocade", "atari2600", "atari5200", "channelf", "colecovision", "creativision",
+            "gamewatch", "intellivision", "odyssey2", "studio2", "vc4000", "vectrex"),
+        3: ("atari7800", "gamepock", "gx4000", "mastersystem", "myvision", "nes", "pv1000", "scv", "xegs"),
+        4: ("cdi", "cdtv", "copera", "gamate", "gamegear", "gamemaster", "gb", "lynx", "megadrive", "megaduck",
+            "neogeo", "pcengine", "picno", "pico", "snes", "superacan", "supervision"),
+        5: ("3do", "cd32", "designmaster", "gamecom", "gbc", "jaguar", "loopy", "marty", "n64", "ngp", "pcfx",
+            "pippin", "playdia", "playstation", "pocketchallengew", "pocketstation", "saturn", "virtualboy"),
+        6: ("cybiko", "cybikoxtreme", "dreamcast", "gamecube", "gameking", "gba", "gp32", "leapster", "ngage",
+            "ngpc", "nuon", "pece", "playstation2", "pocketchallengev2", "pokemini", "vmu", "vsmile", "wonderswan",
+            "wonderswancolor"),
+        7: ("dsi", "gameking3", "gp2x", "nds", "pandora", "psp"),
+        8: ("3ds", "psvita"),
+        9: ("analoguepocket", "playdate"),
+    }.items()
+    for platform in platforms
+}
+V2_CATALOG_MAX_GENERATION = 7
+V2_CATALOG_PLATFORMS = {
+    platform: label for platform, label in RETAIL_PLATFORMS.items()
+    if RETAIL_GENERATIONS[platform] <= V2_CATALOG_MAX_GENERATION
+}
 ARCHIVE_MARKETS = {
     "JP": {"JP"},
     "NA": {"US", "CA", "MX"},
@@ -193,6 +220,34 @@ def retail_tables(platform):
         raise ValueError(f"Unknown retail platform {platform!r}")
     prefix = {"3do": "threedo", "3ds": "threeds"}.get(platform, platform)
     return tuple(f"app.{prefix}_retail_{part}" for part in ("catalog", "image", "soundtrack"))
+
+
+def published_platforms_sql(platforms=RETAIL_PLATFORMS):
+    tables = ", ".join(f"('{platform}', '{retail_tables(platform)[0]}')" for platform in platforms)
+    return f"""
+        SELECT coalesce(jsonb_agg(platform ORDER BY platform), '[]'::jsonb)
+        FROM (VALUES {tables}) AS retail(platform, relation)
+        WHERE to_regclass(relation) IS NOT NULL
+    """
+
+
+@contextmanager
+def catalog_transaction(publish_platform=None, *, engine=None):
+    """Read a consistent snapshot or lock one platform for publication."""
+    owns_engine = engine is None
+    if owns_engine:
+        engine = create_database_engine()
+    try:
+        with engine.connect().execution_options(isolation_level="REPEATABLE READ") as connection, connection.begin():
+            if publish_platform is None:
+                connection.exec_driver_sql("SET TRANSACTION READ ONLY")
+            else:
+                connection.execute(text("SELECT pg_advisory_xact_lock(hashtext(:catalog))"),
+                                   {"catalog": f"gamedb.{publish_platform}-retail"})
+            yield connection
+    finally:
+        if owns_engine:
+            engine.dispose()
 
 
 def read_archives(connection, manufacturer, system, verified_archives=(), *, secondary_system=None, distribution_channels=()):

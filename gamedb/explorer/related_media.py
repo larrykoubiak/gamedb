@@ -19,6 +19,7 @@ from stat import S_ISREG
 from urllib.parse import quote, urlsplit
 from zipfile import BadZipFile, ZipFile
 
+from gamedb.catalog.disc_catalog import DISC_ADDON_PARENTS
 from gamedb.catalog.manuals import manual_key
 from gamedb.catalog.patching import N64_DISK_LAYOUT, apply_translation, rom_size_limit, supports_patching
 from gamedb.catalog.translations import (
@@ -154,6 +155,17 @@ def _read_translation_index(path, revision):
     return records, by_signature
 
 
+def translation_roots():
+    roots = {
+        platform: Path(os.environ.get(f"GAMEDB_{platform.upper()}_TRANSLATION_ROOT") or root)
+        for platform, root in TRANSLATION_ROOTS.items()
+    }
+    for addon, parent in DISC_ADDON_PARENTS.items():
+        if not os.environ.get(f"GAMEDB_{addon.upper()}_TRANSLATION_ROOT"):
+            roots[addon] = roots[parent] / addon
+    return roots
+
+
 def translation_index_revision(root):
     if root is None:
         return None
@@ -256,12 +268,32 @@ def add_local_translations(game, root, platform="snes"):
             release["translations"] = [*sorted(matches.values(), key=translation_order), *release.get("translations", ())]
 
 
-def add_translation_availability(games, root, extra_roots=()):
+def available_translation_signatures(roots):
     available = set()
-    for index in (root, *extra_roots):
+    for index in roots:
         _, by_signature = _translation_index(index)
         available.update(signature for signature, records in by_signature.items()
                          if any(_translation_location(index, record) for record in records))
+    return available
+
+
+def translation_inventory_counts(roots, verified_signatures):
+    """Count local translation entries and distinct bases in the verified inventory."""
+    translations = set()
+    targets = set()
+    for root in roots:
+        records, _ = _translation_index(root)
+        for record in records.values():
+            if _translation_location(root, record):
+                translations.add(record["key"])
+            if signatures := verified_signatures.intersection(record["signatures"]):
+                base = record.get("baseSha1") or record.get("baseMd5")
+                targets.update((base,) if base else signatures)
+    return len(translations), len(targets)
+
+
+def add_translation_availability(games, root, extra_roots=()):
+    available = available_translation_signatures((root, *extra_roots))
     for game in games:
         for release in game["releases"]:
             signatures = release.pop("archiveSignatures", ())
@@ -292,7 +324,6 @@ def serve_retail_translation(handler, platform, key):
 
 
 def serve_retail_translation_rom(handler, signature, key, *, disc_only=False):
-    from gamedb.catalog.disc_catalog import DISC_ADDON_PARENTS
     from gamedb.explorer.server import _resolve_rom_path
 
     for platform, root in handler.server.retail_translation_roots.items():

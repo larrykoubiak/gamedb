@@ -12,7 +12,6 @@ from bs4 import BeautifulSoup
 from sqlalchemy import text
 
 from gamedb.config import PROJECT_ROOT
-from gamedb.database import create_database_engine
 
 from . import retail
 from .cartridges import VERIFIED_ROM_SQL
@@ -192,36 +191,30 @@ def seed_jaguar(html_path=None, report=None, *, publish_catalog=False, sources=N
         except (OSError, ValueError) as error:
             warnings.append(f"{filename}: {error}")
     catalog["enrichmentSources"] = [{"url": source.url, "sha256": source.digest} for source in indexes.values()]
-    engine = create_database_engine()
-    try:
-        with engine.connect().execution_options(isolation_level="REPEATABLE READ") as connection, connection.begin():
-            connection.exec_driver_sql("SELECT pg_advisory_xact_lock(hashtext('gamedb.jaguar-retail'))" if publish_catalog
-                                       else "SET TRANSACTION READ ONLY")
-            archives = _no_intro_archives(connection)
-            tosec, verified = _reviewed_archives(connection, indexes["jaguar.xml"].content, reference["tosecArchives"])
-            retail.match_archives(catalog, archives + tosec, reference.get("archiveAliases", ()), verified)
-            add_descriptions_and_art(connection, catalog, indexes, reference, platforms={LAUNCHBOX_PLATFORM},
-                                     thumbnails=THUMBNAILS, thumbnail_key=PLATFORM)
-            _add_cartridge_art(catalog, reference.get("cartridgeArt", ()))
-            manual_links = [{**manual, "market": market} for manual in reference.get("manuals", ())
-                            for market in manual["markets"]]
-            if "digitpress.html" in indexes:
-                manual_links = [*_manuals(catalog, indexes["digitpress.html"].content, reference), *manual_links]
-            add_manuals(catalog, {}, reviewed=manual_links)
-            catalog["summary"]["soundtracks"] = add_soundtracks(
-                connection, catalog, platform=SYSTEM, secondary_platform=None, formats=("mod",),
-            )
-            catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog)
-            catalog["summary"]["mediaTitles"] = dict(Counter(
-                field for game in catalog["games"] for field in ("manuals", "artwork")
-                if any(release.get(field) for release in game["releases"])
-            ))
-            if warnings:
-                catalog["summary"]["sourceWarnings"] = warnings
-            if publish_catalog:
-                retail.publish(connection, catalog, PLATFORM)
-    finally:
-        engine.dispose()
+    with retail.catalog_transaction("jaguar" if publish_catalog else None) as connection:
+        archives = _no_intro_archives(connection)
+        tosec, verified = _reviewed_archives(connection, indexes["jaguar.xml"].content, reference["tosecArchives"])
+        retail.match_archives(catalog, archives + tosec, reference.get("archiveAliases", ()), verified)
+        add_descriptions_and_art(connection, catalog, indexes, reference, platforms={LAUNCHBOX_PLATFORM},
+                                 thumbnails=THUMBNAILS, thumbnail_key=PLATFORM)
+        _add_cartridge_art(catalog, reference.get("cartridgeArt", ()))
+        manual_links = [{**manual, "market": market} for manual in reference.get("manuals", ())
+                        for market in manual["markets"]]
+        if "digitpress.html" in indexes:
+            manual_links = [*_manuals(catalog, indexes["digitpress.html"].content, reference), *manual_links]
+        add_manuals(catalog, {}, reviewed=manual_links)
+        catalog["summary"]["soundtracks"] = add_soundtracks(
+            connection, catalog, platform=SYSTEM, secondary_platform=None, formats=("mod",),
+        )
+        catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog)
+        catalog["summary"]["mediaTitles"] = dict(Counter(
+            field for game in catalog["games"] for field in ("manuals", "artwork")
+            if any(release.get(field) for release in game["releases"])
+        ))
+        if warnings:
+            catalog["summary"]["sourceWarnings"] = warnings
+        if publish_catalog:
+            retail.publish(connection, catalog, PLATFORM)
     if report is not None:
         retail.write_report(report, catalog)
     return {"revision": catalog["source"]["revision"], "published": publish_catalog, **catalog["summary"]}

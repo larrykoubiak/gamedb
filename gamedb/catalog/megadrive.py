@@ -15,7 +15,6 @@ from gamedb.catalog.retail_media import add_descriptions_and_art
 from gamedb.catalog.references import MAME, MAME_RAW, read_index
 from gamedb.catalog.soundtracks import add_soundtracks
 from gamedb.config import PROJECT_ROOT
-from gamedb.database import create_database_engine
 
 
 SYSTEM = ("Sega", "Mega Drive")
@@ -149,44 +148,36 @@ def seed_megadrive(html_path=None, report=None, *, publish_catalog=False, source
     catalog["enrichmentSources"] = [{"url": source.url, "sha256": source.digest} for source in source_indexes]
     mame = list(cartridge_records(indexes["mame-megadriv.xml"].content)) if "mame-megadriv.xml" in indexes else []
     verified = reference.get("verifiedArchives", [])
-    engine = create_database_engine()
-    try:
-        with engine.connect().execution_options(isolation_level="REPEATABLE READ") as connection, connection.begin():
-            if publish_catalog:
-                connection.exec_driver_sql("SELECT pg_advisory_xact_lock(hashtext('gamedb.megadrive-retail'))")
-            else:
-                connection.exec_driver_sql("SET TRANSACTION READ ONLY")
-            archives = retail.read_archives(connection, *SYSTEM, verified)
-            roms = {row.signature: row.sha1 for row in connection.execute(
-                VERIFIED_ROM_SQL, {"signatures": [archive["signature"] for archive in archives]},
-            )}
-            retail.match_archives(catalog, archives, aliases, verified, markets=ARCHIVE_MARKETS)
-            related = list(mame_matches(catalog, archives, roms, mame))
-            retail.match_archives(catalog, archives, aliases, [*verified, *related], markets=ARCHIVE_MARKETS)
-            headers = add_cartridge_details(
-                catalog, roms, mame, rdb_cartridge_records(connection, roms.values(), (THUMBNAILS["megadrive"][0],)),
-            )
-            add_descriptions_and_art(connection, catalog, indexes, reference, platforms={"Sega Genesis"},
-                                     thumbnails=THUMBNAILS, thumbnail_key="megadrive", country_markets=SCAN_MARKETS)
-            add_scans(catalog, categories, indexes.get("digital-press.html"), aliases,
-                      reviewed_titles=reference.get("scanTitles"))
-            catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog, ARCHIVE_MARKETS)
-            metadata = catalog["summary"]["metadata"]
-            metadata["releases"]["romHeader"] = sum(headers.values())
-            for market, count in headers.items():
-                metadata["byMarket"][market]["romHeader"] = count
-            catalog["summary"]["soundtracks"] = add_soundtracks(
-                connection, catalog, platform=SYSTEM, secondary_platform=None, formats=("vgm", "vgz", "gym"),
-                aliases=[{"edition": alias["edition"], "title": alias["archiveTitle"]} for alias in aliases],
-            )
-            if warnings:
-                catalog["summary"]["sourceWarnings"] = warnings
-            for addon in (ADDONS["megadrive"], DISC_ADDONS["megadrive"]):
-                add_retail_addon(connection, catalog, directory, addon, ARCHIVE_MARKETS)
-            if publish_catalog:
-                retail.publish(connection, catalog, "megadrive")
-    finally:
-        engine.dispose()
+    with retail.catalog_transaction("megadrive" if publish_catalog else None) as connection:
+        archives = retail.read_archives(connection, *SYSTEM, verified)
+        roms = {row.signature: row.sha1 for row in connection.execute(
+            VERIFIED_ROM_SQL, {"signatures": [archive["signature"] for archive in archives]},
+        )}
+        retail.match_archives(catalog, archives, aliases, verified, markets=ARCHIVE_MARKETS)
+        related = list(mame_matches(catalog, archives, roms, mame))
+        retail.match_archives(catalog, archives, aliases, [*verified, *related], markets=ARCHIVE_MARKETS)
+        headers = add_cartridge_details(
+            catalog, roms, mame, rdb_cartridge_records(connection, roms.values(), (THUMBNAILS["megadrive"][0],)),
+        )
+        add_descriptions_and_art(connection, catalog, indexes, reference, platforms={"Sega Genesis"},
+                                 thumbnails=THUMBNAILS, thumbnail_key="megadrive", country_markets=SCAN_MARKETS)
+        add_scans(catalog, categories, indexes.get("digital-press.html"), aliases,
+                  reviewed_titles=reference.get("scanTitles"))
+        catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog, ARCHIVE_MARKETS)
+        metadata = catalog["summary"]["metadata"]
+        metadata["releases"]["romHeader"] = sum(headers.values())
+        for market, count in headers.items():
+            metadata["byMarket"][market]["romHeader"] = count
+        catalog["summary"]["soundtracks"] = add_soundtracks(
+            connection, catalog, platform=SYSTEM, secondary_platform=None, formats=("vgm", "vgz", "gym"),
+            aliases=[{"edition": alias["edition"], "title": alias["archiveTitle"]} for alias in aliases],
+        )
+        if warnings:
+            catalog["summary"]["sourceWarnings"] = warnings
+        for addon in (ADDONS["megadrive"], DISC_ADDONS["megadrive"]):
+            add_retail_addon(connection, catalog, directory, addon, ARCHIVE_MARKETS)
+        if publish_catalog:
+            retail.publish(connection, catalog, "megadrive")
     if report is not None:
         retail.write_report(report, catalog)
     return {"revision": catalog["source"]["revision"], "published": publish_catalog, **catalog["summary"]}

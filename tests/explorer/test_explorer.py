@@ -4,8 +4,13 @@ import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
+from bs4 import BeautifulSoup
+
+from gamedb.catalog.retail import RETAIL_GENERATIONS, RETAIL_PLATFORMS, V2_CATALOG_PLATFORMS
 from gamedb.explorer.server import (
     ASSET_DIRECTORY,
+    RETAIL_API,
+    RETAIL_PAGE,
     _corrections_enabled,
     _database_error,
     _load_project_environment,
@@ -43,10 +48,26 @@ class ExplorerTests(unittest.TestCase):
             {"key": "lynx", "gameCount": 10}, {"key": "vita", "gameCount": 6},
         ]
         html = _library_home(template, repository)
-        for slug in ("gba", "3ds", "lynx"):
+        repository.published_retail_platforms.assert_called_once_with(catalog_only=True)
+        for slug in ("gba", "lynx"):
             self.assertIn(f'href="/catalog/{slug}"'.encode(), html)
-        for slug in ("psvita", "gamate"):
+        for slug in ("3ds", "psvita", "gamate"):
             self.assertNotIn(f'href="/catalog/{slug}"'.encode(), html)
+
+    def test_catalog_matrix_and_routes_follow_the_generation_scope(self):
+        page = BeautifulSoup((ASSET_DIRECTORY / "index.html").read_bytes(), "html.parser")
+        cards = {card["href"].rsplit("/", 1)[-1]: int(card["data-era"][:-2])
+                 for card in page.select(".catalog-card")}
+        self.assertEqual(RETAIL_GENERATIONS.keys(), RETAIL_PLATFORMS.keys())
+        self.assertEqual(cards, {slug: RETAIL_GENERATIONS[slug] for slug in V2_CATALOG_PLATFORMS})
+        for slug in ("3ds", "psvita", "analoguepocket", "playdate"):
+            self.assertNotIn(slug, cards)
+            self.assertIsNone(RETAIL_PAGE.fullmatch(f"/catalog/{slug}"))
+            self.assertIsNone(RETAIL_API.fullmatch(f"/api/{slug}-retail"))
+        for slug in ("nds", "dsi", "psp"):
+            self.assertEqual(cards[slug], 7)
+            self.assertIsNotNone(RETAIL_PAGE.fullmatch(f"/catalog/{slug}"))
+            self.assertIsNotNone(RETAIL_API.fullmatch(f"/api/{slug}-retail"))
 
     def test_sql_templates_do_not_reinterpret_tokens_in_bound_literals(self):
         with tempfile.TemporaryDirectory() as directory:

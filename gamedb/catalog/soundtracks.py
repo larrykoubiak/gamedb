@@ -11,12 +11,15 @@ from sqlalchemy import text
 
 from gamedb.vgm.joshw import COLLECTION, EDITION, RETAIL_BUCKETS, supports_version, superseded_sources, title_revision
 from gamedb.vgm.matching import reviewed_titles, spelling_key
+from gamedb.vgm.playback_reviews import ps2_playback_reviews
 
 
 SNES = ("Nintendo", "Super Nintendo Entertainment System")
 SUFAMI = ("Nintendo", "Sufami Turbo")
 RIP_DATE = re.compile(r"\(((?:19|20)\d{2}(?:-\d{2}){0,2})\)")
-PLAYSTATION_PREVIEW = re.compile(r"\b(?:demo|preview|prototype|trial|taikenban|sampler|homebrew|unlicensed)\b", re.I)
+PLAYSTATION_EXCLUDED_AUDIO = re.compile(
+    r"\b(?:demo|preview|prototype|trial|taikenban|sampler|homebrew|unlicensed)\b|\[unplayable\]", re.I,
+)
 PLAYSTATION_ARCHIVES = ("psf/", "psf2/", "psp/")
 RIP_MARKETS = {"JP": "JP", "JPN": "JP", "US": "NA", "USA": "NA", "EU": "PAL", "EUR": "PAL", "PAL": "PAL",
                "BR": "BR", "KR": "KR"}
@@ -24,9 +27,13 @@ RIP_MARKETS = {"JP": "JP", "JPN": "JP", "US": "NA", "USA": "NA", "EU": "PAL", "E
 
 def add_soundtrack_sources(catalog, platform, records):
     by_game = defaultdict(list)
+    playback_reviews = ps2_playback_reviews() if platform == "playstation2" else {}
     for record in records:
-        if platform in {"playstation2", "psp"} and PLAYSTATION_PREVIEW.search(unquote(urlsplit(record["url"]).path)):
-            continue
+        if platform in {"playstation2", "psp"}:
+            path = unquote(urlsplit(record["url"]).path)
+            source_name = "psf2/" + str(PurePosixPath(path).with_suffix("")).lstrip("/")
+            if PLAYSTATION_EXCLUDED_AUDIO.search(path) or playback_reviews.get(source_name, {}).get("exclude"):
+                continue
         by_game[record.get("gameKey", record["game"])].append(record)
     for game in catalog["games"]:
         for source in (*by_game.get(game.get("key"), ()), *by_game.get(game["title"], ())):
@@ -147,14 +154,16 @@ def link_soundtracks(catalog, albums, *, reviews=None, aliases=(), system=SNES, 
             titles[system, _title_key(item["title"])].update(matches)
 
     fixed = superseded_sources(album["source_name"] for album in albums if album["collection"] == COLLECTION)
+    playback_reviews = ps2_playback_reviews() if system == ("Sony", "PlayStation 2") else {}
     for album in albums:
         title, version = title_revision(album["title"])
         platform = tuple(album["platform"])
         review = reviews.get((album["collection"], album["source_name"]))
         if ((review and not review["catalog_title"]) or album["status"] == "review" or EDITION.search(title)
+                or (album["collection"] == COLLECTION and playback_reviews.get(album["source_name"], {}).get("exclude"))
                 or (album["collection"] == COLLECTION and album["source_name"] in fixed)
                 or (album["collection"] == COLLECTION and album["source_name"].startswith(PLAYSTATION_ARCHIVES)
-                    and PLAYSTATION_PREVIEW.search(album["source_name"]))
+                    and PLAYSTATION_EXCLUDED_AUDIO.search(album["source_name"]))
                 or title.casefold().endswith(" (game genie)")
                 or re.search(r"\[(?:mod|hack|unl)\]", album["source_name"], re.I)):
             continue

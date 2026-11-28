@@ -21,7 +21,7 @@ from .handhelds import (
 from .media import BAD_CHARS, IMAGE_EXTENSIONS, KINDS
 
 
-PLATFORMS = (*retail.HANDHELD_PLATFORMS, "virtualboy")
+PLATFORMS = retail.HANDHELD_CATALOG_PLATFORMS
 REFERENCE = PROJECT_ROOT / "reference/handheld_artwork.json"
 FOLDERS = {
     **{platform: folder for platform, (folder, _) in THUMBNAILS.items()},
@@ -225,12 +225,7 @@ def refresh_handheld_artwork(platforms, *, publish=False, report=None):
     try:
         for platform in platforms:
             table = retail.retail_tables(platform)[0]
-            with engine.connect().execution_options(isolation_level="REPEATABLE READ") as connection, connection.begin():
-                if publish:
-                    connection.execute(text("SELECT pg_advisory_xact_lock(hashtext(:catalog))"),
-                                       {"catalog": f"gamedb.{platform}-retail"})
-                else:
-                    connection.exec_driver_sql("SET TRANSACTION READ ONLY")
+            with retail.catalog_transaction(platform if publish else None, engine=engine) as connection:
                 exists = connection.execute(text("SELECT to_regclass(:table) IS NOT NULL"), {"table": table}).scalar_one()
                 if not exists:
                     results[platform] = {"skipped": "No published catalog"}

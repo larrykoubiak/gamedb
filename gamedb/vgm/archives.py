@@ -28,11 +28,11 @@ def safe_member(path):
     )
 
 
-def members(path, format_name):
+def members(path, format_name, *, accept_member=safe_member):
     with file_reader(str(path), format_name=ARCHIVE_FORMATS[format_name]) as archive:
         for number, entry in enumerate(archive, 1):
             name = member_name(entry)
-            if entry.isfile and entry.size and entry.size > 0 and safe_member(name):
+            if entry.isfile and entry.size and entry.size > 0 and accept_member(name):
                 yield number, name, entry.size
 
 

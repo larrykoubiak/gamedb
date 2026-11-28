@@ -16,7 +16,6 @@ from gamedb.catalog.megadrive_media import add_scans, sega_retro_scans
 from gamedb.catalog.references import MAME_RAW, read_index
 from gamedb.catalog.retail_media import add_descriptions_and_art
 from gamedb.config import PROJECT_ROOT
-from gamedb.database import create_database_engine
 
 
 PLATFORM = "mastersystem"
@@ -84,44 +83,36 @@ def seed_mastersystem(html_path=None, report=None, *, publish_catalog=False, sou
     games_source = indexes.get("smspower-games.html")
     archive_manuals = indexes.get("archive-manuals.json")
 
-    engine = create_database_engine()
-    try:
-        with engine.connect().execution_options(isolation_level="REPEATABLE READ") as connection, connection.begin():
-            if publish_catalog:
-                connection.exec_driver_sql("SELECT pg_advisory_xact_lock(hashtext('gamedb.mastersystem-retail'))")
-            else:
-                connection.exec_driver_sql("SET TRANSACTION READ ONLY")
-            match_cartridges(connection, catalog, records, reference)
-            brazilian_editions = 0
-            if games_source:
-                matches = sms_power_matches(catalog, games_source.content, reference.get("smsPowerTitles", {}))
-                brazilian_editions = add_brazilian_releases(catalog, matches)
-                if brazilian_editions:
-                    match_cartridges(connection, catalog, records, reference)
-                for game in catalog["games"]:
-                    if record := matches.get(game["key"]):
-                        game["genres"] = sorted(record["genres"])
-            add_descriptions_and_art(connection, catalog, indexes, reference, platforms={"Sega Master System"},
-                                     thumbnails=THUMBNAILS, thumbnail_key=PLATFORM, country_markets=SCAN_MARKETS)
-            add_scans(catalog, scans, aliases=aliases, reviewed_titles=reference.get("scanTitles"),
-                      scan_categories=SCAN_CATEGORIES, scan_markets=SCAN_MARKETS)
-            add_reviewed_artwork(catalog, reference.get("artwork", ()))
-            if archive_manuals:
-                add_archive_manuals(catalog, archive_manuals.content, aliases, reviewed=reference.get("scanTitles"))
-            catalog["summary"]["supplementalBrazilianReleases"] = brazilian_editions
-            catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog, ARCHIVE_MARKETS)
-            catalog["summary"]["mediaTitles"] = dict(Counter(
-                field for game in catalog["games"]
-                for field in ("manuals", "artwork") if any(release.get(field) for release in game["releases"])
-            ))
-            catalog["summary"]["soundtracks"] = add_master_system_soundtracks(connection, catalog, aliases)
-            if warnings:
-                catalog["summary"]["sourceWarnings"] = warnings
-            add_retail_addon(connection, catalog, directory, ADDONS[PLATFORM], ARCHIVE_MARKETS)
-            if publish_catalog:
-                retail.publish(connection, catalog, PLATFORM)
-    finally:
-        engine.dispose()
+    with retail.catalog_transaction("mastersystem" if publish_catalog else None) as connection:
+        match_cartridges(connection, catalog, records, reference)
+        brazilian_editions = 0
+        if games_source:
+            matches = sms_power_matches(catalog, games_source.content, reference.get("smsPowerTitles", {}))
+            brazilian_editions = add_brazilian_releases(catalog, matches)
+            if brazilian_editions:
+                match_cartridges(connection, catalog, records, reference)
+            for game in catalog["games"]:
+                if record := matches.get(game["key"]):
+                    game["genres"] = sorted(record["genres"])
+        add_descriptions_and_art(connection, catalog, indexes, reference, platforms={"Sega Master System"},
+                                 thumbnails=THUMBNAILS, thumbnail_key=PLATFORM, country_markets=SCAN_MARKETS)
+        add_scans(catalog, scans, aliases=aliases, reviewed_titles=reference.get("scanTitles"),
+                  scan_categories=SCAN_CATEGORIES, scan_markets=SCAN_MARKETS)
+        add_reviewed_artwork(catalog, reference.get("artwork", ()))
+        if archive_manuals:
+            add_archive_manuals(catalog, archive_manuals.content, aliases, reviewed=reference.get("scanTitles"))
+        catalog["summary"]["supplementalBrazilianReleases"] = brazilian_editions
+        catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog, ARCHIVE_MARKETS)
+        catalog["summary"]["mediaTitles"] = dict(Counter(
+            field for game in catalog["games"]
+            for field in ("manuals", "artwork") if any(release.get(field) for release in game["releases"])
+        ))
+        catalog["summary"]["soundtracks"] = add_master_system_soundtracks(connection, catalog, aliases)
+        if warnings:
+            catalog["summary"]["sourceWarnings"] = warnings
+        add_retail_addon(connection, catalog, directory, ADDONS[PLATFORM], ARCHIVE_MARKETS)
+        if publish_catalog:
+            retail.publish(connection, catalog, PLATFORM)
     if report is not None:
         retail.write_report(report, catalog)
     return {"revision": catalog["source"]["revision"], "published": publish_catalog, **catalog["summary"]}
