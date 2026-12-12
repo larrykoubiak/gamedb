@@ -11,6 +11,7 @@ services:
     environment:
       GAMEDB_ENABLE_CORRECTIONS: "1"
       GAMEDB_PREVIEW_CACHE: /data/media/previews
+      GAMEDB_CHD_CACHE: /data/media/chd
       GAMEDB_ROM_ROOT: /mnt/synology
       GAMEDB_SNES_MANUAL_ROOT: /mnt/snes-manuals
       GAMEDB_MEGADRIVE_MANUAL_ROOT: /mnt/megadrive-manuals
@@ -40,6 +41,7 @@ services:
     volumes:
       - ./data/media/launchbox:/data/media/launchbox
       - ./data/media/previews:/data/media/previews
+      - ./data/media/chd:/data/media/chd
       - ./data/media/snes-translations:/app/data/media/snes-translations:ro
       - ./data/media/megadrive-translations:/app/data/media/megadrive-translations:ro
       - ./data/media/nes-translations:/app/data/media/nes-translations:ro

@@ -1289,6 +1289,18 @@ inventory. Use the selected archive's `signature` and the existing bearer
 token. The schema version 1 manifest carries each package's `downloadUrl`,
 its file hashes and its media sequence for multi-disc releases.
 
+For supported CD and Dreamcast releases, the manifest advertises `chdAvailable`.
+Request the same manifest with `format=chd` to prepare a CHD per disc. The server
+returns HTTP 202 while preparing the release. Once ready, the manifest lists
+verified CHD packages with resumable download URLs. The source manifest is
+available when preparation fails or the source layout is unsupported.
+
+The Explorer image includes `chdman`. It reads source ZIPs from the ROM mount
+and uses a separate disk-backed cache for scratch files and finished packages.
+Compose binds `./data/media/chd` to that cache. Set `GAMEDB_CHD_CACHE` for a host
+process. The cache keeps up to 32 GiB of finished packages and evicts the least
+recently used builds.
+
 After reviewing working corrections, promote them into the version-controlled
 reference CSV and its `ref` materialization:
 
@@ -1354,6 +1366,14 @@ parent/BIOS/device ZIPs, and only the selected disks at
 disk-only variants receive an empty launch ZIP while their content remains in
 the dependency ZIPs. Bundles stream without recompressing CHDs or making a
 multi-GB temporary copy; generated bundle downloads do not support resumption.
+
+For a Sega NAOMI or NAOMI 2 catalogue release, request the install manifest
+with `emulator=flycast`. GameDB reads the GD-ROM product code in the GDI or
+CUE tracks and selects the exact MAME disk revision using the
+[Flycast 2.7 ROM definitions](https://github.com/flyinghead/flycast/blob/5aa091fde632fb332c8d8c34e280d62dc951954c/core/hw/naomi/naomi_roms.cpp).
+It checks the matching game ROM and BIOS requirements, then serves the
+existing MAME ZIPs and CHD with a package-local Flycast BIOS. The manifest
+identifies the original catalogue release and supplies its Flycast bundle URL.
 
 Completeness is separate from MAME's reported emulation status. Missing ROMs,
 undumped required chips, samples, missing host files or changed ZIP member

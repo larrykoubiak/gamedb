@@ -12,5 +12,5 @@ SELECT (
     )
     FROM catalog.arcade_release a JOIN catalog.release r ON r.id=a.release_id
     JOIN catalog.title t ON t.id=r.title_id JOIN catalog.system s ON s.id=t.system_id
-    WHERE a.install_signature=__RELEASE_SIGNATURE__
+    WHERE __MACHINE_FILTER__
 );

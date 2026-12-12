@@ -751,8 +751,17 @@ class CatalogRepository:
         return payload if isinstance(payload, dict) else {}
 
     def arcade_install_manifest(self, release_signature: str):
+        signature = quote_sql_text(self._signature(release_signature, "release_signature"))
+        return self._arcade_manifest(f"a.install_signature = {signature}")
+
+    def mame_install_manifest(self, shortname: str):
+        return self._arcade_manifest(
+            f"a.shortname = {quote_sql_text(shortname)} AND split_part(a.source_key, ':', 1) = 'MAME'"
+        )
+
+    def _arcade_manifest(self, machine_filter: str):
         return self.client.query(SqlTemplate(QUERY_DIRECTORY / "arcade_install_manifest.sql").render(
-            release_signature=quote_sql_text(self._signature(release_signature, "release_signature"))
+            machine_filter=machine_filter,
         ))
 
     def install_manifest(self, release_signature: str, *, software_key=None):

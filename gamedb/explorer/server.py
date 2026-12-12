@@ -13,18 +13,20 @@ from pathlib import Path
 import re
 import subprocess
 import threading
-from urllib.parse import parse_qs, quote, unquote, urlparse
+from urllib.parse import parse_qs, quote, unquote, urlencode, urlparse
 
 from bs4 import BeautifulSoup
 from sqlalchemy.exc import SQLAlchemyError
 
 from gamedb.arcade.bundle import prepare_manifest, public_manifest, write_bundle
+from gamedb.arcade.flycast import flycast_disc, flycast_manifest
 from gamedb.catalog.disc_catalog import DISC_ADDON_PARENTS
 from gamedb.catalog.retail import RETAIL_PLATFORMS, V2_CATALOG_PLATFORMS
 from gamedb.catalog.translations import TRANSLATION_ROOTS
 from gamedb.config import ProjectEnvironment
 from gamedb.database import create_database_engine
 from gamedb.explorer.cache import JsonResponseCache
+from gamedb.explorer.chd import ChdCache
 from gamedb.explorer.disc_audio import DISC_AUDIO_PATH, disc_soundtracks, serve_disc_audio
 from gamedb.explorer.joshw_audio import JOSHW_AUDIO_PATH, JoshwAudioCache, cached_joshw_albums, serve_joshw_audio
 from gamedb.explorer.manuals import manual_roots
@@ -203,6 +205,16 @@ def _resolve_rom_path(root: Path, value: object) -> Path:
     return candidate
 
 
+def _package_download_url(release_signature, package_signature, software_key, *, chd=False):
+    query = {}
+    if software_key is not None:
+        query["software_key"] = software_key
+    if chd:
+        query["format"] = "chd"
+    suffix = "?" + urlencode(query) if query else ""
+    return f"/api/v1/releases/{release_signature}/packages/{package_signature}/download{suffix}"
+
+
 def _byte_range(value: str | None, size: int) -> tuple[int, int] | None:
     """Parse one RFC 7233 byte range; multiple ranges are intentionally unsupported."""
     if not value:
@@ -375,15 +387,23 @@ class ExplorerHandler(BaseHTTPRequestHandler):
 
             match = INSTALL_MANIFEST.fullmatch(parsed.path)
             if match:
-                return self._install_manifest_response(match.group(1), software_key=query.get("software_key", [None])[0])
+                return self._install_manifest_response(
+                    match[1], software_key=query.get("software_key", [None])[0],
+                    chd=query.get("format") == ["chd"], flycast=query.get("emulator") == ["flycast"],
+                )
 
             match = INSTALL_BUNDLE.fullmatch(parsed.path)
             if match:
-                return self._install_bundle_response(match.group(1))
+                return self._install_bundle_response(
+                    match[1], software_key=query.get("software_key", [None])[0],
+                    flycast=query.get("emulator") == ["flycast"],
+                )
 
             match = PACKAGE_DOWNLOAD.fullmatch(parsed.path)
             if match:
-                return self._package_response(*match.groups(), software_key=query.get("software_key", [None])[0])
+                return self._package_response(
+                    *match.groups(), software_key=query.get("software_key", [None])[0], chd=query.get("format") == ["chd"],
+                )
 
             match = SYSTEM_TITLES.fullmatch(parsed.path)
             if match or parsed.path == "/api/titles":
@@ -782,24 +802,42 @@ class ExplorerHandler(BaseHTTPRequestHandler):
         if not isinstance(packages, list) or not packages:
             return None
         enriched = []
-        scope = f"?software_key={software_key}" if software_key is not None else ""
         for item in packages:
             if not isinstance(item, dict):
                 raise ValueError("Invalid package metadata")
             package = dict(item)
             path = _resolve_rom_path(self.server.rom_root, package.pop("resolvedPath", None))
             package["archiveSize"] = path.stat().st_size
-            package["downloadUrl"] = (
-                f"/api/v1/releases/{release_signature}/packages/"
-                f"{package['packageSignature']}/download{scope}"
-            )
+            package["downloadUrl"] = _package_download_url(release_signature, package["packageSignature"], software_key)
             package["_path"] = path
             enriched.append(package)
         result = dict(manifest)
         result["packages"] = enriched
         return result
 
-    def _install_manifest_response(self, release_signature, *, software_key=None):
+    def _flycast_install_manifest(self, release_signature, software_key):
+        source = self._load_install_manifest(release_signature, software_key=software_key)
+        if source is None or (disc := flycast_disc(source)) is None:
+            return None
+        arcade = self.server.repository.mame_install_manifest(disc.shortname)
+        if arcade is None:
+            return None
+        manifest = flycast_manifest(source, prepare_manifest(arcade, self.server.rom_root), disc)
+        if manifest is not None and software_key is not None:
+            manifest["bundleUrl"] += "&" + urlencode({"software_key": software_key})
+        return manifest
+
+    def _missing_flycast_response(self):
+        return self._json_response(
+            {"error": "No verified Flycast bundle is available for this Naomi release."}, HTTPStatus.NOT_FOUND,
+        )
+
+    def _install_manifest_response(self, release_signature, *, software_key=None, chd=False, flycast=False):
+        if flycast:
+            manifest = self._flycast_install_manifest(release_signature, software_key)
+            if manifest is None:
+                return self._missing_flycast_response()
+            return self._json_response(public_manifest(manifest))
         if software_key is None:
             arcade = self.server.repository.arcade_install_manifest(release_signature)
             if arcade is not None:
@@ -809,17 +847,37 @@ class ExplorerHandler(BaseHTTPRequestHandler):
             return self.send_error(HTTPStatus.NOT_FOUND)
         public = dict(manifest)
         public["schemaVersion"] = 1
+        if chd and (prepared := self.server.chd_cache.prepare(manifest)):
+            if prepared.pending:
+                return self._json_response({"status": "preparing"}, HTTPStatus.ACCEPTED)
+            public["mediaFormat"] = "chd"
+            public["packages"] = [
+                {
+                    **package,
+                    "downloadUrl": _package_download_url(
+                        release_signature, package["packageSignature"], software_key, chd=True,
+                    ),
+                }
+                for package in prepared.packages
+            ]
+        elif not chd and self.server.chd_cache.supports(manifest):
+            public["chdAvailable"] = True
         public["packages"] = [
             {key: value for key, value in item.items() if key != "_path"}
-            for item in manifest["packages"]
+            for item in public["packages"]
         ]
         return self._json_response(public)
 
-    def _install_bundle_response(self, release_signature):
-        source = self.server.repository.arcade_install_manifest(release_signature)
-        if source is None:
-            return self.send_error(HTTPStatus.NOT_FOUND)
-        manifest = prepare_manifest(source, self.server.rom_root)
+    def _install_bundle_response(self, release_signature, *, software_key=None, flycast=False):
+        if flycast:
+            manifest = self._flycast_install_manifest(release_signature, software_key)
+            if manifest is None:
+                return self._missing_flycast_response()
+        else:
+            source = self.server.repository.arcade_install_manifest(release_signature)
+            if source is None:
+                return self.send_error(HTTPStatus.NOT_FOUND)
+            manifest = prepare_manifest(source, self.server.rom_root)
         if not manifest['complete']:
             return self._json_response(public_manifest(manifest), HTTPStatus.CONFLICT)
         # Generated bundles stream without a temporary multi-GB CHD copy.
@@ -837,22 +895,32 @@ class ExplorerHandler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError, OSError):
             self.log_message('arcade bundle interrupted release=%s', release_signature)
 
-    def _package_response(self, release_signature, package_signature, *, software_key=None):
+    def _package_response(self, release_signature, package_signature, *, software_key=None, chd=False):
         if software_key is not None and not re.fullmatch(r"[0-9a-f]{32}", software_key):
             return self._json_response({"error": "Invalid software key"}, HTTPStatus.BAD_REQUEST)
         manifest = self._load_install_manifest(release_signature, software_key=software_key)
         if manifest is None:
             return self.send_error(HTTPStatus.NOT_FOUND)
-        package = next(
-            (
-                item for item in manifest["packages"]
-                if item.get("packageSignature") == package_signature
-            ),
-            None,
-        )
-        if package is None:
+        try:
+            if chd:
+                cached = self.server.chd_cache.open_package(manifest, package_signature)
+                if cached is None:
+                    return self.send_error(HTTPStatus.NOT_FOUND)
+                package, handle = cached
+            else:
+                package = next(
+                    (item for item in manifest["packages"] if item.get("packageSignature") == package_signature),
+                    None,
+                )
+                if package is None:
+                    return self.send_error(HTTPStatus.NOT_FOUND)
+                handle = package["_path"].open("rb")
+        except FileNotFoundError:
             return self.send_error(HTTPStatus.NOT_FOUND)
-        path = package["_path"]
+        with handle:
+            return self._stream_package(release_signature, package_signature, package, handle)
+
+    def _stream_package(self, release_signature, package_signature, package, handle):
         size = int(package["archiveSize"])
         try:
             requested = _byte_range(self.headers.get("Range"), size)
@@ -882,16 +950,15 @@ class ExplorerHandler(BaseHTTPRequestHandler):
         self.end_headers()
         transferred = 0
         try:
-            with path.open("rb") as handle:
-                handle.seek(start)
-                remaining = length
-                while remaining:
-                    chunk = handle.read(min(STREAM_CHUNK_SIZE, remaining))
-                    if not chunk:
-                        break
-                    self.wfile.write(chunk)
-                    remaining -= len(chunk)
-                    transferred += len(chunk)
+            handle.seek(start)
+            remaining = length
+            while remaining:
+                chunk = handle.read(min(STREAM_CHUNK_SIZE, remaining))
+                if not chunk:
+                    break
+                self.wfile.write(chunk)
+                remaining -= len(chunk)
+                transferred += len(chunk)
         except (BrokenPipeError, ConnectionResetError):
             pass
         finally:
@@ -931,6 +998,7 @@ class ExplorerServer(ThreadingHTTPServer):
             "GAMEDB_LAUNCHBOX_IMAGE_CACHE", "/data/media/launchbox"
         ))
         self.preview_cache = ArtworkPreviewCache.from_environment()
+        self.chd_cache = ChdCache(os.environ.get("GAMEDB_CHD_CACHE", "/data/media/chd"))
         self.exo_root = Path(os.environ.get("GAMEDB_EXO_ROOT", "/mnt/exo"))
         vgm_root = os.environ.get("GAMEDB_VGM_ROOT")
         self.vgm_root = Path(vgm_root) if vgm_root else None
@@ -942,6 +1010,7 @@ class ExplorerServer(ThreadingHTTPServer):
     def server_close(self):
         super().server_close()
         self.joshw_audio.workers.shutdown(wait=False)
+        self.chd_cache.close()
         self.listing_engine.dispose()
 
     def rebuild_software(self):
