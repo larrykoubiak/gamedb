@@ -23,6 +23,9 @@ from gamedb.config import PROJECT_ROOT
 from gamedb.exo.media import location_path
 
 from .references import read_index
+from .retail import (
+    ADDITIONAL_CARTRIDGE_PLATFORMS, HANDHELD_PLATFORMS, OPTICAL_RETAIL_PLATFORMS, SECOND_GENERATION_PLATFORMS,
+)
 
 
 INDEX_NAME = ".gamedb-manuals.json"
@@ -33,6 +36,28 @@ MARKET_DIRECTORIES = {
 }
 USER_AGENT = "GameDB/2.0 (retail manual library)"
 CHUNK_SIZE = 1024 * 1024
+
+
+MANUAL_DIRECTORIES = {
+    "snes": "SNES", "megadrive": "Mega Drive", "mastersystem": "Master System", "nes": "NES",
+    "playstation": "PlayStation", "neogeo": "Neo Geo", "pcengine": "PC Engine", "n64": "Nintendo 64",
+    "saturn": "Saturn", "jaguar": "Jaguar", "atari7800": "Atari 7800", "xegs": "Atari XEGS",
+    **{key: label.removesuffix(" (US)") for key, label in OPTICAL_RETAIL_PLATFORMS.items()},
+}
+
+
+def manual_roots():
+    """Resolve the same per-system libraries for manual sync and Explorer."""
+    root = Path(os.environ.get("GAMEDB_MANUAL_ROOT") or "/mnt/synology/photo/Manuals")
+    second = Path(os.environ.get("GAMEDB_SECOND_GENERATION_MANUAL_ROOT") or root / "Second Generation")
+    handheld = Path(os.environ.get("GAMEDB_HANDHELD_MANUAL_ROOT") or root / "Handhelds")
+    defaults = {
+        **{key: root / name for key, name in MANUAL_DIRECTORIES.items()},
+        **{key: second / key for key in (*SECOND_GENERATION_PLATFORMS, *ADDITIONAL_CARTRIDGE_PLATFORMS)},
+        **{key: handheld / key for key in HANDHELD_PLATFORMS},
+    }
+    return {key: Path(os.environ.get(f"GAMEDB_{key.upper()}_MANUAL_ROOT") or path)
+            for key, path in defaults.items()}
 
 
 def manual_key(url):

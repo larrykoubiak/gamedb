@@ -24,7 +24,7 @@ from gamedb.catalog.manuals import manual_key
 from gamedb.catalog.patching import N64_DISK_LAYOUT, apply_translation, rom_size_limit, supports_patching
 from gamedb.catalog.translations import (
     ADDON_CONSOLES, ADDON_EXTENSIONS, CARTRIDGE_EXTENSIONS, DISC_LAYOUT, DISC_PATCH_ARCHIVES, DISC_PLATFORMS, FORMATS,
-    INDEX_NAME as TRANSLATION_INDEX, INDEX_VERSION, MAX_PATCH_SIZE, TRANSLATION_ROOTS, translation_order,
+    INDEX_NAME as TRANSLATION_INDEX, INDEX_VERSION, MAX_PATCH_SIZE, TRANSLATION_PLATFORMS, translation_order,
 )
 from gamedb.exo.media import location_path, open_location
 from gamedb.explorer.manuals import manual_location
@@ -129,7 +129,7 @@ def _serve_manual_file(handler, key, root, location, preview_size, page=1):
     }, revision=location["mtime_ns"], preview_size=preview_size, preview_page=page)
 
 
-@lru_cache(maxsize=len(TRANSLATION_ROOTS))
+@lru_cache(maxsize=len(TRANSLATION_PLATFORMS))
 def _read_translation_index(path, revision):
     document = json.loads(path.read_text(encoding="utf-8"))
     if document.get("version") != INDEX_VERSION:
@@ -153,17 +153,6 @@ def _read_translation_index(path, revision):
         for signature in record["signatures"]:
             by_signature[signature].append(record)
     return records, by_signature
-
-
-def translation_roots():
-    roots = {
-        platform: Path(os.environ.get(f"GAMEDB_{platform.upper()}_TRANSLATION_ROOT") or root)
-        for platform, root in TRANSLATION_ROOTS.items()
-    }
-    for addon, parent in DISC_ADDON_PARENTS.items():
-        if not os.environ.get(f"GAMEDB_{addon.upper()}_TRANSLATION_ROOT"):
-            roots[addon] = roots[parent] / addon
-    return roots
 
 
 def translation_index_revision(root):

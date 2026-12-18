@@ -22,7 +22,7 @@ from gamedb.arcade.bundle import prepare_manifest, public_manifest, write_bundle
 from gamedb.arcade.flycast import flycast_disc, flycast_manifest
 from gamedb.catalog.disc_catalog import DISC_ADDON_PARENTS
 from gamedb.catalog.retail import RETAIL_PLATFORMS, V2_CATALOG_PLATFORMS
-from gamedb.catalog.translations import TRANSLATION_ROOTS
+from gamedb.catalog.translations import TRANSLATION_PLATFORMS, translation_roots
 from gamedb.config import ProjectEnvironment
 from gamedb.database import create_database_engine
 from gamedb.explorer.cache import JsonResponseCache
@@ -34,7 +34,7 @@ from gamedb.explorer.previews import ArtworkPreviewCache
 from gamedb.explorer.related_media import (
     add_local_manuals, add_local_translations, add_translation_availability, serve as serve_related_media,
     serve_retail_manual, serve_retail_manual_pages, serve_retail_translation, serve_retail_translation_rom, serve_vgm,
-    translation_index_revision, translation_roots,
+    translation_index_revision,
 )
 from gamedb.explorer.repository import CatalogChanged, CatalogRepository, validate_metadata_filters
 from gamedb.launchbox.image_cache import LaunchBoxImageCache, valid_filename
@@ -53,7 +53,7 @@ RETAIL_PAGE = re.compile(rf"/catalog/{V2_CATALOG_SYSTEM}")
 RETAIL_MANUAL_PATH = rf"{RETAIL_SYSTEM}-manual/([0-9a-f]{{64}})"
 RETAIL_MANUAL = re.compile("/related-media/" + RETAIL_MANUAL_PATH)
 RETAIL_MANUAL_PAGES = re.compile(RETAIL_MANUAL.pattern + r"/pages(?:/([1-9][0-9]{0,8})\.webp)?")
-TRANSLATION_SYSTEM = "(" + "|".join(TRANSLATION_ROOTS) + ")"
+TRANSLATION_SYSTEM = "(" + "|".join(TRANSLATION_PLATFORMS) + ")"
 RETAIL_TRANSLATION = re.compile(rf"/related-media/{TRANSLATION_SYSTEM}-translation/([0-9a-f]{{64}})")
 RETAIL_TRANSLATION_DOWNLOAD = re.compile(r"/api/v1/releases/([0-9a-f]{32})/translations/([0-9a-f]{64})/download")
 SNES_ICON = re.compile(r"/(?:snes-flags/(?:jp|na|pal|br)|snes-inputs/(?:pad|mouse|lightgun|multitap))\.png")

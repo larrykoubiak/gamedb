@@ -45,11 +45,7 @@ RHDN_CONSOLES = {"snes": "snes", "megadrive": "genesis", "nes": "nes", "playstat
 ADDON_CONSOLES = {"nes": "fds", "megadrive": "32x", "mastersystem": "sg1k"}
 ADDON_LAYOUTS = {"fds": {1: "headerless"}, "32x": {1: "headerless", 8: "headerless"}, "sg1k": {1: "headerless"}}
 ADDON_EXTENSIONS = {"fds": "fds", "32x": "32x", "sg1k": "sg"}
-TRANSLATION_ROOTS = {platform: PROJECT_ROOT / f"data/media/{platform}-translations"
-    for platform in (*RHDN_CONSOLES, "neogeo", "virtualboy")}
-TRANSLATION_ROOTS.update({addon: TRANSLATION_ROOTS[parent] / addon for addon, parent in DISC_ADDON_PARENTS.items()})
-TRANSLATION_ROOTS.update({platform: PROJECT_ROOT / "data/media/handheld-translations" / platform
-                          for platform in HANDHELD_PATCH_SOURCES})
+TRANSLATION_PLATFORMS = (*RHDN_CONSOLES, "neogeo", "virtualboy")
 CARTRIDGE_EXTENSIONS = {
     "snes": "sfc", "megadrive": "md", "nes": "nes", "mastersystem": "sms", "pcengine": "pce", "n64": "z64",
     "colecovision": "col", "virtualboy": "vb",
@@ -85,6 +81,20 @@ HASH_CLAIM = re.compile(
     r"(?:[ \t]*[:=][ \t]*|[ \t]+)(?:0x)?([0-9a-f]+(?:[ \t]+[0-9a-f]{4,16}\b)*)\b", re.I | re.M,
 )
 OUTPUT_LABEL = re.compile(r"^[ \t]*(?:patched\b|after patching\b|after[ \t]*:|output\b)", re.I | re.M)
+
+
+def translation_roots():
+    """Resolve translation libraries after loading the project environment."""
+    root = Path(os.environ.get("GAMEDB_TRANSLATION_ROOT") or PROJECT_ROOT / "data/media/translations")
+    paths = {}
+    for platform in TRANSLATION_PLATFORMS:
+        if platform in DISC_ADDON_PARENTS:
+            continue
+        parent = root / "handheld" if platform in HANDHELD_PATCH_SOURCES else root
+        paths[platform] = Path(os.environ.get(f"GAMEDB_{platform.upper()}_TRANSLATION_ROOT") or parent / platform)
+    for addon, parent in DISC_ADDON_PARENTS.items():
+        paths[addon] = Path(os.environ.get(f"GAMEDB_{addon.upper()}_TRANSLATION_ROOT") or paths[parent] / addon)
+    return paths
 
 
 def _literal(token):

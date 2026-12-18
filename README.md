@@ -147,7 +147,7 @@ Omit `--publish` to generate a report before replacing a catalog snapshot.
 Manuals are mirrored in `/mnt/synology/photo/Manuals/Handhelds/<platform>`.
 The translation command uses checksum evidence from the RHDN packages and
 verifies the patch against the matching local ROM. It stores its index and
-patch files under `data/media/handheld-translations/<platform>`. GBA and
+patch files under `data/media/translations/handheld/<platform>`. GBA and
 Nintendo DS xdelta patches use `xdelta3`.
 
 The catalog uses the indexed VGM library for cartridge and DS music. PSP
@@ -217,9 +217,7 @@ source directory and run `python -m gamedb sync-neogeo-translations --source
 data/media/cache/neogeo-retail/translation-sources`. The patches use the
 original Japanese cartridges in NeoSD `.neo` format. [Quiz Detective patches](https://pepalacant.itch.io/neogeo-quiz-games-translation-to-spanish-and-english) · [Quiz Marukochan and Quiz KOF patches](https://pepalacant.itch.io/quiz-maruko-chan-and-quiz-kof-neogeo-translations-spa-eng)
 
-Omit `--publish` from the seed command for a read-only coverage report. Set
-`GAMEDB_NEOGEO_MANUAL_HOST_ROOT` for a different Compose manual directory or
-`GAMEDB_NEOGEO_MANUAL_ROOT` when running Explorer directly.
+Omit `--publish` from the seed command for a read-only coverage report.
 
 ## US PlayStation retail catalog
 
@@ -245,9 +243,7 @@ Omit `--publish` for a read-only audit. Pass `--sources` to reuse saved
 reference indexes from a different directory. The default cache is
 `data/media/cache/playstation-retail`.
 
-Both Compose configurations mount the manual library read-only. Set
-`GAMEDB_PLAYSTATION_MANUAL_HOST_ROOT` to use a different host directory or
-`GAMEDB_PLAYSTATION_MANUAL_ROOT` when running Explorer directly.
+Both Compose configurations mount the manual library read-only.
 
 Import translations after publishing the PlayStation catalog. The builder uses
 `xdelta3`, reads PPF3 patches directly, and uses 7-Zip for archive members that
@@ -260,7 +256,7 @@ python -m gamedb sync-playstation-translations \
 ```
 
 For the first import, save the author's Final Fantasy VII v1.02b ZIP in
-`data/media/playstation-translations/sources` under its original filename.
+`data/media/translations/playstation/sources` under its original filename.
 Later imports reuse the checked patch archive in the library. [Final Fantasy VII patch release](https://www.mediafire.com/file/2xavtjvpfoay4ar/file)
 
 **Has translation** filters the retail catalog. Each matching release links
@@ -269,7 +265,7 @@ key. GameDB checks the original and patched tracks against pinned SHA-1
 values and recalculates XA sector checksums in the reviewed PPF builds.
 It keeps the original CUE sheets and audio tracks and includes
 `Play.m3u` in multi-disc ZIPs. The library lives in
-`data/media/playstation-translations` and both Compose configurations mount it
+`data/media/translations/playstation` and both Compose configurations mount it
 read-only in Explorer. Set `GAMEDB_PLAYSTATION_TRANSLATION_ROOT` when running
 Explorer with a library in another directory. [CD-ROM XA sector format](https://www.ecma-international.org/wp-content/uploads/ECMA-168_2nd_edition_december_1994.pdf)
 
@@ -304,8 +300,6 @@ manuals, and matched VGM soundtracks. Source indexes are cached under
 or `--html` to use a saved copy of the pinned release list. The manual sync
 checks source hashes where supplied and publishes local PDFs to the shared
 manual viewer. The two Compose configurations mount the library read-only.
-Set `GAMEDB_MEGADRIVE_MANUAL_HOST_ROOT` for a different host directory or
-`GAMEDB_MEGADRIVE_MANUAL_ROOT` when running Explorer directly.
 
 Warm cover and page previews after syncing the library. Run the warmer in
 Explorer so it uses the same manual mount and cache paths as the reader.
@@ -331,7 +325,7 @@ filters the catalog, and **Download ROM** builds a translated `.md` from the
 verified cartridge using the GameDB API key. The [reviewed packages](reference/megadrive_translation_reviews.json)
 record the exact IPS members and base ROMs for packages that needed individual
 verification. The audit lists projects that could not be matched. The patch
-library lives in `data/media/megadrive-translations` and both Compose
+library lives in `data/media/translations/megadrive` and both Compose
 configurations mount it read-only. Set `GAMEDB_MEGADRIVE_TRANSLATION_ROOT` when
 running Explorer directly with a library created using `--root`. Some older
 patch archives require `7z` to extract their members.
@@ -362,8 +356,7 @@ Use `--sources` to reuse the source indexes cached under
 
 Manuals come from Sega Retro and the Internet Archive. The soundtrack player
 uses the existing JoshW library and the reviewed, SHA-256-pinned SMS Power!
-packs. Set `GAMEDB_MASTERSYSTEM_MANUAL_HOST_ROOT` for an alternate Compose
-mount or `GAMEDB_MASTERSYSTEM_MANUAL_ROOT` when running Explorer directly.
+packs.
 [Sega Retro manual scans](https://segaretro.org/Category:Master_System_EU_manual_scans) · [Internet Archive manual collection](https://archive.org/details/sega_master_system_manuals) · [SMS Power! VGM archive](https://www.smspower.org/Music/VGMs)
 
 ## PC Engine and TurboGrafx-16 retail catalog
@@ -388,9 +381,7 @@ for a read-only report. Use `--sources` to reuse indexes cached in
 `data/media/cache/pcengine-retail`. [MAME PC Engine software list](https://github.com/mamedev/mame/blob/mame0285/hash/pce.xml) · [MAME TurboGrafx-16 software list](https://github.com/mamedev/mame/blob/mame0285/hash/tg16.xml)
 
 The soundtrack player uses the existing local HES library and reads named
-songs from its M3U playlists. Set
-`GAMEDB_PCENGINE_MANUAL_HOST_ROOT` for an alternate Compose mount or
-`GAMEDB_PCENGINE_MANUAL_ROOT` when running Explorer directly. [PC Engine Manual Project](https://www.pcemanuals.org/) · [Konami manuals](https://www.konami.com/games/pcemini/manual/jp/en/) · [JoshW HES archive](https://hes.joshw.info/)
+songs from its M3U playlists. [PC Engine Manual Project](https://www.pcemanuals.org/) · [Konami manuals](https://www.konami.com/games/pcemini/manual/jp/en/) · [JoshW HES archive](https://hes.joshw.info/)
 
 ## Nintendo 64 retail catalog
 
@@ -415,10 +406,8 @@ are recorded in `reference/n64_retail.json`. Omit `--publish` for a read-only
 report. Use `--sources` to reuse saved indexes from `data/media/cache/n64-retail`.
 [MAME Nintendo 64 software list](https://github.com/mamedev/mame/blob/mame0285/hash/n64.xml)
 
-Manuals are mirrored to the local library for flipbook browsing. Set
-`GAMEDB_N64_MANUAL_HOST_ROOT` to change the Compose mount or
-`GAMEDB_N64_MANUAL_ROOT` when running Explorer directly. The soundtrack player
-uses the existing USF library, including shared sound libraries needed by
+Manuals are mirrored to the local library for flipbook browsing. The soundtrack
+player uses the existing USF library, including shared sound libraries needed by
 miniusf tracks. [Spoonman's manual archive](https://archive.org/details/N64Manuals) · [Emulation64.fr manuals](https://www.emulation64.fr/?page=notices) · [JoshW USF archive](https://usf.joshw.info/)
 
 The translation importer verifies the required cartridge byte order and tests
@@ -446,17 +435,16 @@ docker compose exec -T explorer nice -n 10 python -m gamedb.explorer warm-manual
 
 Use `--sources` on the seed command to reuse saved indexes and boot headers
 from `data/media/cache/saturn-retail`. Omit `--publish` for a read-only audit.
-Set `GAMEDB_SATURN_MANUAL_HOST_ROOT` for an alternate Compose manual mount or
-`GAMEDB_SATURN_MANUAL_ROOT` for a direct Explorer run. Soundtracks use SSF and
-shared sound libraries, streamed tracks, and lossless FLAC playback copies of
-APE recordings. Install `ffmpeg` for these copies when running outside Compose.
+Soundtracks use SSF and shared sound libraries, streamed tracks, and lossless
+FLAC playback copies of APE recordings. Install `ffmpeg` for these copies when
+running outside Compose.
 [Original manual scans](https://archive.org/details/segasaturnmanuals) · [JoshW Saturn soundtracks](https://ssf.joshw.info/)
 
 `reference/saturn_translation_reviews.json` identifies the exact original
 discs and patch archives. The importer verifies source and output checksums
 before making translated disc sets available in Explorer. Projects that use
 their own patcher include the original patch and the authors’ instructions. Store
-the reviewed upstream packages under `data/media/saturn-translations/sources`
+the reviewed upstream packages under `data/media/translations/saturn/sources`
 and install `xdelta3` and `7z` to build locally.
 
 ## PC-FX, Amiga CD32, and 3DO retail catalogs
@@ -528,8 +516,7 @@ docker compose exec -T explorer python -m gamedb.explorer warm-manual-cache jagu
 
 Use `--sources` to reuse saved reference indexes from
 `data/media/cache/jaguar-retail`. Omit `--publish` for a read-only audit.
-Set `GAMEDB_JAGUAR_MANUAL_HOST_ROOT` for an alternate Compose manual mount or
-`GAMEDB_JAGUAR_MANUAL_ROOT` for a direct Explorer run.
+
 [Digital Press booklet scans](https://www.digitpress.com/library/manuals/jaguar/) · [JoshW Jaguar soundtracks](https://cdi.joshw.info/jaguar/)
 
 ## NES and Famicom retail catalog
@@ -556,9 +543,7 @@ Rx2.0 Calibre metadata to identify region and language and links PDFs by their
 source SHA-1. Source indexes are cached in `data/media/cache/nes-retail`.
 Omit `--publish` for a read-only audit. [Rx2.0 Manual Restoration Project](https://www.gamingalexandria.com/wp/2025/04/rx2-0-ressurectionxtras-nes-famicom-manual-restoration-project-complete/)
 
-Both Compose configurations mount the manual and translation libraries
-read-only. Set `GAMEDB_NES_MANUAL_HOST_ROOT` for another manual library on the
-host or `GAMEDB_NES_MANUAL_ROOT` when running Explorer directly. Warm previews
+Explorer mounts the manual and translation libraries read-only. Warm previews
 in the Explorer service with `python -m gamedb.explorer warm-manual-cache nes`.
 
 The importer attaches patches to the cartridge revision supported by checksum
@@ -650,9 +635,7 @@ orders for image scans are in
 Explorer shows the selected release's manual cover and opens its local PDF in
 a book viewer. The reader and cover previews use Poppler, which is installed in
 the Explorer image. Both Compose configurations mount the NAS folder
-read-only at `/mnt/snes-manuals`. Set
-`GAMEDB_SNES_MANUAL_HOST_ROOT` for a different Compose host path. Set
-`GAMEDB_SNES_MANUAL_ROOT` to the library directory when running Explorer directly.
+read-only at `/mnt/manuals`. SNES manuals are under `/mnt/manuals/SNES`.
 
 Import translations from a local ROMhacking.net backup after publishing the
 SNES catalog.
@@ -699,7 +682,7 @@ can also include `outputSha1`. The translation's `sha256` verifies the patch
 artifact. Patch-only entries omit `romDownloadUrl`.
 
 The command stores patch files and their release links in
-`data/media/snes-translations`, which both Compose configurations mount
+`data/media/translations/snes`, which both Compose configurations mount
 read-only. Some older ZIPs require `7z` for Deflate64 extraction. Use `--root`
 to write to another directory and set
 `GAMEDB_SNES_TRANSLATION_ROOT` when running Explorer directly from that library.
@@ -1000,6 +983,43 @@ ownership:
 - `compose.dev.yaml` runs local code against the `PG*` connection in `.env` and
   never starts PostgreSQL.
 
+Explorer and the catalog builder mount `TOSEC`, `TOSEC-ISO` and `TOSEC-PIX`
+read-only under `/mnt/synology/roms` inside the containers. Keep all three
+directories as empty mount points on the 918. The tower uses NFSv3 directly
+from the 415's `/volume1/isos` share (`GAMEDB_TOSEC_NFS_ADDR` defaults to
+`192.168.0.170`). Development uses the workstation's `/mnt/synology/isos`
+mount. Use Compose for jobs that read these files so the stored package
+paths and manual lookups resolve to the 415.
+
+### Manual and translation libraries
+
+Explorer uses two read-only mounts for all platforms.
+
+| Library | Host default | Compose setting | Explorer path |
+| --- | --- | --- | --- |
+| Manuals | `/mnt/synology/photo/Manuals` | `GAMEDB_MANUAL_HOST_ROOT` | `/mnt/manuals` |
+| Translations | `./data/media/translations` | `GAMEDB_TRANSLATION_HOST_ROOT` | `/app/data/media/translations` |
+
+Both settings point to the parent directory. Manuals retain their existing
+NAS names, including `Mega Drive`, `Handhelds/gba` and `Second Generation/atari2600`.
+Translations use platform IDs, with handhelds under `handheld/<platform>`
+and disc add-ons under `megadrive/segacd`, `pcengine/pcecd` and `neogeo/neogeocd`.
+The catalog builder has write access to the translation library for sync jobs.
+
+When upgrading an older checkout, move each `data/media/<name>-translations`
+directory intact to `data/media/translations/<name>` before recreating Explorer.
+Include hidden indexes, patches, disc sets and source files. For example,
+`handheld-translations/gb` becomes `translations/handheld/gb`. Check for any
+separate release overrides on the host. A different absolute PDF path changes
+the preview cache key. Existing previews can be reindexed, or regenerated
+with `warm-manual-cache`.
+
+For direct host runs, `GAMEDB_MANUAL_ROOT` and `GAMEDB_TRANSLATION_ROOT`
+override the host defaults. Platform overrides such as `GAMEDB_SNES_MANUAL_ROOT`
+take precedence. A sync command's explicit `--root` selects its output directory.
+
+### Running Compose
+
 For workstation development, add this to the local `.env` alongside the tower
 connection and use ordinary Compose commands:
 
@@ -1019,8 +1039,21 @@ docker compose run --build --rm deriver --from-layer names
 docker compose run --build --rm catalog-builder rebuild --from-layer scoring
 ```
 
-On `larry-tower`, where `COMPOSE_FILE` is not set, copy `.env.example` to `.env`,
-retain the credentials that initialized the database, then start the deployment:
+On a running tower, check which Compose files created Explorer before
+recreating it. A pinned release can use its own source and overrides while
+keeping the data and `.env` under `/srv/docker/gamedb`.
+
+```sh
+docker inspect -f '{{index .Config.Labels "com.docker.compose.project.config_files"}}' gamedb-explorer
+```
+
+For a pinned release, use its deployment instructions and overrides. The
+media migration release includes `explorer.sh status`, `explorer.sh apply`
+and `explorer.sh rollback`. The rollback configuration maps the previous
+image's paths to the reorganized translation library.
+
+For a fresh deployment with `COMPOSE_FILE` unset, copy `.env.example` to
+`.env`, retain any credentials that initialized the database and run
 
 ```sh
 docker compose up --build -d explorer

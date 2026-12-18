@@ -10,9 +10,10 @@ from gamedb.catalog.manuals import manual_key
 from gamedb.catalog.retail import (
     HANDHELD_CATALOG_PLATFORMS, V2_CATALOG_PLATFORMS, published_platforms_sql, retail_tables,
 )
+from gamedb.catalog.translations import translation_roots
 
 from .manuals import manual_location, manual_roots
-from .related_media import translation_inventory_counts, translation_roots
+from .related_media import translation_inventory_counts
 
 
 METRICS = {

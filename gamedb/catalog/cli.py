@@ -5,6 +5,8 @@ from importlib import import_module
 import json
 from pathlib import Path
 
+from gamedb.config import ProjectEnvironment
+
 from .retail import (
     CLASSIC_CARTRIDGE_PLATFORMS, HANDHELD_CATALOG_PLATFORMS, HANDHELD_PLATFORMS, OPTICAL_RETAIL_PLATFORMS,
     SIXTH_GENERATION_PLATFORMS,
@@ -65,13 +67,9 @@ def _manual_command(commands, name, description, workers, *, source=None, platfo
 
 
 def _run_manuals(args):
-    from .manuals import sync_manuals
+    from .manuals import manual_roots, sync_manuals
 
-    root = args.root
-    if root is None:
-        from gamedb.explorer.manuals import manual_roots
-
-        root = manual_roots()[args.platform]
+    root = args.root or manual_roots()[args.platform]
     try:
         if hasattr(args, "item_cache"):
             result = sync_manuals(args.catalog, root, args.item_cache, workers=args.workers)
@@ -159,18 +157,18 @@ def main(argv=None) -> int:
     cartridge_music.add_argument("--root", type=Path, help="VGM library root")
     translations = commands.add_parser("sync-snes-translations", help="Match RHDN patches to verified SNES retail ROMs")
     translations.add_argument("--source", required=True, type=Path, help="Local RHDN backup directory")
-    translations.add_argument("--root", type=Path, help="Local patch library (default: data/media/snes-translations)")
+    translations.add_argument("--root", type=Path, help="Local patch library (default: data/media/translations/snes)")
     md_translations = commands.add_parser("sync-megadrive-translations", help="Match RHDN patches to verified Mega Drive cartridges")
     md_translations.add_argument("--source", required=True, type=Path, help="RHDN backup root or translations/genesis directory")
-    md_translations.add_argument("--root", type=Path, help="Local patch library (default: data/media/megadrive-translations)")
+    md_translations.add_argument("--root", type=Path, help="Local patch library (default: data/media/translations/megadrive)")
     md_translations.add_argument("--report", type=Path, help="Write an audit of packages that could not be matched")
     nes_translations = commands.add_parser("sync-nes-translations", help="Match RHDN patches to verified NES cartridges")
     nes_translations.add_argument("--source", required=True, type=Path, help="RHDN backup root or translations/nes directory")
-    nes_translations.add_argument("--root", type=Path, help="Local patch library (default: data/media/nes-translations)")
+    nes_translations.add_argument("--root", type=Path, help="Local patch library (default: data/media/translations/nes)")
     nes_translations.add_argument("--report", type=Path, help="Write an audit of packages that could not be matched")
     ps_translations = commands.add_parser("sync-playstation-translations", help="Build reviewed US PlayStation translations")
     ps_translations.add_argument("--source", required=True, type=Path, help="RHDN backup root or translations/psx directory")
-    ps_translations.add_argument("--root", type=Path, help="Local patch and disc library (default: data/media/playstation-translations)")
+    ps_translations.add_argument("--root", type=Path, help="Local patch and disc library (default: data/media/translations/playstation)")
     ps_translations.add_argument("--report", type=Path, help="Write the list of verified builds and failures")
     translation_commands = {"snes": translations, "megadrive": md_translations, "nes": nes_translations,
                             "playstation": ps_translations}
@@ -189,12 +187,12 @@ def main(argv=None) -> int:
                             *SIXTH_GENERATION_PLATFORMS.items()):
         command = commands.add_parser(f"sync-{platform}-translations", help=f"Match patches to verified {label}")
         command.add_argument("--source", type=Path, required=True, help="Local RHDN backup directory")
-        command.add_argument("--root", type=Path, help=f"Local patch library (default: data/media/{platform}-translations)")
+        command.add_argument("--root", type=Path, help="Override the platform directory in the translation library")
         command.add_argument("--report", type=Path, help="Write an audit of packages that could not be matched")
         translation_commands[platform] = command
     ng_translations = commands.add_parser("sync-neogeo-translations", help="Index reviewed NeoSD patches for Neo Geo cartridges")
     ng_translations.add_argument("--source", type=Path, required=True, help="Directory of the original patch downloads")
-    ng_translations.add_argument("--root", type=Path, help="Local patch library (default: data/media/neogeo-translations)")
+    ng_translations.add_argument("--root", type=Path, help="Local patch library (default: data/media/translations/neogeo)")
     ng_translations.add_argument("--report", type=Path, help="Write the set and patch counts")
     promote = commands.add_parser("promote-corrections")
     promote.add_argument(
@@ -203,6 +201,8 @@ def main(argv=None) -> int:
         default=DEFAULT_PIPELINE.parent / "reference/software_corrections.csv",
     )
     args = parser.parse_args(argv)
+    if args.command and args.command.endswith(("-translations", "-manuals")):
+        ProjectEnvironment().load()
 
     if hasattr(args, "command_handler"):
         return args.command_handler(args)
@@ -246,10 +246,10 @@ def main(argv=None) -> int:
         return 0
 
     if args.command == "sync-handheld-translations":
-        from .translations import TRANSLATION_ROOTS, sync_translations
+        from .translations import sync_translations, translation_roots
 
         try:
-            result = sync_translations(args.source, args.root or TRANSLATION_ROOTS[args.platform],
+            result = sync_translations(args.source, args.root or translation_roots()[args.platform],
                                        platform=args.platform, report=args.report)
         except (OSError, ValueError) as error:
             handheld_patches.error(str(error))
@@ -257,12 +257,12 @@ def main(argv=None) -> int:
         return 0
 
     if args.command in {f"sync-{name}-translations" for name in translation_commands}:
-        from .translations import TRANSLATION_ROOTS, sync_translations
+        from .translations import sync_translations, translation_roots
 
         platform = args.command.split("-")[1]
         command = translation_commands[platform]
         try:
-            result = sync_translations(args.source, args.root or TRANSLATION_ROOTS[platform],
+            result = sync_translations(args.source, args.root or translation_roots()[platform],
                                        platform=platform, report=getattr(args, "report", None))
         except (OSError, ValueError) as error:
             command.error(str(error))
@@ -271,10 +271,10 @@ def main(argv=None) -> int:
 
     if args.command == "sync-neogeo-translations":
         from .neogeo_translations import sync_neogeo_translations
-        from .translations import TRANSLATION_ROOTS
+        from .translations import translation_roots
 
         try:
-            result = sync_neogeo_translations(args.source, args.root or TRANSLATION_ROOTS["neogeo"], report=args.report)
+            result = sync_neogeo_translations(args.source, args.root or translation_roots()["neogeo"], report=args.report)
         except (OSError, ValueError) as error:
             ng_translations.error(str(error))
         print(json.dumps(result, indent=2, ensure_ascii=False))
