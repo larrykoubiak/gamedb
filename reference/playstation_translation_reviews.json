@@ -201,7 +201,7 @@
       ],
       "discs": [
         {
-          "archiveName": "Threads of Fate (USA).zip",
+          "archiveName": "Threads of Fate (USA, Canada).zip",
           "inputSha1": "375e4a344c4feef969bef6042ff1f90e350fa5d5",
           "outputSha1": "0a6aca2599211b30127aef2b679d50c45577d085",
           "patches": [
@@ -230,6 +230,364 @@
         }
       ],
       "evidence": "Verified the PPF build and regenerated CD-ROM XA EDC and ECC on edited Form 1 sectors."
+    },
+    "560": {
+      "archive": "[560]patch1_01.rar",
+      "archiveSha256": "ae54a33ab73d74d878c38a9c9229c1af034a77a19ef76fa5502ef0d263a6420e",
+      "sourceUrl": "https://www.romhacking.net/translations/560/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Imadoki no Vampire - Bloody Bride (Japan).zip",
+          "inputSha1": "116329ac99bb1bee4f28fca9e4cc3156a5b744a4"
+        }
+      ]
+    },
+    "1249": {
+      "archive": "[1249]en_tsumi_10a.rar",
+      "archiveSha256": "acbfe24841f8452df167f712712f45290f376b986ab90a7046202f6b82eeefb9",
+      "sourceUrl": "https://www.romhacking.net/translations/1249/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Persona 2 - Tsumi - Innocent Sin (Japan).zip",
+          "inputSha1": "87da7209fe29bd16bda1b7d76c023660f957ac73"
+        }
+      ]
+    },
+    "1422": {
+      "archive": "[1422]Policenauts_English_v1.zip",
+      "archiveSha256": "bd337cb03852f4412bc9dd7792f659a93ab3ca69cafd71d45d285d7a4f972181",
+      "sourceUrl": "https://www.romhacking.net/translations/1422/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Policenauts (Japan) (Disc 1).zip",
+          "inputSha1": "46cc4a4efcebebb3bfba7ff941312665f7903b65"
+        },
+        {
+          "archiveName": "Policenauts (Japan) (Disc 2).zip",
+          "inputSha1": "f6b37e7c1b03ee59dc07fbc80d75d6df57f7bb59"
+        }
+      ]
+    },
+    "1746": {
+      "archive": "[1746]trs-e086.zip",
+      "archiveSha256": "6909d6d0c5216d538e45bcb0a603300a02da0a24a68dcac81f4167874418381c",
+      "sourceUrl": "https://www.romhacking.net/translations/1746/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Yutona Eiyuu Senki - TearRingSaga (Japan).zip",
+          "inputSha1": "0139d9db18fec21b09f0ff608b8872a5d3819dc7"
+        }
+      ]
+    },
+    "1750": {
+      "archive": "[1750]FrontMission2_PatchF.zip",
+      "archiveSha256": "b1c8eb2fce692974d1658b0605f9a903c6331ebe2a692a47ee194ef3f435c01b",
+      "sourceUrl": "https://www.romhacking.net/translations/1750/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Front Mission 2 (Japan) (Front Mission History).zip",
+          "inputSha1": "1085ed72116b373c8dcc1baab2026d7464657291"
+        }
+      ]
+    },
+    "1787": {
+      "archive": "[1787]ToP test fix.zip",
+      "archiveSha256": "f32f80eb936583076370cebd9e8df298ef1237bf737377f870df933c3e49c5fe",
+      "sourceUrl": "https://www.romhacking.net/translations/1787/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Tales of Phantasia (Japan).zip",
+          "inputSha1": "7d182ea8ce547ad3b10229a5fae45fbcd27d950a"
+        }
+      ]
+    },
+    "2033": {
+      "archive": "[2033]sg2_en_v1_1.rar",
+      "archiveSha256": "d510f4a64b8a80331a539fcb596fcf1786a2f14d5fdeb34a3b6b0b286b359330",
+      "sourceUrl": "https://www.romhacking.net/translations/2033/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Gensou Suiko Gaiden Vol. 2 - Crystal Valley no Kettou (Japan).zip",
+          "inputSha1": "da01346d921dd711c01593394bacd1c1697d62c4"
+        }
+      ]
+    },
+    "2307": {
+      "archive": "[2307][ProjectNEMO] ACE COMBAT 3 electrosphere (1999) English Fan-Translation v0.9b1 Patches+Extras.7z",
+      "archiveSha256": "6d7fd092d51a5e428103d3fad9731940e778490257c3411934357a2c489d9026",
+      "sourceUrl": "https://www.romhacking.net/translations/2307/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Ace Combat 3 - Electrosphere (Japan, Asia) (Disc 1) (Rev 1).zip",
+          "inputSha1": "8c6d58308eb389a7b18bc213a6d1e23d14fd3c10"
+        },
+        {
+          "archiveName": "Ace Combat 3 - Electrosphere (Japan, Asia) (Disc 2) (Rev 1).zip",
+          "inputSha1": "a23e046b1eb695e02d214d269fca70dbe0a437f7"
+        }
+      ]
+    },
+    "2337": {
+      "archive": "[2337]cttffeng_1_1.zip",
+      "archiveSha256": "2ee5e56f33f5bb5dd520ccf86eddbcaba7f9f324875c428e6d3043ba437474a1",
+      "sourceUrl": "https://www.romhacking.net/translations/2337/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Clock Tower - The First Fear (Japan).zip",
+          "inputSha1": "47bd38fe28333e7898ccd8c495a9b5ce1a2034c0"
+        }
+      ]
+    },
+    "2812": {
+      "archive": "[2812]trs-eng-patch-v1_04.rar",
+      "archiveSha256": "3086aeb9de542cd8ec24b999457fa241a69b0d55b2df0047d68f5570ced0cc03",
+      "sourceUrl": "https://www.romhacking.net/translations/2812/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Yutona Eiyuu Senki - TearRingSaga (Japan).zip",
+          "inputSha1": "0139d9db18fec21b09f0ff608b8872a5d3819dc7"
+        }
+      ]
+    },
+    "2927": {
+      "archive": "[2927]AnimeticCCS_EN_V1_0r2.7z",
+      "archiveSha256": "0367b1d595eed0832bb5bc54684d9e3564f0c302dc75d82e940fb04e75df7687",
+      "sourceUrl": "https://www.romhacking.net/translations/2927/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Animetic Story Game 1 - Cardcaptor Sakura (Japan) (Disc 1).zip",
+          "inputSha1": "77aa4b2637df92c90370df880edc4781161e945e"
+        },
+        {
+          "archiveName": "Animetic Story Game 1 - Cardcaptor Sakura (Japan) (Disc 2).zip",
+          "inputSha1": "732f1fea223d77f060dcdcd270f10ab4516ba42a"
+        }
+      ]
+    },
+    "4794": {
+      "archive": "[4794]nekketsu_oyako_1.0.zip",
+      "archiveSha256": "5937a224e9bf02a96b9d0fae816b3c818185441cf7942774c8ab0baa49290af7",
+      "sourceUrl": "https://www.romhacking.net/translations/4794/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Nekketsu Oyako (Japan).zip",
+          "inputSha1": "b2134bc8c67aead7359da14700bfaac018a4a0c3"
+        }
+      ]
+    },
+    "5677": {
+      "archive": "[5677]Civilization-SLPS-00336-JAPtoENGv1.1_by_riderr3.zip",
+      "archiveSha256": "7eec708b772f11ce278282dce5cc70d3503fb854cf887502be150ac20d649c50",
+      "sourceUrl": "https://www.romhacking.net/translations/5677/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Sid Meier's Civilization - Shin Sekai Shichidai Bunmei (Japan).zip",
+          "inputSha1": "6ebb2b5ad2ba397e0f4f53b66993806556226637"
+        }
+      ]
+    },
+    "5683": {
+      "archive": "[5683]Uchuu_Kaizoku_Akogingu_v096.zip",
+      "archiveSha256": "7561507f9f0fae2e8530bef4918b26048678ee093fac8304d8d6902ad6b64395",
+      "sourceUrl": "https://www.romhacking.net/translations/5683/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Ganbare Goemon - Uchuu Kaizoku Akogingu (Japan) (Rev 1).zip",
+          "inputSha1": "ca272cb7a328e5d4340d505275416aae562c9d37"
+        }
+      ]
+    },
+    "5747": {
+      "archive": "[5747]ChocoDunEng1.0.zip",
+      "archiveSha256": "7d2505b8b6248d4603dcb5679adf0f00f7e9c4cc84aab01446f5c6c1100eb935",
+      "sourceUrl": "https://www.romhacking.net/translations/5747/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Chocobo no Fushigi na Dungeon (Japan).zip",
+          "inputSha1": "2cbf7ff772c0dd1254468c0bc22cf84b19183038"
+        }
+      ]
+    },
+    "5819": {
+      "archive": "[5819]Hakai Ou King of Crusher English Patch v1.1.zip",
+      "archiveSha256": "e1e7fc25cb5cdfb574e6ba69480b36eb037a09a4874317bfb8f214cbd6a68330",
+      "sourceUrl": "https://www.romhacking.net/translations/5819/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Hakai-ou - King of Crusher (Japan).zip",
+          "inputSha1": "f8433a09c2337e2f438869631957897782054885"
+        }
+      ]
+    },
+    "6027": {
+      "archive": "[6027]ProjectMizzurna.zip",
+      "archiveSha256": "93161d3156b4720b4af1c2f5a7fb6b78ed03d37dfc439e62345baad350c6bd44",
+      "sourceUrl": "https://www.romhacking.net/translations/6027/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Mizzurna Falls (Japan).zip",
+          "inputSha1": "c49b2a1203831165e63e1129cfe413d4d23d7656"
+        }
+      ]
+    },
+    "6451": {
+      "archive": "[6451]planet_laika-patcher_v1.3.zip",
+      "archiveSha256": "0772dff6b10a04f7bbc449078ff87a708a5709661ec3ad993ac3618d90776de1",
+      "sourceUrl": "https://www.romhacking.net/translations/6451/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Planet Laika (Japan).zip",
+          "inputSha1": "0c60406f5322431558da857f730d302891bac4dc"
+        }
+      ]
+    },
+    "6457": {
+      "archive": "[6457]Popolocrois Monogatari II Patch v0.3 RHDN.zip",
+      "archiveSha256": "afd61646b5af770b148c2f2608b24fe04340e207cd5376f7e540c6e6e77f0cea",
+      "sourceUrl": "https://www.romhacking.net/translations/6457/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "PoPoLoCrois Monogatari II (Japan, Asia) (Disc 1).zip",
+          "inputSha1": "1245e1378c78d5fcb40a0d0082aabbbaf4f18a7d"
+        },
+        {
+          "archiveName": "PoPoLoCrois Monogatari II (Japan, Asia) (Disc 2).zip",
+          "inputSha1": "178ed1522cca6164b13082758a2131536616baa2"
+        },
+        {
+          "archiveName": "PoPoLoCrois Monogatari II (Japan, Asia) (Disc 3).zip",
+          "inputSha1": "74f27430aa3533956ba4ce10c8e16db64b8625b9"
+        }
+      ]
+    },
+    "6535": {
+      "archive": "[6535]HarmfulParkEnglishPatch1.1.zip",
+      "archiveSha256": "ec0c1fea843e5e778eb674cc1bd9cca444342a297f3bcc0484375e5f510e06b6",
+      "sourceUrl": "https://www.romhacking.net/translations/6535/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Harmful Park (Japan).zip",
+          "inputSha1": "fe44ca3ce8abd69a002cf304a1d7f99a16bbf1d6"
+        }
+      ]
+    },
+    "6644": {
+      "archive": "[6644]iblard-patcher_v1.0.zip",
+      "archiveSha256": "271afb24849d766cd973c7145fc2e53e9db9951beb624d8f58b67a16a29a6373",
+      "sourceUrl": "https://www.romhacking.net/translations/6644/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Iblard - Laputa no Kaeru Machi (Japan).zip",
+          "inputSha1": "5f4d841e3743ed14b4dd3f9de8cfe8b7bd4440ae"
+        }
+      ]
+    },
+    "6649": {
+      "archive": "[6649]Namco Museum Encore English Patch v1.0 by MonstermanMFR.zip",
+      "archiveSha256": "67eb81ca1f6c8ff4d199a22405e343bd516258f09ba56c27b6d8e73780210025",
+      "sourceUrl": "https://www.romhacking.net/translations/6649/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Namco Museum Encore (Japan) (Shokai Gentei Special Box).zip",
+          "inputSha1": "2afee0f242cc6753d7e3e425e165dc4551ce0f82"
+        }
+      ]
+    },
+    "7078": {
+      "archive": "[7078]tripuzz-english-v1.zip",
+      "archiveSha256": "963996d772e56ac3ad237548bbdd8a5d8d2b775c24df2bf649f54eb2521bf157",
+      "sourceUrl": "https://www.romhacking.net/translations/7078/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Tripuzz (Japan).zip",
+          "inputSha1": "eda638b070be6f1ab471fa2b0c98dd75bac1cfb2"
+        }
+      ]
+    },
+    "7083": {
+      "archive": "[7083]addies_present-patcher_v1.0.zip",
+      "archiveSha256": "2de5b8bfcb5075a2c4a19c1ce0769b070acab94490ed7cde7a895d82ba945cfc",
+      "sourceUrl": "https://www.romhacking.net/translations/7083/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Addie no Okurimono - To Moze from Addie (Japan).zip",
+          "inputSha1": "a897213ae6ef830fb89f5e193223956cac9b566d"
+        }
+      ]
+    },
+    "7202": {
+      "archive": "[7202]Linda_Cubed_Again-English-Patch-v0.95.zip",
+      "archiveSha256": "d3067d9c00af9067047ee53e36ea1abbe29ee18af88fbf0987870f9271c56877",
+      "sourceUrl": "https://www.romhacking.net/translations/7202/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Linda^3 Again (Japan) (Rev 1).zip",
+          "inputSha1": "50bbb0988d48a65d158d803888ebabe6e46a3505"
+        }
+      ]
+    },
+    "7256": {
+      "archive": "[7256]Go For It! Goemon - The Grand Cycle of Oedo (v1.3).zip",
+      "archiveSha256": "627dd5fadbfd1f4d24d644a91b70fbf474061dfbebf4bbb18136ace826de17b1",
+      "sourceUrl": "https://www.romhacking.net/translations/7256/",
+      "market": "JP",
+      "patchOnly": true,
+      "discs": [
+        {
+          "archiveName": "Ganbare Goemon - Ooedo Daikaiten (Japan).zip",
+          "inputSha1": "18f7da5dd216b6f225ccafd889353c20a16d80e2"
+        }
+      ]
     }
   }
 }

@@ -1,0 +1,4896 @@
+{
+  "revisions": {
+    "original": "ccee75c7744d81676b6725307aca27ef6be6231a",
+    "updated": "884cb73f9df889413c97366484ccfc84dade9875"
+  },
+  "releases": {
+    "PCPX-96090": {
+      "market": "JP",
+      "title": "Formula 1 97",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Formula 1 97 (Europe) (En,Fr,De,Es,It).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SCES-00067": {
+      "market": "PAL",
+      "title": "Total NBA '96",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Total NBA '96 (Japan).png",
+          "revision": "original",
+          "regions": [
+            "JP"
+          ],
+          "label": "Logo (Japan)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SCES-00245": {
+      "market": "PAL",
+      "title": "Motor Toon Grand Prix 2",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Motor Toon Grand Prix 2 (Japan) (Disc 1).png",
+          "revision": "original",
+          "regions": [
+            "JP"
+          ],
+          "label": "Logo (Japan)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SCES-00290": {
+      "market": "PAL",
+      "title": "A.IV - Evolution Global",
+      "images": {
+        "boxart": {
+          "url": "https://psxdatacenter.com/images/covers/P/A/SCES-00290.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/P/A/SCES-00290.html"
+          }
+        }
+      }
+    },
+    "SCES-00497": {
+      "market": "PAL",
+      "title": "Tobal No. 1",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/U/T/SCUS-94208/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/P/T/SCES-00497.html"
+          }
+        }
+      }
+    },
+    "SCES-00562": {
+      "market": "PAL",
+      "title": "King of Fighters '95, The",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/King of Fighters '95, The (Japan).png",
+          "revision": "original",
+          "regions": [
+            "JP"
+          ],
+          "label": "Logo (Japan)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SCES-00934": {
+      "market": "PAL",
+      "title": "Pac-Man World - 20th Anniversary",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Pac-Man World - 20th Anniversary (France).png",
+          "revision": "updated",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (France)",
+          "basis": "shared-image"
+        },
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/P/P/SCES-02280/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/P/P/SCES-00934.html"
+          }
+        },
+        "title": {
+          "path": "Named_Titles/Pac-Man World - 20th Anniversary (Europe).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SCES-01094": {
+      "market": "PAL",
+      "title": "Zero Divide 2 - The Secret Wish",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Zero Divide 2 - The Secret Wish (Japan).png",
+          "revision": "original",
+          "regions": [
+            "JP"
+          ],
+          "label": "Logo (Japan)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SCES-01285": {
+      "market": "PAL",
+      "title": "Fifth Element, The",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/U/T/SLUS-00711/ss3.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/P/T/SCES-01285.html"
+          }
+        },
+        "title": {
+          "path": "Named_Titles/Fifth Element, The (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Title screen (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SCES-01420": {
+      "market": "PAL",
+      "title": "Crash Bandicoot 3 - Warped",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Crash Bandicoot 3 - Warped (Europe, Australia) (En,Fr,De,Es,It).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Crash Bandicoot 3 - Warped (Europe, Australia) (En,Fr,De,Es,It).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SCES-01517": {
+      "market": "PAL",
+      "title": "Disneys Tarzan",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Disney's Tarzan (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SCES-02177": {
+      "market": "PAL",
+      "title": "Tetris Un Magico Desafio, El",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Tetris Un Magico Desafio, El (Spain).png",
+          "revision": "updated"
+        },
+        "logo": {
+          "path": "Named_Logos/Tetris Un Magico Desafio, El (Spain).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "path": "Named_Snaps/Tetris Un Magico Desafio, El (Spain).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Tetris Un Magico Desafio, El (Spain).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SCES-02776": {
+      "market": "PAL",
+      "title": "Time Crisis - Project Titan",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Time Crisis - Project Titan (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SCES-03013": {
+      "market": "PAL",
+      "title": "Disneyn Keisarin Uudet Kuviot",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/P/D/SCES-03018/ss3.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/P/D/SCES-03013.html"
+          }
+        }
+      }
+    },
+    "SCES-03383": {
+      "market": "PAL",
+      "title": "Point Blank 3",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Point Blank 3 (Europe, Australia) (En,Fr,De,Es,It).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SCES-03706": {
+      "market": "PAL",
+      "title": "Disney's Winnie L'Ourson - C' Est La Recre !",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Disney's Winnie L'Ourson - C' Est La Recre ! (France).png",
+          "revision": "updated"
+        },
+        "logo": {
+          "path": "Named_Logos/Disney's Winnie L'Ourson - C' Est La Recre ! (France).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "path": "Named_Snaps/Disney's Winnie L'Ourson - C' Est La Recre ! (France).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Disney's Winnie L'Ourson - C' Est La Recre ! (France).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SCES-03759": {
+      "market": "PAL",
+      "title": "Disney-Pixar Monsters, Inc. - Scare Island",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/P/D/SCES-03767/ss3.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/P/D/SCES-03759.html"
+          }
+        },
+        "title": {
+          "path": "Named_Titles/Disney-Pixar Monsters, Inc. - Scream Team (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Title screen (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SCPS-10047": {
+      "market": "JP",
+      "title": "Crash Bandicoot 2 - Cortex no Gyakushuu!",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Crash Bandicoot 2 - Cortex no Gyakushuu! (Japan, Asia).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "path": "Named_Snaps/Crash Bandicoot 2 - Cortex no Gyakushuu! (Japan, Asia).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SCPS-10052": {
+      "market": "JP",
+      "title": "MDK",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/MDK (Europe) (En,Fr,De,Es,It).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SCPS-10060": {
+      "market": "JP",
+      "title": "Rapid Racer",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Rapid Racer (Europe) (En,Fr,De,Es,It).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SCPS-10073": {
+      "market": "JP",
+      "title": "Crash Bandicoot 3 - Buttobi! Sekai Isshuu",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Crash Bandicoot 3 - Buttobi! Sekai Isshuu (Japan, Asia).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SCPS-10093": {
+      "market": "JP",
+      "title": "Minna no Golf 2",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Minna no Golf 2 (Japan).png",
+          "revision": "original"
+        }
+      }
+    },
+    "SCPS-10098": {
+      "market": "JP",
+      "title": "Wipeout 3",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/WipEout 3 (Japan).png",
+          "revision": "original"
+        },
+        "title": {
+          "path": "Named_Titles/WipEout 3 (Japan).png",
+          "revision": "original"
+        }
+      }
+    },
+    "SCPS-10118": {
+      "market": "JP",
+      "title": "Crash Bandicoot Racing",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Crash Bandicoot Racing (Japan, Asia).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SCPS-10119": {
+      "market": "JP",
+      "title": "Legend of Dragoon, The",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Legend of Dragoon, The (USA) (Disc 1).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SCPS-10131": {
+      "market": "JP",
+      "title": "Aconcagua",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Aconcagua (Japan).png",
+          "revision": "original"
+        }
+      }
+    },
+    "SCPS-10141": {
+      "market": "JP",
+      "title": "i-mode mo Issho - Doko Demo Issho Tsuika Disc",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/D/SCPS-10092/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/I/SCPS-10141.html"
+          }
+        }
+      }
+    },
+    "SCPS-18012": {
+      "market": "JP",
+      "title": "Vib-Ribbon",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Vib-Ribbon (Japan, Asia).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "path": "Named_Snaps/Vib-Ribbon (Japan, Asia).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Vib-Ribbon (Japan, Asia).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SCPS-45051": {
+      "market": "AS",
+      "title": "PaRappa the Rapper",
+      "images": {
+        "boxart": {
+          "url": "https://psxdatacenter.com/images/covers/J/P/SCPS-45051.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/P/SCPS-45051.html"
+          }
+        }
+      }
+    },
+    "SCPS-45082": {
+      "market": "JP",
+      "title": "Robo-Pit 2",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Robo Pit 2 (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SCPS-45111": {
+      "market": "JP",
+      "title": "Notam of Wind",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Kaze no Notam - Notam of Wind (Japan, Asia).png",
+          "revision": "updated"
+        },
+        "logo": {
+          "path": "Named_Logos/Kaze no Notam - Notam of Wind (Japan, Asia).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "path": "Named_Snaps/Kaze no Notam - Notam of Wind (Japan, Asia).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Kaze no Notam - Notam of Wind (Japan, Asia).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SCPS-45197": {
+      "market": "AS",
+      "title": "International Track & Field",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/International Track _ Field (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SCPS-45268": {
+      "market": "AS",
+      "title": "XI [sai]",
+      "images": {
+        "boxart": {
+          "url": "https://psxdatacenter.com/images/covers/J/X/SCPS-45268.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/X/SCPS-45268.html"
+          }
+        },
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/P/D/SCES-01312/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/X/SCPS-45268.html"
+          }
+        },
+        "title": {
+          "path": "Named_Titles/XI [sai] (Japan) (En,Ja).png",
+          "revision": "updated",
+          "regions": [
+            "JP"
+          ],
+          "label": "Title screen (Japan)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SCPS-45291": {
+      "market": "JP",
+      "title": "Brave Fencer Musashiden",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Brave Fencer Musashiden (Japan, Asia).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Brave Fencer Musashiden (Japan, Asia).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SCPS-45308": {
+      "market": "JP",
+      "title": "Star Ocean - The Second Story",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Star Ocean - The Second Story (Europe) (Disc 2).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SCPS-45362": {
+      "market": "AS",
+      "title": "Mobile Suit Gundam - Char's Counterattack",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Mobile Suit Gundam - Char's Counterattack (Japan).png",
+          "revision": "original",
+          "regions": [
+            "JP"
+          ],
+          "label": "Logo (Japan)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SCPS-45368": {
+      "market": "JP",
+      "title": "Bomberman",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Bomberman (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SCPS-45385": {
+      "market": "AS",
+      "title": "Tomb Raider III - Adventures of Lara Croft",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Tomb Raider III - Adventures of Lara Croft (Germany) (Rev 1).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Germany)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SCPS-45447": {
+      "market": "JP",
+      "title": "Chrono Cross",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Chrono Cross (Japan, Asia).png",
+          "revision": "original"
+        }
+      }
+    },
+    "SCPS-45489": {
+      "market": "JP",
+      "title": "King of Fighters '99, The",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/King of Fighters '99, The (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SCPS-45490": {
+      "market": "JP",
+      "title": "Metal Slug X - Super Vehicle-001",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/U/M/SLUS-01212/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/M/SCPS-45490.html"
+          }
+        },
+        "title": {
+          "path": "Named_Titles/Metal Slug X (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Title screen (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SCPS-45514": {
+      "market": "JP",
+      "title": "Time Crisis - Project Titan",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Time Crisis - Project Titan (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SCPS-46001": {
+      "market": "KR",
+      "title": "R4 - Ridge Racer Type 4",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/R4 - Ridge Racer Type 4 (Japan, Asia).png",
+          "revision": "original",
+          "regions": [
+            "AS",
+            "JP"
+          ],
+          "label": "Logo (Asia, Japan)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SIPS-60002": {
+      "market": "JP",
+      "title": "3D Lemmings",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/3D Lemmings (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SIPS-60011": {
+      "market": "JP",
+      "title": "Formula 1",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Formula 1 (Europe) (En,Fr,De,Es,It).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SIPS-60015": {
+      "market": "JP",
+      "title": "Total NBA '97",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Total NBA '97 (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00068": {
+      "market": "PAL",
+      "title": "NBA Jam - Tournament Edition",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/NBA Jam - Tournament Edition (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00076": {
+      "market": "PAL",
+      "title": "Slam 'n Jam '96 featuring Magic & Kareem",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Slam 'n Jam '96 featuring Magic _ Kareem (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00090": {
+      "market": "PAL",
+      "title": "Starwinder - The Ultimate Space Race",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Starwinder - The Ultimate Space Race (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00129": {
+      "market": "PAL",
+      "title": "Revolution X - Music Is the Weapon",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Revolution X - Music Is the Weapon (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00209": {
+      "market": "PAL",
+      "title": "Fade to Black",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Fade to Black (Europe) (En,Fr,De,Es,It) (SLES-00339).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLES-00279": {
+      "market": "PAL",
+      "title": "Crow, The - City of Angels",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Crow, The - City of Angels (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00327": {
+      "market": "PAL",
+      "title": "Wipeout 2097",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Wipeout 2097 (Europe).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Wipeout 2097 (Europe).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLES-00330": {
+      "market": "PAL",
+      "title": "Spot Goes to Hollywood",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Spot Goes to Hollywood (Japan).png",
+          "revision": "original",
+          "regions": [
+            "JP"
+          ],
+          "label": "Logo (Japan)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00341": {
+      "market": "PAL",
+      "title": "Skeleton Warriors",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Skeleton Warriors (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00373": {
+      "market": "PAL",
+      "title": "Steel Harbinger",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Steel Harbinger (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00437": {
+      "market": "PAL",
+      "title": "PGA Tour 97",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/PGA Tour 97 (Japan).png",
+          "revision": "original",
+          "regions": [
+            "JP"
+          ],
+          "label": "Logo (Japan)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00446": {
+      "market": "PAL",
+      "title": "Killing Zone",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Killing Zone (Japan).png",
+          "revision": "original",
+          "regions": [
+            "JP"
+          ],
+          "label": "Logo (Japan)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00495": {
+      "market": "PAL",
+      "title": "Star Gladiator - Episode I - Final Crusade",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Star Gladiator - Episode I - Final Crusade (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00528": {
+      "market": "PAL",
+      "title": "Mortal Kombat Trilogy",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Mortal Kombat Trilogy (USA) (Rev 1).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00548": {
+      "market": "PAL",
+      "title": "Fantastic Four",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Fantastic Four (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00555": {
+      "market": "PAL",
+      "title": "Hexen",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Hexen (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00612": {
+      "market": "PAL",
+      "title": "Darkstone",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Darkstone (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00704": {
+      "market": "PAL",
+      "title": "Frogger",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Frogger (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00727": {
+      "market": "PAL",
+      "title": "Peak Performance",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Peak Performance (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00728": {
+      "market": "PAL",
+      "title": "Tigershark",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Tigershark (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00746": {
+      "market": "PAL",
+      "title": "Ian Livingstone's Deathtrap Dungeon",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Ian Livingstone's Deathtrap Dungeon (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00763": {
+      "market": "PAL",
+      "title": "WCW vs. the World",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/WCW vs. the World (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00931": {
+      "market": "PAL",
+      "title": "VR Sports Powerboat Racing",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/VR Sports Powerboat Racing (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00940": {
+      "market": "PAL",
+      "title": "Felony 11-79",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Felony 11-79 (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-00945": {
+      "market": "PAL",
+      "title": "Monopoly",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Monopoly (USA) (Alt).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-01208": {
+      "market": "PAL",
+      "title": "San Francisco Rush - Extreme Racing",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/San Francisco Rush - Extreme Racing (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-01325": {
+      "market": "PAL",
+      "title": "VR Baseball 99",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/VR Baseball 99 (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-01502": {
+      "market": "PAL",
+      "title": "Oddworld - L'Exode d'Abe",
+      "images": {
+        "snap": {
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/P/O/SLES-01502.html"
+          },
+          "label": "Gameplay (shared PAL screenshot)",
+          "basis": "shared-image",
+          "url": "https://psxdatacenter.com/images/screens/P/O/SLES-01505/ss6.jpg"
+        }
+      }
+    },
+    "SLES-01514": {
+      "market": "PAL",
+      "title": "Silent Hill",
+      "images": {
+        "title": {
+          "path": "Named_Titles/Silent Hill (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Title screen (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-01538": {
+      "market": "PAL",
+      "title": "Nickelodeon Rugrats - Search for Reptar",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Nickelodeon Rugrats - Search for Reptar (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        },
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/P/R/SLES-02049/ss3.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/P/R/SLES-01538.html"
+          }
+        },
+        "title": {
+          "path": "Named_Titles/Nickelodeon Rugrats - Search for Reptar (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Title screen (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-01618": {
+      "market": "PAL",
+      "title": "Shanghai - True Valor",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Shanghai - True Valor (Europe) (Alt).png",
+          "revision": "original"
+        }
+      }
+    },
+    "SLES-01660": {
+      "market": "PAL",
+      "title": "Rollcage",
+      "images": {
+        "title": {
+          "path": "Named_Titles/Rollcage (Europe, Australia) (En,Fr,De,Es,It).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLES-01714": {
+      "market": "PAL",
+      "title": "Grand Theft Auto - Mission Pack 1 - London 1969",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Grand Theft Auto - Mission Pack 1 - London 1969 (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-01793": {
+      "market": "PAL",
+      "title": "Guardian's Crusade",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Guardian's Crusade (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02049": {
+      "market": "PAL",
+      "title": "Nickelodeon Rugrats - La Busqueda de Reptar",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/P/R/SLES-02049/ss3.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/P/R/SLES-02049.html"
+          }
+        }
+      }
+    },
+    "SLES-02067": {
+      "market": "PAL",
+      "title": "Disney-Pixar Toy Story 2 - Buzz Lightyear to the Rescue!",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Disney-Pixar Toy Story 2 - Buzz Lightyear to the Rescue! (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02069": {
+      "market": "PAL",
+      "title": "Gungage",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Gungage (Japan).png",
+          "revision": "original",
+          "regions": [
+            "JP"
+          ],
+          "label": "Logo (Japan)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02198": {
+      "market": "PAL",
+      "title": "Hot Wheels - Turbo Racing",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Hot Wheels - Turbo Racing (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02233": {
+      "market": "PAL",
+      "title": "Fighting Force 2",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Fighting Force 2 (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02328": {
+      "market": "PAL",
+      "title": "Galerians",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Galerians (USA) (Disc 1).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02337": {
+      "market": "PAL",
+      "title": "Hydro Thunder",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Hydro Thunder (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02374": {
+      "market": "PAL",
+      "title": "Play with the Teletubbies",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Play with the Teletubbies (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02405": {
+      "market": "PAL",
+      "title": "Disney-Pixar Toy Story 2 - Buzz l'Eclair a la Rescousse !",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Disney-Pixar Toy Story 2 - Buzz l'Eclair a la Rescousse ! (France).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/P/D/SLES-02408/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/P/D/SLES-02405.html"
+          }
+        },
+        "title": {
+          "path": "Named_Titles/Disney-Pixar Toy Story 2 - Buzz Lightyear to the Rescue! (USA).png",
+          "revision": "updated",
+          "regions": [
+            "NA"
+          ],
+          "label": "Title screen (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02406": {
+      "market": "PAL",
+      "title": "Disney-Pixar Toy Story 2 - Buzz Lightyear eilt zur Hilfe!",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/P/D/SLES-02408/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/P/D/SLES-02406.html"
+          }
+        },
+        "title": {
+          "path": "Named_Titles/Disney-Pixar Toy Story 2 - Buzz Lightyear to the Rescue! (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Title screen (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02407": {
+      "market": "PAL",
+      "title": "Disney-Pixar Toy Story 2 - Woody e Buzz alla riscossa!",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/P/D/SLES-02408/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/P/D/SLES-02407.html"
+          }
+        },
+        "title": {
+          "path": "Named_Titles/Disney-Pixar Toy Story 2 - Buzz Lightyear to the Rescue! (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Title screen (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02408": {
+      "market": "PAL",
+      "title": "Disney-Pixar Toy Story 2 - Buzz Lightyear al Rescate!",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/P/D/SLES-02408/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/P/D/SLES-02408.html"
+          }
+        },
+        "title": {
+          "path": "Named_Titles/Disney-Pixar Toy Story 2 - Buzz Lightyear to the Rescue! (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Title screen (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02423": {
+      "market": "PAL",
+      "title": "Front Mission 3",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Front Mission 3 (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02475": {
+      "market": "PAL",
+      "title": "Asterix & Obelix Take on Caesar",
+      "images": {
+        "boxart": {
+          "source": {
+            "name": "PSX Covers",
+            "url": "https://github.com/xlenore/psx-covers/blob/2cf4ba0b378f0f18e09783e7e48eb26f0bb6f0fd/covers/default/SLES-02475.jpg",
+            "revision": "2cf4ba0b378f0f18e09783e7e48eb26f0bb6f0fd"
+          },
+          "label": "Cover (Europe, English)",
+          "url": "https://raw.githubusercontent.com/xlenore/psx-covers/2cf4ba0b378f0f18e09783e7e48eb26f0bb6f0fd/covers/default/SLES-02475.jpg",
+          "fallbackUrl": "https://psxdatacenter.com/images/covers/P/A/SLES-02475.jpg"
+        }
+      }
+    },
+    "SLES-02510": {
+      "market": "PAL",
+      "title": "Sesame Street - Elmo's Letter Adventure",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Sesame Street - Elmo's Letter Adventure (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02511": {
+      "market": "PAL",
+      "title": "Sesame Street - Elmo's Number Journey",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Sesame Street - Elmo's Number Journey (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02514": {
+      "market": "PAL",
+      "title": "NHL Blades of Steel 2000",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/NHL Blades of Steel 2000 (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02515": {
+      "market": "PAL",
+      "title": "Fighter Maker",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Fighter Maker (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02523": {
+      "market": "PAL",
+      "title": "Nickelodeon Rugrats - Studio Tour",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Nickelodeon Rugrats - Studio Tour (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        },
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/P/R/SLES-02911/ss8.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/P/R/SLES-02523.html"
+          }
+        },
+        "title": {
+          "path": "Named_Titles/Nickelodeon Rugrats - Studio Tour (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Title screen (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02538": {
+      "market": "PAL",
+      "title": "EA Sports Superbike 2000",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/EA Sports Superbike 2000 (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02752": {
+      "market": "PAL",
+      "title": "Test Drive 6",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Test Drive 6 (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02753": {
+      "market": "PAL",
+      "title": "K-1 Grand Prix",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/K-1 Grand Prix (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02768": {
+      "market": "PAL",
+      "title": "Marranos en Guerra",
+      "images": {
+        "boxart": {
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/P/H/SLES-02768.html"
+          },
+          "label": "Cover (Spain)",
+          "url": "https://psxdatacenter.com/images/hires/P/H/SLES-02768/SLES-02768-F-ALL.jpg",
+          "fallbackUrl": "https://psxdatacenter.com/images/covers/P/H/SLES-02768.jpg"
+        }
+      }
+    },
+    "SLES-02781": {
+      "market": "PAL",
+      "title": "Harvest Moon - Back to Nature",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Harvest Moon - Back to Nature (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02853": {
+      "market": "PAL",
+      "title": "Frogger 2 - Swampy's Revenge",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Frogger 2 - Swampy's Revenge (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02897": {
+      "market": "PAL",
+      "title": "Koudelka",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Koudelka (USA) (Disc 1).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-02911": {
+      "market": "PAL",
+      "title": "Nickelodeon Rugrats - Excursion al estudio",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/P/R/SLES-02911/ss8.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/P/R/SLES-02911.html"
+          }
+        }
+      }
+    },
+    "SLES-02973": {
+      "market": "PAL",
+      "title": "Mummy, The",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/P/T/SLES-02973/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/P/T/SLES-02973.html"
+          }
+        },
+        "title": {
+          "path": "Named_Titles/Mummy, The (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Title screen (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-03067": {
+      "market": "PAL",
+      "title": "Madden NFL 2001",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Madden NFL 2001 (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-03121": {
+      "market": "PAL",
+      "title": "Knockout Kings 2001",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Knockout Kings 2001 (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-03190": {
+      "market": "PAL",
+      "title": "Disney's 102 Dalmatiner - Valpar till undsaettning",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Disney's 102 Dalmatians - Puppies to the Rescue (Scandinavia) (Sv,No,Da).png",
+          "revision": "original"
+        },
+        "logo": {
+          "path": "Named_Logos/Disney's 102 Dalmatians - Puppies to the Rescue (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        },
+        "snap": {
+          "path": "Named_Snaps/Disney's 102 Dalmatians - Puppies to the Rescue (Scandinavia) (Sv,No,Da).png",
+          "revision": "original"
+        },
+        "title": {
+          "path": "Named_Titles/Disney's 102 Dalmatians - Puppies to the Rescue (Scandinavia) (Sv,No,Da).png",
+          "revision": "original"
+        }
+      }
+    },
+    "SLES-03232": {
+      "market": "PAL",
+      "title": "World Destruction League - Thunder Tanks",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/World Destruction League - Thunder Tanks (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-03244": {
+      "market": "PAL",
+      "title": "TechnoMage - El Retorno de la Eternidad",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/TechnoMage - El Retorno de la Eternidad (Spain).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/TechnoMage - El Retorno de la Eternidad (Spain).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLES-03250": {
+      "market": "PAL",
+      "title": "Iron Soldier 3",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Iron Soldier 3 (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-03263": {
+      "market": "PAL",
+      "title": "Warriors of Might and Magic",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Warriors of Might and Magic (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-03276": {
+      "market": "PAL",
+      "title": "Ford Racing",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Ford Racing (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-03286": {
+      "market": "PAL",
+      "title": "Saban's Power Rangers - Lightspeed Rescue",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Saban's Power Rangers - Lightspeed Rescue (Europe, Australia) (En,Fr,De).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "path": "Named_Snaps/Saban's Power Rangers - Lightspeed Rescue (Europe, Australia) (En,Fr,De).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Saban's Power Rangers - Lightspeed Rescue (Europe, Australia) (En,Fr,De).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLES-03315": {
+      "market": "PAL",
+      "title": "Disney-Pixar Buzz Lightyear - Guardianes del Espacio",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Disney-Pixar's Buzz Lightyear - Guardianes del Espacio (Spain).png",
+          "revision": "updated"
+        },
+        "logo": {
+          "path": "Named_Logos/Disney-Pixar's Buzz Lightyear - Guardianes del Espacio (Spain).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "path": "Named_Snaps/Disney-Pixar's Buzz Lightyear - Guardianes del Espacio (Spain).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Disney-Pixar's Buzz Lightyear - Guardianes del Espacio (Spain).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLES-03342": {
+      "market": "PAL",
+      "title": "Nickelodeon Rugrats in Paris - The Movie",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Nickelodeon Rugrats in Paris - The Movie (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-03393": {
+      "market": "PAL",
+      "title": "Dukes of Hazzard II, The - Daisy Dukes It Out",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Dukes of Hazzard II, The - Daisy Dukes It Out (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-03396": {
+      "market": "PAL",
+      "title": "Disney-Pixar Toy Story Racer",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/P/D/SLES-03398/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/P/D/SLES-03396.html"
+          }
+        },
+        "title": {
+          "path": "Named_Titles/Disney-Pixar Toy Story Racer (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Title screen (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-03399": {
+      "market": "PAL",
+      "title": "EA Sports Supercross",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/EA Sports Supercross (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-03422": {
+      "market": "PAL",
+      "title": "Mary-Kate and Ashley - Magical Mystery Mall",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Mary-Kate and Ashley - Magical Mystery Mall (Europe, Australia).png",
+          "revision": "original",
+          "label": "Cover (European edition)"
+        }
+      }
+    },
+    "SLES-03483": {
+      "market": "PAL",
+      "title": "Vem vill bli Miljonaer",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Vem Vill Bli Miljonaer (Sweden).png",
+          "revision": "original"
+        },
+        "snap": {
+          "path": "Named_Snaps/Vem Vill Bli Miljonaer (Sweden).png",
+          "revision": "original"
+        },
+        "title": {
+          "path": "Named_Titles/Vem Vill Bli Miljonaer (Sweden).png",
+          "revision": "original"
+        }
+      }
+    },
+    "SLES-03544": {
+      "market": "PAL",
+      "title": "Nickelodeon Rugrats - Totally Angelica",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Nickelodeon Rugrats - Totally Angelica (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-03547": {
+      "market": "PAL",
+      "title": "Tiny Toon Adventures - Plucky's Big Adventure",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Tiny Toon Adventures - Plucky's Big Adventure (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-03595": {
+      "market": "PAL",
+      "title": "Hot Wheels - Extreme Racing",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Hot Wheels - Extreme Racing (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-03623": {
+      "market": "PAL",
+      "title": "Spider-Man 2 - Enter - Electro",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Spider-Man 2 - Enter - Electro (USA) (Rev 1).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-03624": {
+      "market": "PAL",
+      "title": "Spider-Man 2 - La Revanche d'Electro",
+      "images": {
+        "boxart": {
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/P/S/SLES-03624.html"
+          },
+          "label": "Cover (France)",
+          "url": "https://psxdatacenter.com/images/hires/P/S/SLES-03624/SLES-03624-F-ALL.jpg",
+          "fallbackUrl": "https://psxdatacenter.com/images/covers/P/S/SLES-03624.jpg"
+        }
+      }
+    },
+    "SLES-03629": {
+      "market": "PAL",
+      "title": "Powerpuff Girls, The - Chemical X-Traction",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Powerpuff Girls, The - Chemical X-Traction (USA) (En,Es).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        },
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/U/T/SLUS-01423/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/P/T/SLES-03629.html"
+          }
+        }
+      }
+    },
+    "SLES-03687": {
+      "market": "PAL",
+      "title": "Largo Winch - Commando SAR",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Largo Winch - Commando SAR (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-03689": {
+      "market": "PAL",
+      "title": "Gunfighter - The Legend of Jesse James",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Gunfighter - The Legend of Jesse James (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-03704": {
+      "market": "PAL",
+      "title": "Nickelodeon SpongeBob SquarePants - SuperSponge",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Nickelodeon SpongeBob SquarePants - SuperSponge (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        },
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/P/S/SLES-03704/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/P/S/SLES-03704.html"
+          }
+        },
+        "title": {
+          "path": "Named_Titles/Nickelodeon SpongeBob SquarePants - SuperSponge (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Title screen (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-03724": {
+      "market": "PAL",
+      "title": "Fisher-Price Rescue Heroes - Molten Menace",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Fisher-Price Rescue Heroes - Molten Menace (Europe).png",
+          "revision": "updated"
+        },
+        "logo": {
+          "path": "Named_Logos/Fisher-Price Rescue Heroes - Molten Menace (Europe).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "path": "Named_Snaps/Fisher-Price Rescue Heroes - Molten Menace (Europe).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Fisher-Price Rescue Heroes - Molten Menace (Europe).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLES-03726": {
+      "market": "PAL",
+      "title": "Fisher-Price Rescue Heroes - Helden in Gefahr",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Fisher-Price Rescue Heroes - Helden in Gefahr (Germany).png",
+          "revision": "updated",
+          "label": "Cover (European edition)"
+        },
+        "snap": {
+          "path": "Named_Snaps/Fisher-Price Rescue Heroes - Helden in Gefahr (Germany).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Fisher-Price Rescue Heroes - Helden in Gefahr (Germany).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLES-03798": {
+      "market": "PAL",
+      "title": "Bob le Bricoleur - Reparer C'est Gagne !",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Bob le Bricoleur - Reparer C'est Gagne! (France).png",
+          "revision": "original"
+        },
+        "title": {
+          "path": "Named_Titles/Bob le Bricoleur - Reparer C'est Gagne! (France).png",
+          "revision": "original"
+        }
+      }
+    },
+    "SLES-03812": {
+      "market": "PAL",
+      "title": "Rayman Rush",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Rayman Rush (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-03932": {
+      "market": "PAL",
+      "title": "Pink Panther - Pinkadelic Pursuit",
+      "images": {
+        "title": {
+          "path": "Named_Titles/Pink Panther - Pinkadelic Pursuit (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Title screen (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-03934": {
+      "market": "PAL",
+      "title": "Gundam Battle Assault 2",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Gundam Battle Assault 2 (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-03992": {
+      "market": "PAL",
+      "title": "Bratz - Dress Up, Get Down and Be a Bratz Superstar!",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Bratz - Dress Up, Get Down and Be a Bratz Superstar! (USA) (En,Fr,Es).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-04004": {
+      "market": "PAL",
+      "title": "Gekioh - Shooting King",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Gekioh - Shooting King (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-04055": {
+      "market": "PAL",
+      "title": "Land Before Time, The - Big Water Adventure",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Land Before Time, The - Big Water Adventure (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-04087": {
+      "market": "PAL",
+      "title": "Mobile Light Force",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Mobile Light Force (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-04109": {
+      "market": "PAL",
+      "title": "Ford Truck Mania",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Ford Truck Mania (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLES-04173": {
+      "market": "PAL",
+      "title": "Nick Jr. Dora the Explorer - Barnyard Buddies",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Nick Jr. Dora the Explorer - Barnyard Buddies (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        },
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/U/D/SLUS-01576/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/P/D/SLES-04173.html"
+          }
+        },
+        "title": {
+          "path": "Named_Titles/Nick Jr. Dora the Explorer - Barnyard Buddies (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Title screen (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLKA-02001": {
+      "market": "KR",
+      "title": "Strikers 1945 II",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Strikers 1945 II (Japan).png",
+          "revision": "original",
+          "regions": [
+            "JP"
+          ],
+          "label": "Logo (Japan)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLKA-02002": {
+      "market": "KR",
+      "title": "Super Lite Best Vol. 1 - Cotton Original & Block Keeper",
+      "images": {
+        "boxart": {
+          "url": "https://psxdatacenter.com/images/covers/J/S/SLKA-02002.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/S/SLKA-02002.html"
+          }
+        },
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/S/SLKA-02002/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/S/SLKA-02002.html"
+          }
+        }
+      }
+    },
+    "SLKA-02003": {
+      "market": "KR",
+      "title": "Super Lite Best Vol. 2 - Sanvein & Bomb Boat",
+      "images": {
+        "boxart": {
+          "url": "https://psxdatacenter.com/images/covers/J/S/SLKA-02003.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/S/SLKA-02003.html"
+          }
+        },
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/U/S/SLUS-01302/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/S/SLKA-02003.html"
+          }
+        }
+      }
+    },
+    "SLPM-86041": {
+      "market": "JP",
+      "title": "Street Fighter EX Plus Alpha",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Street Fighter EX Plus Alpha (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPM-86078": {
+      "market": "JP",
+      "title": "Actua Ice Hockey",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Actua Ice Hockey (Europe) (En,Fr,De,Sv,Fi).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPM-86095": {
+      "market": "JP",
+      "title": "King of Fighters Kyou, The",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/T/SLPM-86095/ss8.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/T/SLPM-86095.html"
+          },
+          "label": "Game screen"
+        }
+      }
+    },
+    "SLPM-86126": {
+      "market": "JP",
+      "title": "Beat Mania",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Beatmania (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPM-86192": {
+      "market": "JP",
+      "title": "Silent Hill",
+      "images": {
+        "title": {
+          "path": "Named_Titles/Silent Hill (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Title screen (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPM-86193": {
+      "market": "JP",
+      "title": "NHL Blades of Steel 2000",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/NHL Blades of Steel 2000 (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPM-86194": {
+      "market": "JP",
+      "title": "Nobunaga no Yabou - Shouseiroku with Power-Up Kit",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/N/SLPS-01115/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/N/SLPM-86194.html"
+          }
+        }
+      }
+    },
+    "SLPM-86196": {
+      "market": "JP",
+      "title": "Tomb Raider III - Adventures of Lara Croft",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Tomb Raider III - Adventures of Lara Croft (Germany) (Rev 1).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Germany)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPM-86307": {
+      "market": "JP",
+      "title": "Forsaken",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Forsaken (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPM-86394": {
+      "market": "JP",
+      "title": "Land Maker",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Land Maker (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPM-86483": {
+      "market": "JP",
+      "title": "Nobunaga no Yabou - Reppuuden with Power-Up Kit",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Nobunaga no Yabou - Reppuuden with Power-Up Kit (Japan) (Rev 1).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPM-86546": {
+      "market": "JP",
+      "title": "RC de Go!",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/RC de Go! (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPM-86582": {
+      "market": "JP",
+      "title": "SuperLite 1500 Series - Dezaemon Kids!",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/SuperLite 1500 Series - Dezaemon Kids! (Japan).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/D/SLPS-01503/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/D/SLPM-86582.html"
+          }
+        }
+      }
+    },
+    "SLPM-86603": {
+      "market": "JP",
+      "title": "Oha Suta Dance Dance Revolution",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Oha-Studio Dance Dance Revolution (Japan).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "path": "Named_Snaps/Oha-Studio Dance Dance Revolution (Japan).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Oha-Studio Dance Dance Revolution (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPM-86605": {
+      "market": "JP",
+      "title": "Nobunaga no Yabou - Zenkokuban",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Nobunaga no Yabou - Zenkokuban (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPM-86609": {
+      "market": "JP",
+      "title": "Noel 3 - Mission on the Line",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Noel 3 - Mission on the Line (Japan) (Disc 1) (Major Wave).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Noel 3 - Mission on the Line (Japan) (Disc 1) (Major Wave).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPM-86633": {
+      "market": "JP",
+      "title": "SuperLite 1500 Series - Yoshimoto Mahjong Club",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/SuperLite 1500 Series - Yoshimoto Mahjong Club (Japan).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/Y/SLPM-86633/ss8.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/Y/SLPM-86633.html"
+          }
+        }
+      }
+    },
+    "SLPM-86635": {
+      "market": "JP",
+      "title": "RC Revenge",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/RC Revenge (Europe) (En,Fr,De,Es).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPM-86845": {
+      "market": "JP",
+      "title": "Wacky Races",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Chiki Chiki Machine Mou Race - Wacky Races (Japan).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Chiki Chiki Machine Mou Race - Wacky Races (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPM-86878": {
+      "market": "JP",
+      "title": "SuperLite Gold Series - Wizardry - New Age of Llylgamyn",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/W/SLPS-02349/ss3.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/W/SLPM-86878.html"
+          }
+        }
+      }
+    },
+    "SLPM-86963": {
+      "market": "JP",
+      "title": "Game of Life, The - DX Jinsei Game IV",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/D/SLPM-86963/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/D/SLPM-86963.html"
+          }
+        }
+      }
+    },
+    "SLPM-87020": {
+      "market": "JP",
+      "title": "Sheep",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Sheep (Europe) (En,Fr,De,Es,It).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPM-87034": {
+      "market": "JP",
+      "title": "Tom and Jerry in House Trap",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Tom and Jerry in House Trap (Europe) (En,Fr,De,Es,It,Nl,Da).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPM-87051": {
+      "market": "JP",
+      "title": "Simple 1500 Jitsuyou Series Vol. 15 - Inu no Kaikata - Sekai no Inu Catalog",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Simple 1500 Jitsuyou Series Vol. 15 - Inu no Kaikata - Sekai no Inu Catalog (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPM-87053": {
+      "market": "JP",
+      "title": "Capcom vs. SNK - Millennium Fight 2000 Pro",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Capcom vs. SNK - Millennium Fight 2000 Pro (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPM-87077": {
+      "market": "JP",
+      "title": "X-Men - Mutant Academy 2",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/X-Men - Mutant Academy 2 (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPM-87098": {
+      "market": "JP",
+      "title": "Game of Life, The - DX Jinsei Game III",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/D/SLPS-02469/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/D/SLPM-87098.html"
+          }
+        }
+      }
+    },
+    "SLPM-87119": {
+      "market": "JP",
+      "title": "Mat Hoffman's Pro BMX",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Mat Hoffman's Pro BMX (Germany).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Germany)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPM-87162": {
+      "market": "JP",
+      "title": "SuperLite 1500 Series - Naniwa Wangan Battle",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/N/SLPS-01206/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/N/SLPM-87162.html"
+          }
+        }
+      }
+    },
+    "SLPM-87187": {
+      "market": "JP",
+      "title": "Game of Life, The - DX Jinsei Game V",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Game of Life, The - DX Jinsei Game V (Japan).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Game of Life, The - DX Jinsei Game V (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPM-87225": {
+      "market": "JP",
+      "title": "Wai Wai Bowling",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/F/SLPS-01523/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/W/SLPM-87225.html"
+          }
+        }
+      }
+    },
+    "SLPM-87230": {
+      "market": "JP",
+      "title": "Wai Wai Kart",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/U/E/SLUS-01530/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/W/SLPM-87230.html"
+          }
+        }
+      }
+    },
+    "SLPM-87251": {
+      "market": "JP",
+      "title": "Shin DX Okuman Chouja Game - Tsukutte! Utte! Oomouke!",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Shin DX Okuman Chouja Game - Tsukutte! Utte! Oomouke! (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPM-87253": {
+      "market": "JP",
+      "title": "SuperLite 1500 Series - The FamiRes",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/T/SLPS-01736/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/T/SLPM-87253.html"
+          }
+        }
+      }
+    },
+    "SLPM-87281": {
+      "market": "JP",
+      "title": "SuperLite 1500 Series - Carnage Heart EZ (Easy Zapping)",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/C/SLPS-00919/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/C/SLPM-87281.html"
+          },
+          "label": "Game screen"
+        }
+      }
+    },
+    "SLPM-87332": {
+      "market": "JP",
+      "title": "Front Mission 3",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Front Mission 3 (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPM-88503": {
+      "market": "KR",
+      "title": "Rayman Rush",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Rayman Rush (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPM-88504": {
+      "market": "KR",
+      "title": "Land Before Time, The - Great Valley Racing Adventure",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Land Before Time, The - Great Valley Racing Adventure (USA).png",
+          "revision": "updated",
+          "regions": [
+            "NA"
+          ],
+          "label": "Gameplay (USA)",
+          "basis": "shared-image"
+        },
+        "title": {
+          "path": "Named_Titles/Land Before Time, The - Great Valley Racing Adventure (USA).png",
+          "revision": "updated",
+          "regions": [
+            "NA"
+          ],
+          "label": "Title screen (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPM-88511": {
+      "market": "KR",
+      "title": "Kids Station - Gomdori Pooh Hakseup Series - Gomdori Pooh Sinnaneun Yuagyosil",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Kids Station - Gomdoli Pooh Hakseup Series - Gomdoli Pooh Sinnaneun Yuagyosil (Korea).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "path": "Named_Snaps/Kids Station - Gomdoli Pooh Hakseup Series - Gomdoli Pooh Sinnaneun Yuagyosil (Korea).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Kids Station - Gomdoli Pooh Hakseup Series - Gomdoli Pooh Sinnaneun Yuagyosil (Korea).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-00027": {
+      "market": "JP",
+      "title": "Kileak, The Blood",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Kileak - The Blood (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00037": {
+      "market": "JP",
+      "title": "Pachio-kun - Pachinko Land Daibouken",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/P/SLPS-00037/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/P/SLPS-00037.html"
+          }
+        }
+      }
+    },
+    "SLPS-00086": {
+      "market": "JP",
+      "title": "Kaitei Daisensou - In the Hunt",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/P/I/SLES-00342/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/K/SLPS-00086.html"
+          }
+        }
+      }
+    },
+    "SLPS-00098": {
+      "market": "JP",
+      "title": "Ray Tracers",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Ray Tracers (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00171": {
+      "market": "JP",
+      "title": "Hi-Octane",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Hi-Octane (Europe) (En,Fr,De,Es).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00172": {
+      "market": "JP",
+      "title": "Ninkuu",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/N/SLPS-00172/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/N/SLPS-00172.html"
+          }
+        }
+      }
+    },
+    "SLPS-00196": {
+      "market": "JP",
+      "title": "Dai-4-ji Super Robot Taisen S",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Dai-4-ji Super Robot Taisen S (Japan) (Rev 1).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-00245": {
+      "market": "JP",
+      "title": "PGA Tour 96",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/PGA Tour 96 (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00258": {
+      "market": "JP",
+      "title": "Revolution X - Music Is the Weapon",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Revolution X - Music Is the Weapon (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00259": {
+      "market": "JP",
+      "title": "Rise 2 - Resurrection",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Rise 2 - Resurrection (Europe) (En,Fr,De,Es,It).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00270": {
+      "market": "JP",
+      "title": "Galaxian^3",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Galaxian^3 (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00275": {
+      "market": "JP",
+      "title": "Defcon 5",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Defcon 5 (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00297": {
+      "market": "JP",
+      "title": "Actua Soccer",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Actua Soccer (Europe) (En,Fr).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00298": {
+      "market": "JP",
+      "title": "Actua Golf",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Actua Golf (Europe) (En,Fr,De).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00300": {
+      "market": "JP",
+      "title": "Tekken 2",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Tekken 2 (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00304": {
+      "market": "JP",
+      "title": "Noel - Not Digital",
+      "images": {
+        "title": {
+          "path": "Named_Titles/Noel - Not Digital (Japan) (Disc 1) (Rev 1).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-00314": {
+      "market": "JP",
+      "title": "Novastorm",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Novastorm (Europe) (Disc 1).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00322": {
+      "market": "JP",
+      "title": "Lone Soldier",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Lone Soldier (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00364": {
+      "market": "JP",
+      "title": "Mahjong Senjutsu - Andou Mitsuru Pro no Akuukan Sappou",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Mahjong Senjutsu - Andou Mitsuru Pro no Akuukan Sappou (Japan).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "url": "https://www.gavas.jp/upload/save_image/10080_4.jpg",
+          "source": {
+            "name": "ピコピコ大百科",
+            "url": "https://www.gavas.jp/products/detail.php?product_id=10080"
+          }
+        },
+        "title": {
+          "url": "https://www.gavas.jp/upload/save_image/10080_1.jpg",
+          "source": {
+            "name": "ピコピコ大百科",
+            "url": "https://www.gavas.jp/products/detail.php?product_id=10080"
+          }
+        }
+      }
+    },
+    "SLPS-00368": {
+      "market": "JP",
+      "title": "Wedding Peach - Doki Doki Oironaoshi",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Wedding Peach - Doki Doki Oironaoshi (Japan).png",
+          "revision": "updated"
+        },
+        "logo": {
+          "path": "Named_Logos/Wedding Peach - Doki Doki Oironaoshi (Japan).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "path": "Named_Snaps/Wedding Peach - Doki Doki Oironaoshi (Japan).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Wedding Peach - Doki Doki Oironaoshi (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-00380": {
+      "market": "JP",
+      "title": "Ayrton Senna Kart Duel",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Ayrton Senna Kart Duel (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00396": {
+      "market": "JP",
+      "title": "CyberSpeed",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/CyberSpeed (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00416": {
+      "market": "JP",
+      "title": "Rupupu Cube - Lup Salad",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Lupupu Cube - Lup Salad (Japan).png",
+          "revision": "updated"
+        },
+        "logo": {
+          "path": "Named_Logos/Lupupu Cube - Lup Salad (Japan).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "path": "Named_Snaps/Lupupu Cube - Lup Salad (Japan).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Lupupu Cube - Lup Salad (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-00437": {
+      "market": "JP",
+      "title": "PO'ed",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/PO'ed (Europe) (En,Fr,De,Es,It).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00468": {
+      "market": "JP",
+      "title": "Stakes Winner - G1 Kanzen Seiha e no Michi",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Stakes Winner - G1 Kanzen Seiha e no Michi (Japan).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/S/SLPS-00468/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/S/SLPS-00468.html"
+          }
+        }
+      }
+    },
+    "SLPS-00487": {
+      "market": "JP",
+      "title": "StarFighter 3000",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/StarFighter 3000 (Europe) (En,Fr,De,Es,It).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00492": {
+      "market": "JP",
+      "title": "Krazy Ivan",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Krazy Ivan (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00495": {
+      "market": "JP",
+      "title": "Gunship",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Gunship (Europe) (En,Fr,De,Es,It).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00500": {
+      "market": "JP",
+      "title": "Megami Ibunroku - Persona - Be Your True Mind",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Megami Ibunroku - Persona - Be Your True Mind (Japan) (Rev 1).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-00514": {
+      "market": "JP",
+      "title": "BrainDead 13",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/BrainDead 13 (USA) (Disc 1).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00523": {
+      "market": "JP",
+      "title": "Olympic Soccer",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Olympic Soccer (Europe) (En,Fr,De,Es,It).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00532": {
+      "market": "JP",
+      "title": "Tasogare no Ode",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Tasogare no Ode - Ode to the Sunset Era (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-00539": {
+      "market": "JP",
+      "title": "Star Gladiator - Episode I - Final Crusade",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Star Gladiator - Episode I - Final Crusade (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00543": {
+      "market": "JP",
+      "title": "Primal Rage",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Primal Rage (Europe) (En,Fr,De,Es,It,Pt).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00544": {
+      "market": "JP",
+      "title": "Tantei Jinguuji Saburou - Mikan no Report",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/T/SLPS-03016/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/T/SLPS-00544.html"
+          },
+          "label": "Game screen"
+        }
+      }
+    },
+    "SLPS-00571": {
+      "market": "JP",
+      "title": "HardBall 5",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/HardBall 5 (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00587": {
+      "market": "JP",
+      "title": "Magic Carpet",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Magic Carpet (Europe) (En,Fr,De,Es,Sv).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00589": {
+      "market": "JP",
+      "title": "Jewel Bem Hunter Lime with Paint Maker",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/H/SLPS-00589/ss8.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/H/SLPS-00589.html"
+          }
+        }
+      }
+    },
+    "SLPS-00607": {
+      "market": "JP",
+      "title": "Pitball",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Pitball (Europe) (En,Fr,De,Es,It).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00622": {
+      "market": "JP",
+      "title": "Kyuu-bakku",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/P/B/SLES-00476/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/K/SLPS-00622.html"
+          }
+        }
+      }
+    },
+    "SLPS-00638": {
+      "market": "JP",
+      "title": "Star Wars - Rebel Assault II - The Hidden Empire",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Star Wars - Rebel Assault II - The Hidden Empire (Germany) (Disc 1).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Germany)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00700": {
+      "market": "JP",
+      "title": "Final Fantasy VII",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Final Fantasy VII (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Gameplay (USA)",
+          "basis": "shared-image"
+        },
+        "title": {
+          "path": "Named_Titles/Final Fantasy VII (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Title screen (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00736": {
+      "market": "JP",
+      "title": "NBA Live 97",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/NBA Live 97 (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00741": {
+      "market": "JP",
+      "title": "Monopoly",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Monopoly (USA) (Alt).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00749": {
+      "market": "JP",
+      "title": "Fishing Koushien II",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Fishing Koushien II (Japan).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/F/SLPS-00749/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/F/SLPS-00749.html"
+          }
+        }
+      }
+    },
+    "SLPS-00759": {
+      "market": "JP",
+      "title": "Andretti Racing",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Andretti Racing (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00769": {
+      "market": "JP",
+      "title": "Crow, The - City of Angels",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Crow, The - City of Angels (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00780": {
+      "market": "JP",
+      "title": "Katze von Schroedinger, Die",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Schroedinger no Neko - Die Katze von Schroedinger (Japan).png",
+          "revision": "original"
+        },
+        "logo": {
+          "path": "Named_Logos/Schroedinger no Neko - Die Katze von Schroedinger (Japan).png",
+          "revision": "original"
+        },
+        "snap": {
+          "path": "Named_Snaps/Schroedinger no Neko - Die Katze von Schroedinger (Japan).png",
+          "revision": "original"
+        },
+        "title": {
+          "path": "Named_Titles/Schroedinger no Neko - Die Katze von Schroedinger (Japan).png",
+          "revision": "original"
+        }
+      }
+    },
+    "SLPS-00791": {
+      "market": "JP",
+      "title": "Mortal Kombat Trilogy",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Mortal Kombat Trilogy (USA) (Rev 1).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00798": {
+      "market": "JP",
+      "title": "Blam! Machinehead",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Blam! Machinehead (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00803": {
+      "market": "JP",
+      "title": "Firo & Klawd",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Firo _ Klawd (Germany).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Germany)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00812": {
+      "market": "JP",
+      "title": "Fade to Black",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Fade to Black (Europe) (En,Fr,De,Es,It) (SLES-00339).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00836": {
+      "market": "JP",
+      "title": "Impact Racing",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Impact Racing (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00939": {
+      "market": "JP",
+      "title": "Whizz",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Whizz (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00949": {
+      "market": "JP",
+      "title": "Dragon Ball - Final Bout",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Dragon Ball - Final Bout (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00964": {
+      "market": "JP",
+      "title": "Mario Mushano's Hyper Shogi School",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Mario Mushano no Chou Shougi Juku - Mario Mushano's Hyper Shogi School (Japan).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/M/SLPS-00964/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/M/SLPS-00964.html"
+          }
+        },
+        "title": {
+          "url": "https://psxdatacenter.com/images/screens/J/M/SLPS-00964/ss1.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/M/SLPS-00964.html"
+          }
+        }
+      }
+    },
+    "SLPS-00979": {
+      "market": "JP",
+      "title": "Sangokushi IV with Power-Up Kit",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/U/R/SLUS-00195/ss3.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/S/SLPS-00979.html"
+          },
+          "label": "Game screen"
+        }
+      }
+    },
+    "SLPS-00987": {
+      "market": "JP",
+      "title": "Lomax",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Lomax (Europe) (En,Fr,De,Es,It).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-00988": {
+      "market": "JP",
+      "title": "Starwinder - The Ultimate Space Race",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Starwinder - The Ultimate Space Race (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-01017": {
+      "market": "JP",
+      "title": "Tigershark",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Tigershark (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-01034": {
+      "market": "JP",
+      "title": "Fantastic Four",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Fantastic Four (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-01037": {
+      "market": "JP",
+      "title": "World Neverland - The Olerud Kingdom Stories",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/World Neverland - Olerud Oukoku Monogatari (Japan).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "path": "Named_Snaps/World Neverland - Olerud Oukoku Monogatari (Japan).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/World Neverland - Olerud Oukoku Monogatari (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-01071": {
+      "market": "JP",
+      "title": "Calcolo! Ochimono Shooting",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Calcolo! Ochimono Shooting (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-01072": {
+      "market": "JP",
+      "title": "Ayrton Senna KartDuel 2",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Ayrton Senna Kart Duel 2 (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-01099": {
+      "market": "JP",
+      "title": "Lost World, The - Jurassic Park",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Lost World, The - Jurassic Park (Europe) (En,Fr,De,Es,It,Nl,Sv).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-01103": {
+      "market": "JP",
+      "title": "Gakkou o Tsukurou!!",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Gakkou o Tsukurou!! Let's Make a School!! (Japan).png",
+          "revision": "updated"
+        },
+        "logo": {
+          "path": "Named_Logos/Gakkou o Tsukurou!! Let's Make a School!! (Japan).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "path": "Named_Snaps/Gakkou o Tsukurou!! Let's Make a School!! (Japan).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Gakkou o Tsukurou!! Let's Make a School!! (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-01128": {
+      "market": "JP",
+      "title": "Courier Crisis - The Saga of the Modern Fatalist",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Courier Crisis - The Saga of the Modern Fatalist (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-01134": {
+      "market": "JP",
+      "title": "Jang Jang Koi Shimashow - Lovely Pop 2 in 1",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/J/SLPS-01134/ss8.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/J/SLPS-01134.html"
+          },
+          "label": "Game screen"
+        },
+        "title": {
+          "url": "https://psxdatacenter.com/images/screens/J/J/SLPS-01134/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/J/SLPS-01134.html"
+          }
+        }
+      }
+    },
+    "SLPS-01190": {
+      "market": "JP",
+      "title": "Noel - La Neige",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Noel - La Neige (Japan) (Disc 1) (Special Edition).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Noel - La Neige (Japan) (Disc 1) (Special Edition).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-01301": {
+      "market": "JP",
+      "title": "Conveni Special, The - 3-tsu no Sekai o Dokusen seyo",
+      "images": {
+        "title": {
+          "url": "https://psxdatacenter.com/images/screens/J/T/SLPS-01301/ss1.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/T/SLPS-01301.html"
+          }
+        }
+      }
+    },
+    "SLPS-01303": {
+      "market": "JP",
+      "title": "Tennis Arena",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Tennis Arena (Europe) (En,Fr,De,Es,It).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-01349": {
+      "market": "JP",
+      "title": "Uno",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/U/SLPM-86401/ss8.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/U/SLPS-01349.html"
+          }
+        },
+        "title": {
+          "path": "Named_Titles/Uno (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-01364": {
+      "market": "JP",
+      "title": "DoDonPachi",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/DoDonPachi (Japan) (Rev 1).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-01383": {
+      "market": "JP",
+      "title": "FIFA - Road to World Cup 98",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/FIFA - Road to World Cup 98 (Europe) (En,Fr,De,Es,Nl,Sv).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-01399": {
+      "market": "JP",
+      "title": "Frogger",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Frogger (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-01400": {
+      "market": "JP",
+      "title": "Spawn - The Eternal",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Spawn - The Eternal (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-01406": {
+      "market": "JP",
+      "title": "Thunder Force V - Perfect System",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Thunder Force V - Perfect System (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-01464": {
+      "market": "JP",
+      "title": "Star Wars - Masters of Teras Kasi",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Star Wars - Masters of Teras Kasi (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-01466": {
+      "market": "JP",
+      "title": "Sangokushi V with Power-Up Kit",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/S/SLPS-00703/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/S/SLPS-01466.html"
+          }
+        }
+      }
+    },
+    "SLPS-01537": {
+      "market": "JP",
+      "title": "Gubble",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Gubble (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-01555": {
+      "market": "JP",
+      "title": "Fifth Element, The",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Fifth Element, The (Europe) (En,Fr,De,Es,It).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        },
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/U/T/SLUS-00711/ss3.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/T/SLPS-01555.html"
+          }
+        },
+        "title": {
+          "path": "Named_Titles/Fifth Element, The (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Title screen (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-01591": {
+      "market": "JP",
+      "title": "Destrega",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Destrega (Spain).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Spain)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-01603": {
+      "market": "JP",
+      "title": "Serial Experiments Lain",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Serial Experiments Lain (Japan).png",
+          "revision": "original"
+        }
+      }
+    },
+    "SLPS-01621": {
+      "market": "JP",
+      "title": "Triple Play 99",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Triple Play 99 (USA) (En,Es).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-01674": {
+      "market": "JP",
+      "title": "Lucky Luke",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Lucky Luke (Europe) (En,Fr,De,Es).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-01681": {
+      "market": "JP",
+      "title": "LiberoGrande",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/LiberoGrande (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-01733": {
+      "market": "JP",
+      "title": "Hard Edge",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Hard Edge (Europe) (En,Fr,De).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-01853": {
+      "market": "JP",
+      "title": "Adventure of Little Ralph, The",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Chippoke Ralph no Daibouken - The Adventure of Little Ralph (Japan) (Rev 1).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-01863": {
+      "market": "JP",
+      "title": "Akagawa Jirou - Majo-tachi no Nemuri - Fukkatsusai",
+      "images": {
+        "title": {
+          "path": "Named_Titles/Akagawa Jirou - Majotachi no Nemuri - Fukkatsusai (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-01884": {
+      "market": "JP",
+      "title": "World Neverland 2 - The Waktic Republic of Pluto",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/World Neverland 2 - Pluto Kyouwakoku Monogatari (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-01944": {
+      "market": "JP",
+      "title": "X Games Pro Boarder",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/X Games Pro Boarder (Europe) (En,Fr,De,Es,It,Sv,No).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-01958": {
+      "market": "JP",
+      "title": "Future GPX Cyber Formula - Aratanaru Chousensha",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Shin Seiki GPX Cyber Formula - Aratanaru Chousensha (Japan) (Disc 1).png",
+          "revision": "original"
+        },
+        "logo": {
+          "path": "Named_Logos/Shin Seiki GPX Cyber Formula - Aratanaru Chousensha (Japan) (Disc 1).png",
+          "revision": "original"
+        },
+        "snap": {
+          "path": "Named_Snaps/Shin Seiki GPX Cyber Formula - Aratanaru Chousensha (Japan) (Disc 1).png",
+          "revision": "original"
+        },
+        "title": {
+          "path": "Named_Titles/Shin Seiki GPX Cyber Formula - Aratanaru Chousensha (Japan) (Disc 1).png",
+          "revision": "original"
+        }
+      }
+    },
+    "SLPS-02011": {
+      "market": "JP",
+      "title": "Doukyuu Re-mix - Billiards Multiple",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Doukyuu Re-mix - Billiards Multiple (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-02012": {
+      "market": "JP",
+      "title": "Tiger Woods 99 PGA Tour Golf",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Tiger Woods 99 PGA Tour Golf (Europe) (En,Fr,De,Es,Sv).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-02040": {
+      "market": "JP",
+      "title": "Moto Racer 2",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Moto Racer 2 (Europe) (En,Fr,De,Es,It,Sv).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-02106": {
+      "market": "JP",
+      "title": "Monaco Grand Prix Racing Simulation 2",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Monaco Grand Prix Racing Simulation 2 (Europe) (En,Fr,Es,It).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-02143": {
+      "market": "JP",
+      "title": "Milano no Arbeit Collection",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Mirano no Arbeit Collection (Japan).png",
+          "revision": "updated"
+        },
+        "logo": {
+          "path": "Named_Logos/Mirano no Arbeit Collection (Japan).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "path": "Named_Snaps/Mirano no Arbeit Collection (Japan).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Mirano no Arbeit Collection (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-02186": {
+      "market": "JP",
+      "title": "Street Scooters",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Street Scooters (Europe) (En,Fr,De,Es,It).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-02343": {
+      "market": "JP",
+      "title": "Concert, Le - pp - Pianissimo",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Concert, Le - pp - Pianissimo (Japan).png",
+          "revision": "updated"
+        },
+        "logo": {
+          "path": "Named_Logos/Concert, Le - pp - Pianissimo (Japan).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "path": "Named_Snaps/Concert, Le - pp - Pianissimo (Japan).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Concert, Le - pp - Pianissimo (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-02344": {
+      "market": "JP",
+      "title": "Concert, Le - ff - Fortissimo",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Concert, Le - ff - Fortissimo (Japan).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "path": "Named_Snaps/Concert, Le - ff - Fortissimo (Japan).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Concert, Le - ff - Fortissimo (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-02345": {
+      "market": "JP",
+      "title": "Pac-Man World - 20th Anniversary",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Pac-Man World 20th Anniversary (France).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (France)",
+          "basis": "shared-image"
+        },
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/P/P/SCES-02280/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/P/SLPS-02345.html"
+          }
+        }
+      }
+    },
+    "SLPS-02406": {
+      "market": "JP",
+      "title": "Dai-2-ji Super Robot Taisen",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Dai-2-ji Super Robot Taisen (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-02457": {
+      "market": "JP",
+      "title": "Battle Bonby 2 - Sukkiri Momoaji",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Battle Bombee 2 - Sukkiri Momoaji (Japan).png",
+          "revision": "updated",
+          "label": "Bundle cover (Momotarou Dentetsu V)"
+        },
+        "snap": {
+          "path": "Named_Snaps/Battle Bombee 2 - Sukkiri Momoaji (Japan).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Battle Bombee 2 - Sukkiri Momoaji (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-02460": {
+      "market": "JP",
+      "title": "Koudelka",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Koudelka (USA) (Disc 1).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-02508": {
+      "market": "JP",
+      "title": "Street Fighter EX2 Plus",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Street Fighter EX2 Plus (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-02516": {
+      "market": "JP",
+      "title": "V-Rally - Championship Edition 2",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/V-Rally - Championship Edition 2 (Europe) (En,Fr,De).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-02530": {
+      "market": "JP",
+      "title": "Dai-3-ji Super Robot Taisen",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Dai-3-ji Super Robot Taisen (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-02541": {
+      "market": "JP",
+      "title": "Heiwa Parlor! Pro - Lupin Sansei Special",
+      "images": {
+        "title": {
+          "url": "https://psxdatacenter.com/images/screens/J/H/SLPS-02541/ss1.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/H/SLPS-02541.html"
+          }
+        }
+      }
+    },
+    "SLPS-02557": {
+      "title": "Virtua Pachi-Slot VI",
+      "market": "JP",
+      "images": {
+        "snap": {
+          "url": "https://www.gavas.jp/upload/save_image/9748_3.jpg",
+          "source": {
+            "name": "ピコピコ大百科",
+            "url": "https://www.gavas.jp/products/detail.php?product_id=9748"
+          }
+        },
+        "title": {
+          "url": "https://www.gavas.jp/upload/save_image/9748_1.jpg",
+          "source": {
+            "name": "ピコピコ大百科",
+            "url": "https://www.gavas.jp/products/detail.php?product_id=9748"
+          }
+        }
+      }
+    },
+    "SLPS-02560": {
+      "market": "JP",
+      "title": "Cardcaptor Sakura - Clow Card Magic",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Cardcaptor Sakura - Clow Card Magic (Japan) (Genteiban).png",
+          "revision": "updated"
+        },
+        "logo": {
+          "path": "Named_Logos/Cardcaptor Sakura - Clow Card Magic (Japan).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "path": "Named_Snaps/Cardcaptor Sakura - Clow Card Magic (Japan) (Genteiban).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Cardcaptor Sakura - Clow Card Magic (Japan) (Genteiban).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-02586": {
+      "market": "JP",
+      "title": "Prism Land",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Prism Land Story (Japan).png",
+          "revision": "original"
+        }
+      }
+    },
+    "SLPS-02704": {
+      "market": "JP",
+      "title": "Value 1500 - The Shikinjou",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/T/SLPS-02704/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/T/SLPS-02704.html"
+          }
+        },
+        "title": {
+          "url": "https://psxdatacenter.com/images/screens/J/T/SLPS-02704/ss1.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/T/SLPS-02704.html"
+          }
+        }
+      }
+    },
+    "SLPS-02736": {
+      "market": "JP",
+      "title": "Senkai Taisen - TV Animation Senkaiden Houshin Engi yori",
+      "images": {
+        "snap": {
+          "url": "https://psxdatacenter.com/images/screens/J/S/SLPS-02736/ss6.jpg",
+          "source": {
+            "name": "PSX Datacenter",
+            "url": "https://psxdatacenter.com/games/J/S/SLPS-02736.html"
+          }
+        }
+      }
+    },
+    "SLPS-02757": {
+      "market": "JP",
+      "title": "Screen",
+      "images": {
+        "title": {
+          "path": "Named_Titles/SuperLite 1500 Series - Screen (Japan).png",
+          "revision": "original",
+          "label": "Title screen (SuperLite 1500 reissue)"
+        }
+      }
+    },
+    "SLPS-02844": {
+      "market": "JP",
+      "title": "DigimonWorld 2",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Digimon World 2 (USA).png",
+          "revision": "original",
+          "regions": [
+            "NA"
+          ],
+          "label": "Logo (USA)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-02886": {
+      "market": "JP",
+      "title": "Tetris with Cardcaptor Sakura - Eternal Heart",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Tetris with Cardcaptor Sakura - Eternal Heart (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-02982": {
+      "market": "JP",
+      "title": "Zoids - Teikoku vs. Kyouwakoku - Meka Seitai no Idenshi",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Zoids - Teikoku vs. Kyouwakoku - Meka Seitai no Idenshi (Japan).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Zoids - Teikoku vs. Kyouwakoku - Meka Seitai no Idenshi (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-03034": {
+      "market": "JP",
+      "title": "Zap! Snowboarding Trix",
+      "images": {
+        "snap": {
+          "path": "Named_Snaps/Zap! Snowboarding Trix (Japan) (Fukyuuban 1500).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-03072": {
+      "market": "JP",
+      "title": "Kimi no Kimochi, Boku no Kokoro - I've Possessed Your Body!",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Kimi no Kimochi, Boku no Kokoro - I've Posessed Your Body! (Japan).png",
+          "revision": "updated"
+        },
+        "logo": {
+          "path": "Named_Logos/Kimi no Kimochi, Boku no Kokoro - I've Posessed Your Body! (Japan).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "path": "Named_Snaps/Kimi no Kimochi, Boku no Kokoro - I've Posessed Your Body! (Japan).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Kimi no Kimochi, Boku no Kokoro - I've Posessed Your Body! (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-03162": {
+      "market": "JP",
+      "title": "Buttsubushi",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Buttsubushi (Europe, Australia).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Australia, Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-03163": {
+      "market": "JP",
+      "title": "Puzznic",
+      "images": {
+        "logo": {
+          "path": "Named_Logos/Puzznic (Europe).png",
+          "revision": "original",
+          "regions": [
+            "PAL"
+          ],
+          "label": "Logo (Europe)",
+          "basis": "shared-image"
+        }
+      }
+    },
+    "SLPS-03315": {
+      "market": "JP",
+      "title": "Kids Station - Ultraman Cosmos - Yuusha no Chikai",
+      "images": {
+        "boxart": {
+          "path": "Named_Boxarts/Kids Station - Ultraman Cosmos - Yuusha no Chikai (Japan).png",
+          "revision": "updated"
+        },
+        "snap": {
+          "path": "Named_Snaps/Kids Station - Ultraman Cosmos - Yuusha no Chikai (Japan).png",
+          "revision": "updated"
+        },
+        "title": {
+          "path": "Named_Titles/Kids Station - Ultraman Cosmos - Yuusha no Chikai (Japan).png",
+          "revision": "updated"
+        }
+      }
+    },
+    "SLPS-03325": {
+      "title": "Sekai Saikyou Ginsei Igo",
+      "market": "JP",
+      "images": {
+        "snap": {
+          "url": "https://www.gavas.jp/upload/save_image/8231_2.jpg",
+          "source": {
+            "name": "ピコピコ大百科",
+            "url": "https://www.gavas.jp/products/detail.php?product_id=8231"
+          }
+        }
+      }
+    },
+    "SLPS-03377": {
+      "title": "Family Shougi - Super Strong",
+      "market": "JP",
+      "images": {
+        "title": {
+          "url": "https://www.gavas.jp/upload/save_image/8224_1.jpg",
+          "source": {
+            "name": "ピコピコ大百科",
+            "url": "https://www.gavas.jp/products/detail.php?product_id=8224"
+          }
+        }
+      }
+    },
+    "PAPX-90016": {
+      "market": "JP",
+      "title": "Arc the Lad - Monster Game",
+      "images": {
+        "boxart": {
+          "url": "https://vgcollect.com/images/front-box-art/200883.jpg",
+          "source": {
+            "name": "VGCollect",
+            "url": "https://dev2.vgcollect.com/item/200883"
+          },
+          "label": "Package (Japan)"
+        }
+      }
+    },
+    "SLPM-80003": {
+      "market": "JP",
+      "title": "Nise Flopon-kun P! Famitsuu Nottori Version",
+      "images": {
+        "boxart": {
+          "url": "https://firebasestorage.googleapis.com/v0/b/muuseo-production-884ca.firebasestorage.app/o/images%2Fusers%2F8982%2Fitems%2F491196%2Foriginal%2Foriginal_20260221_2214_d6fzurw3dkj.webp?alt=media&token=70ca5436-70c1-4a8a-847f-714f7e81fef0",
+          "source": {
+            "name": "Muuseo (Psinh)",
+            "url": "https://muuseo.com/Notforsaleparadise/items/185"
+          },
+          "label": "Package (Japan)"
+        }
+      }
+    },
+    "SLPM-84011": {
+      "market": "JP",
+      "title": "Gokui Game Creator ni Narou!",
+      "images": {
+        "boxart": {
+          "url": "https://firebasestorage.googleapis.com/v0/b/muuseo-production-884ca.firebasestorage.app/o/images%2Fusers%2F8982%2Fitems%2F1049317%2Foriginal%2Foriginal_20260307_2248_zdudww98g1g.webp?alt=media&token=1f220f82-63ae-4ae1-a1ba-5b4f97ae475f",
+          "source": {
+            "name": "Muuseo (Psinh)",
+            "url": "https://muuseo.com/Notforsaleparadise/items/645"
+          },
+          "label": "Package (Japan)"
+        }
+      }
+    }
+  }
+}

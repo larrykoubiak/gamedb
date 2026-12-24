@@ -275,7 +275,7 @@ def _tosec_manuals(platform):
     if platform not in TOSEC_MANUALS:
         return
     directory, default_market = TOSEC_MANUALS[platform]
-    root = Path(os.environ.get("GAMEDB_ROM_ROOT") or "/mnt/synology") / "roms/TOSEC-PIX"
+    root = Path(os.environ.get("GAMEDB_ROM_ROOT") or "/mnt/synology") / "isos/TOSEC-PIX"
     for path in sorted((root / directory / "Manuals/Games").glob("*.zip")):
         match = re.fullmatch(r"(.+?) \((?:19|20)[\dx]{2}(?:-\d{2}){0,2}\)\([^)]*\)(.*)", path.stem)
         if not match:

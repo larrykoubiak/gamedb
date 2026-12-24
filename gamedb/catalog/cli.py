@@ -1,18 +1,20 @@
 """Standalone catalog-projection command line."""
 
 import argparse
-from importlib import import_module
 import json
+from importlib import import_module
 from pathlib import Path
 
 from gamedb.config import ProjectEnvironment
 
 from .retail import (
-    CLASSIC_CARTRIDGE_PLATFORMS, HANDHELD_CATALOG_PLATFORMS, HANDHELD_PLATFORMS, OPTICAL_RETAIL_PLATFORMS,
+    CLASSIC_CARTRIDGE_PLATFORMS,
+    HANDHELD_CATALOG_PLATFORMS,
+    HANDHELD_PLATFORMS,
+    OPTICAL_RETAIL_PLATFORMS,
     SIXTH_GENERATION_PLATFORMS,
 )
 from .workflow import RebuildWorkflow, WorkflowConfig
-
 
 DEFAULT_PIPELINE = Path(__file__).resolve().parents[2] / "pipeline.yml"
 
@@ -42,7 +44,7 @@ def _run_seed(args):
     module, name = args.seed_target
     seed = getattr(import_module(f".{module}", __package__), name)
     options = {"report": args.report, "publish_catalog": args.publish}
-    for option in ("platform", "sources", "hash_cartridges"):
+    for option in ("platform", "sources", "hash_cartridges", "world"):
         if hasattr(args, option):
             options[option] = getattr(args, option)
     if hasattr(args, "html"):
@@ -118,7 +120,17 @@ def main(argv=None) -> int:
     handheld_art.add_argument("--publish", action="store_true", help="Update the catalog in Explorer")
     handheld_art.add_argument("--report", type=Path, help="Write candidate catalogs into this directory")
     _seed_command(commands, "nes", ("nes", "seed_nes"), "Build the NES and Famicom retail catalog", html=True)
-    _seed_command(commands, "playstation", ("playstation", "seed_playstation"), "Build the US PlayStation retail catalog")
+    from .playstation_dat import DEFAULT_PLAN
+
+    ps_dat = commands.add_parser("prepare-playstation", help="Prepare international releases without a RomVault export")
+    ps_dat.add_argument("--dat", type=Path, required=True, help="Redump Sony - PlayStation XML DAT")
+    ps_dat.add_argument("--rdb", type=Path, default=DEFAULT_PIPELINE.parent / "data/rdb/Sony - PlayStation.rdb")
+    ps_dat.add_argument("--launchbox", type=Path, default=DEFAULT_PIPELINE.parent / "data/launchbox/Metadata.zip")
+    ps_dat.add_argument("--duckstation", type=Path, help="Pinned DuckStation gamedb.yaml for serial-based metadata")
+    ps_dat.add_argument("--output", type=Path, default=DEFAULT_PLAN, help="Write the portable release plan")
+    ps_seed = _seed_command(commands, "playstation", ("playstation", "seed_playstation"), "Build the PlayStation retail catalog")
+    ps_seed.add_argument("--world", nargs="?", type=Path, const=DEFAULT_PLAN,
+                         help="Add international releases from a prepare-playstation plan")
     _seed_command(commands, "neogeo", ("neogeo", "seed_neogeo"), "Build the Neo Geo MVS and AES retail catalog", sources=False)
     manuals = _manual_command(commands, "snes", "Download the manuals linked by a SNES match report", 8)
     manuals.add_argument("--item-cache", type=Path,
@@ -166,7 +178,7 @@ def main(argv=None) -> int:
     nes_translations.add_argument("--source", required=True, type=Path, help="RHDN backup root or translations/nes directory")
     nes_translations.add_argument("--root", type=Path, help="Local patch library (default: data/media/translations/nes)")
     nes_translations.add_argument("--report", type=Path, help="Write an audit of packages that could not be matched")
-    ps_translations = commands.add_parser("sync-playstation-translations", help="Build reviewed US PlayStation translations")
+    ps_translations = commands.add_parser("sync-playstation-translations", help="Build reviewed PlayStation translations")
     ps_translations.add_argument("--source", required=True, type=Path, help="RHDN backup root or translations/psx directory")
     ps_translations.add_argument("--root", type=Path, help="Local patch and disc library (default: data/media/translations/playstation)")
     ps_translations.add_argument("--report", type=Path, help="Write the list of verified builds and failures")
@@ -206,6 +218,15 @@ def main(argv=None) -> int:
 
     if hasattr(args, "command_handler"):
         return args.command_handler(args)
+
+    if args.command == "prepare-playstation":
+        from .playstation_dat import prepare
+        try:
+            result = prepare(args.dat, args.output, rdb=args.rdb, launchbox=args.launchbox, duckstation=args.duckstation)
+        except (OSError, ValueError) as error:
+            ps_dat.error(str(error))
+        print(json.dumps(result, indent=2))
+        return 0
 
     if args.command in {"sync-neogeo-soundtracks", "sync-mastersystem-soundtracks"}:
         if args.command == "sync-mastersystem-soundtracks":

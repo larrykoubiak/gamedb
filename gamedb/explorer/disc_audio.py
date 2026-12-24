@@ -13,6 +13,7 @@ from zipfile import BadZipFile, ZipFile
 
 from gamedb.catalog.disc_catalog import DISC_ADDON_PARENTS, DISC_SYSTEMS
 from gamedb.explorer.related_media import _serve_file
+from gamedb.vgm.inventory import PLAYSTATION
 
 
 CD_SECTOR_BYTES = 2352
@@ -20,7 +21,7 @@ FRAMES_PER_SECOND = 75
 MAX_CUE_BYTES = 256 * 1024
 CD_HARDWARE = {*DISC_ADDON_PARENTS, "32x-cd"}
 DISC_AUDIO_PATH = re.compile(
-    r"/related-media/disc-audio/(megadrive|pcengine|neogeo)/([0-9a-f]{32})/([0-9a-f]{32})/([0-9]{2})"
+    r"/related-media/disc-audio/(megadrive|pcengine|neogeo|playstation)/([0-9a-f]{32})/([0-9a-f]{32})/([0-9]{2})"
 )
 _conversions = BoundedSemaphore(2)
 _cache_locks = [Lock() for _ in range(32)]
@@ -91,13 +92,21 @@ def _disc_manifest(handler, platform, signature):
         return None
     system = manifest["system"]
     valid = {DISC_SYSTEMS[addon] for addon, parent in DISC_ADDON_PARENTS.items() if parent == platform}
+    if platform == "playstation":
+        valid.add(PLAYSTATION)
     return manifest if (system["manufacturer"], system["name"]) in valid else None
 
 
 def disc_soundtracks(handler, platform, game):
     albums = {}
+    playstation = platform == "playstation"
+    rip_releases = {key for link in game.get("soundtrackLinks", ()) for key in link["releases"]}
     for release in game["releases"]:
-        if release.get("hardware") not in CD_HARDWARE or release["status"] != "matched":
+        if release["status"] != "matched":
+            continue
+        if playstation and release["key"] in rip_releases:
+            continue
+        if not playstation and release.get("hardware") not in CD_HARDWARE:
             continue
         for archive in release.get("archives", ()):
             if not archive.get("installManifestUrl"):
@@ -179,4 +188,4 @@ def serve_disc_audio(handler, platform, signature, package_key, number):
     return _serve_file(handler, key, target.parent, {
         "path": f"Track {number}.flac", "revision": key,
         "locations": [{"size_bytes": size, "member_no": 0}],
-    }, open_media=lambda *_: target.open("rb"), cache_control="private, max-age=86400")
+    }, open_media=lambda *_: target.open("rb"), cache_control="private, max-age=86400", content_type="audio/flac")

@@ -515,7 +515,21 @@
       "archiveTitles": [
         "Rescue Heroes - Molten Menace"
       ],
-      "evidence": "https://game-rave.com/?p=15648 · US disc serial SLUS-01373"
+      "evidence": "https://game-rave.com/?p=15648 · US disc serial SLUS-01373",
+      "artwork": {
+        "boxart": {
+          "url": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/ccee75c7744d81676b6725307aca27ef6be6231a/Named_Boxarts/Rescue%20Heroes%20-%20Molten%20Menace%20%28USA%29.png",
+          "source": {
+            "name": "Libretro",
+            "url": "https://github.com/libretro-thumbnails/Sony_-_PlayStation",
+            "revision": "ccee75c7744d81676b6725307aca27ef6be6231a"
+          },
+          "regions": [
+            "US"
+          ],
+          "label": "Cover (US edition)"
+        }
+      }
     },
     "15663": {
       "archiveTitles": [
@@ -1031,6 +1045,22 @@
           "source": "https://psxdatacenter.com/games/U/R/SLUS-00747.html"
         }
       }
+    },
+    "5791": {
+      "artwork": {
+        "boxart": {
+          "url": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/ccee75c7744d81676b6725307aca27ef6be6231a/Named_Boxarts/World%20Cup%2098%20%28USA%29.png",
+          "source": {
+            "name": "Libretro",
+            "url": "https://github.com/libretro-thumbnails/Sony_-_PlayStation",
+            "revision": "ccee75c7744d81676b6725307aca27ef6be6231a"
+          },
+          "regions": [
+            "US"
+          ],
+          "label": "Cover (US edition)"
+        }
+      }
     }
   },
   "metadata": {
@@ -1081,6 +1111,9 @@
     },
     "Strike Point": {
       "descriptionId": 11856
+    },
+    "Fisher-Price Rescue Heroes – Molten Menace": {
+      "descriptionId": 91497
     }
   },
   "supplementalManuals": {

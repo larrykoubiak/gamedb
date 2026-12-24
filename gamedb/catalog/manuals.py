@@ -206,7 +206,7 @@ def _copy_source(file, stream):
 
 def _copy_tosec_manual(relative, stream):
     rom_root = Path(os.environ.get("GAMEDB_ROM_ROOT") or "/mnt/synology")
-    path = location_path(rom_root / "roms/TOSEC-PIX", relative)
+    path = location_path(rom_root / "isos/TOSEC-PIX", relative)
     try:
         with ZipFile(path) as archive:
             pdfs = [member for member in archive.infolist() if member.filename.lower().endswith(".pdf")]

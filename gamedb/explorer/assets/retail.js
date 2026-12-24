@@ -59,7 +59,7 @@ const handheld = Object.hasOwn(handheldLabels, platform);
 const catalogLabel = {
   ...handheldLabels,
   psp: "PlayStation Portable (US)",
-  snes: "SNES", megadrive: "Mega Drive", nes: "NES / Famicom", playstation: "PlayStation (US)", neogeo: "Neo Geo",
+  snes: "SNES", megadrive: "Mega Drive", nes: "NES / Famicom", playstation: "PlayStation", neogeo: "Neo Geo",
   mastersystem: "Master System", pcengine: "PC Engine / TurboGrafx-16", n64: "Nintendo 64", saturn: "Sega Saturn",
   jaguar: "Atari Jaguar", pcfx: "PC-FX", cd32: "Amiga CD32", cdtv: "Commodore CDTV", "3do": "3DO",
   playdia: "Bandai Playdia", pippin: "Apple Bandai Pippin", cdi: "Philips CD-i",
@@ -91,11 +91,11 @@ const neoGeo = platform === "neogeo";
 const masterSystem = platform === "mastersystem";
 const pcEngine = platform === "pcengine";
 const nintendo64 = platform === "n64";
-const useCoverFallback = neoGeo || masterSystem || pcEngine || jaguar || earlyDisc || classicCartridge || sixthGeneration || handheld;
+const useCoverFallback = playStation || neoGeo || masterSystem || pcEngine || jaguar || earlyDisc || classicCartridge || sixthGeneration || handheld;
 const marketNames = {
   JP: "Japan", NA: playStation || ["gamecube", "playstation2", "pippin"].includes(platform) ? "United States" : "North America",
   PAL: "PAL region", BR: "Brazil", LA: "Latin America", WORLD: "Worldwide", UNK: "Market unconfirmed",
-  KR: "South Korea", AS: saturn || platform === "superacan" ? "Taiwan" : "Asia",
+  CA: "Canada", KR: "South Korea", AS: saturn || platform === "superacan" ? "Taiwan" : "Asia",
   MVS: "MVS arcade", AES: "AES home",
 };
 const channelNames = {
@@ -142,6 +142,7 @@ const view = document.querySelector("#snes-browse");
 const browseControls = document.querySelector(".snes-browse-controls");
 const search = document.querySelector("#snes-search");
 const hardwareSelect = document.querySelector("#snes-hardware");
+const regionSelect = document.querySelector("#retail-region");
 const genreSelect = document.querySelector("#snes-genre");
 const translationFilter = document.querySelector("#snes-translated");
 const resultCount = document.querySelector("#snes-results");
@@ -171,7 +172,7 @@ function element(tag, text, className) {
 
 function searchKey(value) {
   const key = value.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().trim();
-  return playStation ? key.replace(/\b(s[cl]us)[-_\s]*(\d{3})\.?(\d{2})\b/g, "$1-$2$3") : key;
+  return playStation ? key.replace(/\b(s[cl](?:[uep]s|pm))[-_\s]*(\d{3})\.?(\d{2})\b/g, "$1-$2$3") : key;
 }
 
 function newTabLink(name, url) {
@@ -226,10 +227,11 @@ function discRelease(release) {
   return optical || cdAddons.has(release.hardware) || (handheld && release.channel === "optical-disc");
 }
 
-function browseParameters({query, hardware, genre, translated}, pageNumber) {
+function browseParameters({query, hardware, region, genre, translated}, pageNumber) {
   const result = new URLSearchParams();
   if (query?.trim()) result.set("q", query.trim());
   if (hardware) result.set("hardware", hardware);
+  if (region) result.set("region", region);
   if (genre) result.set("genre", genre);
   if (translated) result.set("translated", "1");
   if (pageNumber > 1) result.set("page", String(pageNumber));
@@ -285,13 +287,19 @@ function preferredCover(releases, title) {
 function renderBrowse() {
   const filters = {
     query: search.value, hardware: hardwareSelect.value, genre: genreSelect.value, translated: translationFilter.checked,
+    region: regionSelect.value,
   };
   genreSelect.title = filters.genre;
   const term = searchKey(filters.query);
   const matches = [];
   for (const game of games) {
     if (!game.searchText.includes(term) || (filters.genre && !game.genres.includes(filters.genre))) continue;
+    if (filters.region === "JP-unlinked" && game.releases.some(r => ["NA", "CA", "PAL"].includes(r.market))) continue;
+    if (filters.region === "PAL-unlinked" && game.releases.some(r => r.market !== "PAL")) continue;
+    const market = filters.region.split("-")[0];
     const releases = game.releases.filter(release => supportsHardware(release, filters.hardware)
+      && (!market || release.market === market)
+      && (filters.region !== "JP-en" || release.englishTagged)
       && (!filters.translated || release.hasTranslations));
     if (releases.length) matches.push({game, releases});
   }
@@ -308,8 +316,10 @@ function renderBrowse() {
     const link = element("a", "", "snes-game");
     const detailQuery = new URLSearchParams(query);
     detailQuery.set("game", game.key);
-    const coverRelease = preferredCover(releases, game.title);
-    const detailRelease = coverRelease || ((filters.translated || filters.hardware) ? releases[0] : null);
+    const searchedRelease = playStation && term && releases.find(release =>
+      [...release.titles, ...(release.productCodes || [])].some(name => searchKey(name) === term));
+    const coverRelease = searchedRelease || preferredCover(releases, game.title);
+    const detailRelease = coverRelease || ((filters.translated || filters.hardware || filters.region) ? releases[0] : null);
     if (detailRelease) {
       detailQuery.set("market", detailRelease.market);
       if (filters.hardware || filters.translated || game.releases.some(
@@ -334,10 +344,12 @@ function renderBrowse() {
     }
     link.href = `?${detailQuery}`;
     const label = element("span", "", "snes-game-label");
-    label.append(element("strong", game.title));
-    const alias = term && !searchKey(game.title).includes(term)
-      && game.aliases.find(({title}) => searchKey(title).includes(term));
-    if (alias) label.append(element("span", alias.title, "snes-aliases"));
+    const title = filters.region ? (detailRelease || releases[0]).titles[0] : game.title;
+    label.append(element("strong", title));
+    const alias = term && !searchKey(title).includes(term)
+      && game.aliases.find(alias => searchKey(alias.title).includes(term));
+    if (title !== game.title) label.append(element("span", game.title, "snes-aliases"));
+    else if (alias) label.append(element("span", alias.title, "snes-aliases"));
     const markets = [...new Set(releases.map(release => release.market))];
     const addons = [...new Set(releases.flatMap(release =>
       [release.hardware, ...(release.compatibleHardware || [])].filter(Boolean)))];
@@ -353,7 +365,7 @@ function renderBrowse() {
     fragment.append(item);
   }
   list.replaceChildren(fragment);
-  const emptyText = filters.hardware || filters.genre || filters.translated
+  const emptyText = filters.hardware || filters.region || filters.genre || filters.translated
     ? "No games match these filters." : "No games match your search.";
   resultCount.textContent = matches.length
     ? `${number.format(start + 1)}–${number.format(start + visible.length)} of ${number.format(matches.length)} games`
@@ -951,7 +963,8 @@ function renderReleaseTable(game, picker, hardwarePicker, targets, onSelection) 
     const date = element("td", release.date || "—");
     const medium = release.medium || channelNames[release.channel];
     if (medium) date.append(element("small", medium));
-    const dateSource = (masterSystem || nintendo64 || classicCartridge || handheld) && (release.dateSource || release.source);
+    const dateSource = playStation ? release.date && release.dateSource
+      : (masterSystem || nintendo64 || classicCartridge || handheld) && (release.dateSource || release.source);
     if (dateSource?.url) {
       const citation = element("small");
       citation.append(newTabLink(dateSource.name, dateSource.url));
@@ -1098,7 +1111,7 @@ function renderDetail(game, soundtracks) {
     return;
   }
   const browseParams = browseParameters({
-    query: params.get("q"), hardware: params.get("hardware"), genre: params.get("genre"),
+    query: params.get("q"), hardware: params.get("hardware"), region: params.get("region"), genre: params.get("genre"),
     translated: params.get("translated") === "1",
   }, page);
   const back = document.querySelector("#snes-back");
@@ -1257,6 +1270,20 @@ async function start() {
       hardwareSelect.value = hardware.includes(params.get("hardware")) ? params.get("hardware") : "";
       hardwareSelect.hidden = false;
     }
+    if (playStation && games.some(game => game.releases.some(r => r.market !== "NA"))) {
+      const markets = new Set(games.flatMap(game => game.releases.map(r => r.market)));
+      for (const market of ["JP", "NA", "PAL", "AS", "KR", "CA"]) {
+        if (markets.has(market)) regionSelect.add(new Option(marketNames[market], market));
+      }
+      if (markets.has("JP")) {
+        regionSelect.add(new Option("Japan · no US/PAL link", "JP-unlinked"));
+        regionSelect.add(new Option("Japan · English tag", "JP-en"));
+      }
+      if (markets.has("PAL")) regionSelect.add(new Option("PAL · no other region linked", "PAL-unlinked"));
+      regionSelect.value = params.get("region") || "";
+      if (regionSelect.selectedIndex < 0) regionSelect.value = "";
+      regionSelect.hidden = false;
+    }
     const genres = [...new Set(games.flatMap(game => game.genres))].sort((a, b) => a.localeCompare(b));
     for (const genre of genres) genreSelect.add(new Option(genre, genre));
     genreSelect.disabled = !genres.length;
@@ -1270,6 +1297,7 @@ async function start() {
     }
     search.addEventListener("input", updateFilters);
     hardwareSelect.addEventListener("change", updateFilters);
+    regionSelect.addEventListener("change", updateFilters);
     genreSelect.addEventListener("change", updateFilters);
     translationFilter.addEventListener("change", updateFilters);
     for (const pager of pagers) {

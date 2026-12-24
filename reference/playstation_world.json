@@ -1,0 +1,354 @@
+{
+  "exclude": {
+    "Play-Pre Vol. 8 (Japan).zip": {
+      "trackSha1": "e0249ec40af9543d82ca956333ed3dfd28dfae10",
+      "reason": "Club disc PCPX-96084.",
+      "url": "https://redump.info/discs?letter=P&sort=serial&system=PSX"
+    },
+    "Play-Pre Vol. 17 (Japan) (Disc 2) (Omega Boost Trial Version).zip": {
+      "trackSha1": "6ff3a66562e3c77e53c08663a68e0dc511b45b1e",
+      "reason": "Club disc PCPX-96149 contains an Omega Boost trial.",
+      "url": "https://redump.info/discs?letter=P&sort=serial&system=PSX"
+    },
+    "Herohero-kun to Ralph no Daibouken (Japan).zip": {
+      "trackSha1": "77103c96e6144d192c3685fa4acab1c00e66147a",
+      "reason": "Comic BonBon trial disc SLPM-80431.",
+      "url": "https://www.suruga-ya.jp/product/detail/140005789"
+    }
+  },
+  "standalone": {
+    "Astronoka (Japan) (Disc 1).zip": {
+      "trackSha1": "686726afd10925b69f98b3d1b2de7fcd51d3d4e4",
+      "reason": "Disc 2 is a demo of Itadaki Street - Gorgeous King.",
+      "url": "https://www.psxdatacenter.com/games/J/A/SLPM-86088.html"
+    }
+  },
+  "japan": {
+    "PAPX-90016": {
+      "title": "Arc the Lad - Monster Game",
+      "genre": "Role-playing (RPG)",
+      "description": "This prize edition of Monster Game requires a save from Arc the Lad II. It is separate from the later package that includes Casino Game.",
+      "url": "https://www.suruga-ya.jp/product/detail/140005563"
+    },
+    "SLPM-80422": {
+      "title": "Cybernetic Tuning Master, The - Exhaust King",
+      "genre": "Multimedia",
+      "description": "An interactive Y’s Gear catalogue lets you compare the sound of 67 different exhaust systems.",
+      "url": "https://www.suruga-ya.jp/product/detail/140006773"
+    },
+    "SLPS-03379": {
+      "title": "Family Gunjin Shougi",
+      "genre": "Board",
+      "description": "Play military shogi against the computer with pieces representing different army ranks and units.",
+      "url": "https://www.gavas.jp/products/detail.php?product_id=8222",
+      "year": 2002,
+      "localizedTitle": "ファミリー軍人将棋"
+    },
+    "SLPS-03378": {
+      "title": "Family Igo - Super Strong",
+      "genre": "Board / Go",
+      "description": "A Japanese PlayStation edition of the board game Go, released alongside Family Shougi Super Strong.",
+      "url": "https://gamefaqs.gamespot.com/ps/566707-family-igo-super-strong/data",
+      "year": 2002
+    },
+    "SLPS-03377": {
+      "title": "Family Shougi - Super Strong",
+      "genre": "Shogi",
+      "description": "Play Japanese chess against an engine that competed in computer shogi tournaments.",
+      "url": "https://www.gavas.jp/products/detail.php?product_id=8224",
+      "year": 2002,
+      "localizedTitle": "ファミリー将棋スーパーストロング"
+    },
+    "SLPM-84011": {
+      "title": "Gokui Game Creator ni Narou!",
+      "genre": "Educational",
+      "description": "A Japanese mail-order PlayStation disc about becoming a game creator.",
+      "url": "https://muuseo.com/Notforsaleparadise/collection_rooms/17"
+    },
+    "SLPS-03126": {
+      "title": "History of Kita Denshi",
+      "genre": "Gambling",
+      "description": "Try eight re-creations of Japanese slot machines from different periods in Kita Denshi’s history.",
+      "url": "https://www.mobygames.com/game/251442/history-of-kita-denshi/",
+      "year": 2001
+    },
+    "SLPS-02059": {
+      "title": "Kanazawa Shougi - Tsuki",
+      "genre": "Shogi",
+      "description": "A faster version of the Kanazawa computer shogi opponent, with problems selected by professional players.",
+      "url": "https://www.gavas.jp/products/detail.php?product_id=9681",
+      "year": 1999,
+      "localizedTitle": "金沢将棋 月",
+      "publisher": "Seta Corporation"
+    },
+    "SLPS-03404": {
+      "title": "Kids Station - Soreike! Anpanman 3 - Sugoroku Anpanman",
+      "genre": "Board",
+      "description": "Anpanman and friends guide young players through a game of sugoroku in the Kids Station series.",
+      "url": "https://www.gavas.jp/products/detail.php?product_id=7767",
+      "year": 2002,
+      "localizedTitle": "それいけ!アンパンマン3 すごろくアンパンマン",
+      "publisher": "Bandai"
+    },
+    "SLPM-87168": {
+      "title": "Kids Station - Ugoku Tomica Zukan",
+      "genre": "Educational",
+      "description": "Minigames featuring Tomica toy cars teach children about vehicles and the rules of the road.",
+      "url": "https://www.gavas.jp/products/detail.php?product_id=7490",
+      "year": 2002,
+      "localizedTitle": "動くトミカ図鑑",
+      "publisher": "Atlus"
+    },
+    "SLPS-00249": {
+      "title": "Kokumeikan",
+      "genre": "Strategy",
+      "description": "Defend a castle by placing traps in the path of intruders. Some traps capture visitors while others confuse or kill them.",
+      "url": "https://psxdatacenter.com/games/J/K/SLPS-00249.html",
+      "alias": "kokumeikan trap simulation game"
+    },
+    "SLPS-02547": {
+      "title": "Kon'ya mo Dorubako!! 2000",
+      "genre": "Gambling",
+      "description": "The second pachinko simulator based on the Japanese variety show recreates machines featured in the series.",
+      "url": "https://www.gavas.jp/products/detail.php?product_id=8781",
+      "year": 2000,
+      "localizedTitle": "今夜も千両箱!!2000",
+      "publisher": "E3 Staff"
+    },
+    "SLPM-86051": {
+      "title": "Magical Drop III - Yokubari Tokudai-gou!",
+      "genre": "Puzzle",
+      "description": "Grab balloons from the descending columns and throw them back to make vertical runs of matching colors. Linked balloons pop together.",
+      "url": "https://psxdatacenter.com/games/SLPM-86051.html"
+    },
+    "SLPS-00364": {
+      "title": "Mahjong Senjutsu - Andou Mitsuru Pro no Akuukan Sappou",
+      "genre": "Mahjong",
+      "description": "Practice Mitsuru Ando’s mahjong tactics in lessons and try them out in free matches.",
+      "url": "https://www.gavas.jp/products/detail.php?product_id=10080",
+      "year": 1996,
+      "localizedTitle": "麻雀戦術 安藤満プロの亜空間殺法",
+      "publisher": "Warashi"
+    },
+    "SLPS-02588": {
+      "title": "Morita Kazurou no Mahjong",
+      "genre": "Mahjong",
+      "description": "Play four-player mahjong against opponents with distinct habits. The game includes rule explanations and analysis tools.",
+      "url": "https://www.gavas.jp/products/detail.php?product_id=10131",
+      "year": 2000,
+      "localizedTitle": "森田和郎の麻雀(森田思考搭載シリーズ)",
+      "publisher": "Yuki Enterprise"
+    },
+    "SLPM-80003": {
+      "title": "Nise Flopon-kun P! Famitsuu Nottori Version",
+      "genre": "Puzzle",
+      "description": "A special Famitsu edition of Flopon-kun P! distributed outside normal retail channels.",
+      "url": "https://muuseo.com/Notforsaleparadise/collection_rooms/2"
+    },
+    "SCZS-94103": {
+      "title": "Official Yarudora Fan Book - Sampaguita",
+      "genre": "Multimedia",
+      "description": "A collection of bonus material on CD-ROM that accompanied the official Japanese Sampaguita fan book.",
+      "url": "https://collection.rcgs.jp/page/RELATEDINSTANCE0019711",
+      "year": 1998,
+      "localizedTitle": "オフィシャルやるドラファンブック サンパギータ",
+      "publisher": "Sony Computer Entertainment"
+    },
+    "SLPS-03481": {
+      "title": "Saikyou Ginsei Shougi 2",
+      "genre": "Shogi",
+      "description": "The second Ginsei Shogi release for PlayStation brings Japanese chess to the console in a 2002 edition.",
+      "url": "https://www.suruga-ya.jp/kaitori/kaitori_detail/140004016",
+      "year": 2002
+    },
+    "SLPS-03325": {
+      "title": "Sekai Saikyou Ginsei Igo",
+      "genre": "Board / Go",
+      "description": "Choose a 9, 13 or 19-line Go board, adjust the computer’s strength and replay saved matches one move at a time.",
+      "url": "https://www.gavas.jp/products/detail.php?product_id=8231",
+      "year": 2001,
+      "localizedTitle": "世界最強銀星囲碁"
+    },
+    "SLPM-86856": {
+      "title": "SuperLite 1500 Series - Mahjong Senjutsu - Andou Mitsuru Pro no Akuukan Sappou",
+      "genre": "Mahjong",
+      "description": "A SuperLite 1500 reissue of the mahjong program based on professional player Mitsuru Ando’s tactics.",
+      "url": "https://mediaworld.co.jp/products/10276507003"
+    },
+    "SLPS-02022": {
+      "title": "Toushinden Subaru",
+      "genre": "Fighting",
+      "description": "Build a three-fighter team and decide whether to spend the overdrive meter in small bursts or save it for a powerful attack.",
+      "url": "https://psxdatacenter.com/games/J/B/SLPS-02022.html",
+      "alias": "toshinden subaru"
+    },
+    "SLPS-02557": {
+      "title": "Virtua Pachi-Slot VI",
+      "genre": "Gambling",
+      "description": "A fixed view of the reels recreates four Japanese slot machines, including Juggler V and Red Meteor.",
+      "url": "https://www.gavas.jp/products/detail.php?product_id=9748",
+      "year": 2000,
+      "localizedTitle": "バーチャパチスロ6(北電子・オリンピア)",
+      "publisher": "Map Japan"
+    }
+  },
+  "localizedTitles": {
+    "SLPM-88507": {
+      "title": "Kids Station - Gomdori Pooh Hakseup Series - Gomdori Pooh Yuchiwon Hakseubyeohaeng",
+      "launchbox": 123791,
+      "name": "Winnie the Pooh: Kindergarten",
+      "url": "https://gamefaqs.gamespot.com/ps/583356-disneys-winnie-the-pooh-kindergarten/data"
+    },
+    "SLPM-88504": {
+      "title": "Land Before Time, The - Great Valley Racing Adventure",
+      "launchbox": 13542,
+      "name": "The Land Before Time: Great Valley Racing Adventure"
+    },
+    "SLES-02766": {
+      "title": "Cochons de Guerre, Les",
+      "launchbox": 9933,
+      "name": "Hogs of War"
+    },
+    "SCES-03874": {
+      "title": "Disney Lilo & Stitch - Grossi Guai alle Hawaii",
+      "launchbox": 18706,
+      "name": "Disney's Lilo & Stitch"
+    },
+    "SCES-03713": {
+      "title": "Disney Peter Pan - L'Avventura nell'Isola che non c'e",
+      "launchbox": 17049,
+      "name": "Disney's Peter Pan in Return to Never Land"
+    },
+    "SLES-03258": {
+      "title": "Disney Tigro e la Caccia al Miele",
+      "launchbox": 18705,
+      "name": "Disney Presents Tigger's Honey Hunt"
+    },
+    "SCES-03709": {
+      "title": "Disney's Peter Pan - Avonturen in Nooitgedachtland",
+      "launchbox": 17049,
+      "name": "Disney's Peter Pan in Return to Never Land"
+    },
+    "SCES-03942": {
+      "title": "Disney's Piratenplaneet - De Schat van Kapitein Flint",
+      "launchbox": 20784,
+      "name": "Disney's Treasure Planet"
+    },
+    "SLES-03260": {
+      "title": "Disney's Teigetjes Honingjacht",
+      "launchbox": 18705,
+      "name": "Disney Presents Tigger's Honey Hunt"
+    },
+    "SCES-03766": {
+      "title": "Disney-Pixar Monsterbedriften - Skrekkoya",
+      "launchbox": 31789,
+      "name": "Disney-Pixar Monsters, Inc.: Scream Team"
+    },
+    "SCES-03761": {
+      "title": "Disney-Pixar Monsters en Co. - Schrik Eiland",
+      "launchbox": 31789,
+      "name": "Disney-Pixar Monsters, Inc.: Scream Team"
+    },
+    "SCES-03760": {
+      "title": "Disney-Pixar Monsters, Inc. - Skraemmeoen",
+      "launchbox": 31789,
+      "name": "Disney-Pixar Monsters, Inc.: Scream Team"
+    },
+    "SCES-01738": {
+      "title": "Disney-Pixar Sma-kryp",
+      "launchbox": 14136,
+      "name": "Disney-Pixar A Bug's Life",
+      "url": "https://serialstation.com/titles/SCES/01738"
+    },
+    "SCES-03001": {
+      "title": "Disneys Aladdin - Nasiras Haevn",
+      "launchbox": 125789,
+      "name": "Disney's Aladdin in Nasira's Revenge"
+    },
+    "SCES-03540": {
+      "title": "Disneys Atlantis - En Forsvunnet Verden",
+      "launchbox": 17050,
+      "name": "Disney's Atlantis: The Lost Empire"
+    },
+    "SCES-03011": {
+      "title": "Disneys Kejserens Nye Flip",
+      "launchbox": 153639,
+      "name": "Disney's The Emperor's New Groove"
+    },
+    "SCES-03878": {
+      "title": "Disneys Lilo & Stitch - Trubbel i Paradiset",
+      "launchbox": 18706,
+      "name": "Disney's Lilo & Stitch"
+    },
+    "SCES-03714": {
+      "title": "Disneys Peter Pan - Eventyr i Drommeland",
+      "launchbox": 17049,
+      "name": "Disney's Peter Pan in Return to Never Land"
+    },
+    "SCES-03031": {
+      "title": "Livro da Selva, O - Uma Festa Divertida",
+      "launchbox": 2294,
+      "name": "Walt Disney's The Jungle Book: Rhythm n' Groove Party"
+    },
+    "SLES-03343": {
+      "title": "Nickelodeon Les Razmoket a Paris - Le Film",
+      "launchbox": 605,
+      "name": "Rugrats in Paris: The Movie"
+    },
+    "SCES-03071": {
+      "title": "This Is Soccer 2",
+      "launchbox": 23570,
+      "name": "This is Football 2"
+    },
+    "SLES-01675": {
+      "title": "Tiger Woods 99 USA Tour Golf",
+      "launchbox": 13522,
+      "name": "Tiger Woods 99: PGA Tour Golf",
+      "url": "https://redump.info/disc/32682"
+    },
+    "SLES-02595": {
+      "title": "Tiger Woods USA Tour 2000",
+      "launchbox": 13521,
+      "name": "Tiger Woods PGA Tour 2000",
+      "url": "https://psxdatacenter.com/games/P/T/SLES-02595.html"
+    }
+  },
+  "serials": {
+    "Cochons de Guerre, Les": {
+      "serial": "SLES-02766",
+      "url": "https://psxdatacenter.com/games/P/H/SLES-02766.html",
+      "tracks": [
+        "ccd4b6ea6fa454fa367ae871a7879e31f87f75a8",
+        "ccd4b6ea6fa454fa367ae871a7879e31f87f75a8"
+      ]
+    },
+    "Frontschweine": {
+      "serial": "SLES-02767",
+      "url": "https://psxdatacenter.com/games/P/H/SLES-02767.html",
+      "tracks": [
+        "ba85ec068293da37cdc261c2b77143dfb2057774"
+      ]
+    },
+    "Risk": {
+      "serial": "SLES-00707",
+      "url": "https://www.psxpaldb.com/games/risk/",
+      "tracks": [
+        "1944386c1ea6abfd1bdfd8b5a98ca57872076ef5"
+      ]
+    },
+    "Disney Dinosaurio": {
+      "serial": "SLES-02894",
+      "url": "https://psxdatacenter.com/games/P/D/SLES-02894.html",
+      "tracks": [
+        "feeecd7c57f89c94c27dd0ea931cafdb8f9b0478"
+      ]
+    },
+    "Devil Dice": {
+      "serial": "SCES-01312",
+      "url": "https://psxdatacenter.com/games/SCES-01312.html",
+      "tracks": [
+        "73caf9f72ee957e4146c4bf0feba664945d6aa41"
+      ]
+    }
+  }
+}

@@ -17,6 +17,7 @@ WITH snapshot AS (
         'requiredHardware', release->'requiredHardware',
         'status', release->'status', 'boxart', release->'artwork'->'boxart', 'productCodes', release->'productCodes',
         'hasTranslations', (release ? 'translations'),
+        'englishTagged', release->'englishTagged',
         'cover', CASE WHEN release ? 'setNames' OR NOT (release->'artwork' ? 'boxart') THEN
             coalesce(release->'artwork'->'boxart', release->'artwork'->'flyer',
                 release->'artwork'->'marquee', release->'artwork'->'cartridge',

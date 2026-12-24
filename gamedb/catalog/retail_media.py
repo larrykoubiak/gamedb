@@ -286,7 +286,7 @@ def _scope_launchbox(connection, catalog, reviewed, *, platforms=LAUNCHBOX_PLATF
             release_ids[release["key"]] = local
             known.update(local)
         direct = (known_launchbox or {}).get(game["key"], canonical.get(game["key"]))
-        if direct:
+        if direct in games:
             known.add(direct)
         review = reviewed.get(game["title"], {})
         description_id = review.get("descriptionId")
@@ -416,12 +416,14 @@ def _libretro_art(release, paths, reviewed=(), *,
 
 
 def _launchbox_art(release, keys, images, *, country_markets=COUNTRY_MARKETS, checksum_reviews=None,
-                   neutral_art=False):
+                   neutral_art=False, boxart_regions=None):
     local_titles = {title_key(title) for title in release["titles"]}
     for key in keys:
         for image, title in images.get(key, ()):
             kind = IMAGE_KINDS[image.image_type]
             regions = sorted(LAUNCHBOX_REGIONS.get(image.region, ()))
+            if kind == "boxart" and boxart_regions and boxart_regions.isdisjoint(regions):
+                continue
             regional = {country_markets.get(region) for region in regions} == {release["market"]}
             generic = title_key(title) in local_titles and (
                 (kind == "logo" and image.region in ("", "World"))
@@ -468,11 +470,17 @@ def add_descriptions_and_art(connection, catalog, indexes, reference, *,
             if not include_unmatched and release["status"] != "matched":
                 continue
             art = release.get("artwork", {}).copy()
+            # PAL includes individually localized boxes. A different country's
+            # front cover must not take precedence over a reviewed serial match.
+            boxart_regions = None
+            if thumbnail_key == "playstation" and release["market"] == "PAL":
+                boxart_regions = {region for disc in release.get("artworkArchives", ()) for region in disc["regions"]}
             candidates = (*_libretro_art(release, paths, artwork_regions, thumbnails=thumbnails,
                                         thumbnail_key=thumbnail_key, country_markets=country_markets,
                                         shared_boxart=include_unmatched), *_launchbox_art(
                 release, release_ids.get(release["key"], ()), images,
                 country_markets=country_markets, checksum_reviews=checksum_reviews, neutral_art=include_unmatched,
+                boxart_regions=boxart_regions,
             ))
             release.pop("artworkArchives", None)
             for _, kind, asset in sorted(candidates, key=lambda item: (-item[0], item[2]["url"])):

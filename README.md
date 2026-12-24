@@ -75,7 +75,7 @@ the add-on releases as part of their catalog snapshots. The source lists and
 reviewed matches are in [FDS](reference/fds_retail.json),
 [32X](reference/32x_retail.json), and [SuperGrafx](reference/supergrafx_retail.json).
 Use the parent manual sync commands to mirror the scans. Reviewed TOSEC PIX
-manuals use the local `roms/TOSEC-PIX` collection under `GAMEDB_ROM_ROOT`.
+manuals use the local `isos/TOSEC-PIX` collection under `GAMEDB_ROM_ROOT`.
 The NES and Mega Drive translation sync commands include the RHDN `fds` and
 `32x` packages when those directories are present.
 
@@ -219,9 +219,9 @@ original Japanese cartridges in NeoSD `.neo` format. [Quiz Detective patches](ht
 
 Omit `--publish` from the seed command for a read-only coverage report.
 
-## US PlayStation retail catalog
+## PlayStation retail catalog
 
-The Game-Rave US checklist sets the scope for retail games and licensed
+The Game-Rave checklist covers US retail games and licensed
 compilations. GameDB links those titles to local, SHA-1-verified US Redump
 discs and shows their pressings, printed serials, and controller details.
 The reviewed matches document title variations and retail boxes whose discs
@@ -234,7 +234,7 @@ python -m gamedb sync-playstation-manuals --catalog data/logs/playstation-retail
 docker compose exec -T explorer nice -n 10 python -m gamedb.explorer warm-manual-cache playstation
 ```
 
-Open **PlayStation (US) retail catalog** in Explorer or go to
+Open **PlayStation** in Explorer or go to
 `/catalog/playstation`. The catalog uses Libretro and LaunchBox artwork,
 scans of original booklets, and soundtrack sets from the configured VGM
 library. [Kirkland’s Manual Labor](https://www.videogamemanual.com/ps1/index.html) · [Sony PlayStation Manuals archive](https://archive.org/details/SonyPlaystationManuals)
@@ -244,6 +244,63 @@ reference indexes from a different directory. The default cache is
 `data/media/cache/playstation-retail`.
 
 Both Compose configurations mount the manual library read-only.
+
+### Preparing international PlayStation releases
+
+Run the preparation step on the workstation while RomVault scans.
+It reads the Redump DAT, `data/rdb/Sony - PlayStation.rdb` and
+`data/launchbox/Metadata.zip`. It needs neither a database nor a mounted ROM
+share. Use `--rdb`, `--launchbox` or `--output` to override those paths.
+The optional DuckStation snapshot adds Japanese names, years and credits by
+serial. Cache it once to use the offline command below. Omit
+`--duckstation FILE` to prepare a plan without it.
+
+```sh
+db=data/media/cache/playstation-retail/duckstation-gamedb.yaml
+mkdir -p "$(dirname "$db")"
+curl --fail --location --output "$db" \
+  https://raw.githubusercontent.com/stenzek/duckstation/c5a0ba997fe9c3f2e58bf057d2f027f81c1bac32/data/resources/gamedb.yaml
+
+python -m gamedb prepare-playstation \
+  --dat "$HOME/Games/Roms/DatRoot/Redump/Sony - PlayStation/"*.dat \
+  --duckstation "$db"
+python -m gamedb seed-playstation --world \
+  --report data/logs/playstation-retail/world/preview.json
+```
+
+The default plan is `data/logs/playstation-retail/world/plan.json`.
+Pass `--world PATH` to reuse it from another checkout. Regenerate it when
+the DAT or source metadata changes. Run the second command again after a
+fresh RomVault export has been imported, derived and projected. Check
+`worldAudit` in the report for unavailable files, mismatches and incomplete
+sets. Use `--world --publish` to publish the combined catalog after review.
+Omitting `--world` builds the original US-only snapshot.
+
+The DAT provides the roster and expected contents. The first BIN identifies
+Libretro metadata. Every CUE and BIN in a complete pressing must match the
+verified inventory by name, size and SHA-1 before an archive is linked.
+Regional editions keep distinct release keys and share game pages through
+unambiguous LaunchBox names and aliases. The US checklist retains its keys
+and reviewed pressings. [Regional reviews](reference/playstation_world.json)
+include serial corrections, additional summaries and disc exceptions.
+For example, [Astronoka](https://www.psxdatacenter.com/games/J/A/SLPM-86088.html)
+ships with a separate demo disc.
+
+The preparer checks the DuckStation snapshot by SHA-256. For a regional
+release with several serials it uses the earliest known issue year when
+the year is missing. Titles, credits and genres require agreement among
+nonempty values. Japanese names become search aliases after matching.
+[Reviewed images](reference/playstation_world_artwork.json) require the
+same serial, regional title and market. They fill empty slots and identify
+screens and logos shared with other regions. These additions travel with
+the plan and cannot establish ownership.
+
+Explorer's region menu includes Japanese releases with no linked US, Canadian
+or PAL edition and those with an explicit English tag. **PAL · no other region
+linked** shows games whose current releases are all PAL. Alternate titles may
+still hide another region's release. Searching for an exact PlayStation serial
+selects that release's cover and details. The **Has translation** filter
+uses the local patch index independently of those DAT tags.
 
 Import translations after publishing the PlayStation catalog. The builder uses
 `xdelta3`, reads PPF3 patches directly, and uses 7-Zip for archive members that
@@ -259,9 +316,11 @@ For the first import, save the author's Final Fantasy VII v1.02b ZIP in
 `data/media/translations/playstation/sources` under its original filename.
 Later imports reuse the checked patch archive in the library. [Final Fantasy VII patch release](https://www.mediafire.com/file/2xavtjvpfoay4ar/file)
 
-**Has translation** filters the retail catalog. Each matching release links
-the patch archive and a **Download disc set** button that uses the GameDB API
-key. GameDB checks the original and patched tracks against pinned SHA-1
+Reviewed Japanese patch archives are linked after the published disc names,
+input track hashes and patch archive hashes pass verification. Projects marked
+`patchOnly` offer the original archive. Only verified builds offer a
+**Download disc set** button that uses the GameDB API key. GameDB checks
+the original and patched tracks against pinned SHA-1
 values and recalculates XA sector checksums in the reviewed PPF builds.
 It keeps the original CUE sheets and audio tracks and includes
 `Play.m3u` in multi-disc ZIPs. The library lives in
@@ -983,13 +1042,12 @@ ownership:
 - `compose.dev.yaml` runs local code against the `PG*` connection in `.env` and
   never starts PostgreSQL.
 
-Explorer and the catalog builder mount `TOSEC`, `TOSEC-ISO` and `TOSEC-PIX`
-read-only under `/mnt/synology/roms` inside the containers. Keep all three
-directories as empty mount points on the 918. The tower uses NFSv3 directly
-from the 415's `/volume1/isos` share (`GAMEDB_TOSEC_NFS_ADDR` defaults to
-`192.168.0.170`). Development uses the workstation's `/mnt/synology/isos`
-mount. Use Compose for jobs that read these files so the stored package
-paths and manual lookups resolve to the 415.
+Explorer and the catalog builder read `TOSEC`, `TOSEC-ISO` and `TOSEC-PIX`
+under `/mnt/synology/isos`. On larry-tower, Compose mounts each collection
+read-only from the 415's `/volume1/isos` share over NFSv3.
+`GAMEDB_TOSEC_NFS_ADDR` defaults to `192.168.0.170`. In development, Compose
+uses the workstation's existing `/mnt/synology/isos` mount. Rebuild the
+package paths after moving an existing installation to these mount paths.
 
 ### Manual and translation libraries
 

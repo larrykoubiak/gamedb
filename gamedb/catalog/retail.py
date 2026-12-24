@@ -86,7 +86,7 @@ HANDHELD_SYSTEMS = {
 HANDHELD_PLATFORMS = {key: label for key, (_, _, label) in HANDHELD_SYSTEMS.items()}
 HANDHELD_CATALOG_PLATFORMS = (*HANDHELD_PLATFORMS, "virtualboy")
 RETAIL_PLATFORMS = {"snes": "SNES", "megadrive": "Mega Drive", "nes": "NES / Famicom",
-                    "playstation": "PlayStation (US)", "neogeo": "Neo Geo", "mastersystem": "Master System",
+                    "playstation": "PlayStation", "neogeo": "Neo Geo", "mastersystem": "Master System",
                     "pcengine": "PC Engine / TurboGrafx-16", "n64": "Nintendo 64", "saturn": "Sega Saturn",
                     "jaguar": "Atari Jaguar", **OPTICAL_RETAIL_PLATFORMS, **CLASSIC_CARTRIDGE_PLATFORMS,
                     **HANDHELD_PLATFORMS}

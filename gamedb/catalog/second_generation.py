@@ -370,7 +370,7 @@ def _match(connection, platform, catalog, reference, indexes, markets):
 def _tosec_manuals(platform):
     if platform not in TOSEC_MANUALS:
         return
-    root = Path(os.environ.get("GAMEDB_ROM_ROOT") or "/mnt/synology") / "roms/TOSEC-PIX"
+    root = Path(os.environ.get("GAMEDB_ROM_ROOT") or "/mnt/synology") / "isos/TOSEC-PIX"
     directory = root / TOSEC_MANUALS[platform] / "Manuals"
     for file in sorted(directory.glob("*/*.zip")):
         if file.parent.name not in MANUAL_CLASSES:

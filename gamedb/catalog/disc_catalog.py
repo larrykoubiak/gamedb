@@ -11,6 +11,7 @@ from .software_identity import SOFTWARE_KEY_SQL
 
 DISC_ADDON_PARENTS = {"segacd": "megadrive", "pcecd": "pcengine", "neogeocd": "neogeo"}
 DISC_SYSTEMS = {
+    "playstation": ("Sony", "PlayStation"),
     "saturn": ("Sega", "Saturn"), "pcfx": ("NEC", "PC-FX"), "cd32": ("Commodore", "Amiga CD32"),
     "cdtv": ("Commodore", "Amiga CDTV"),
     "marty": ("Fujitsu", "FM Towns"),
@@ -83,6 +84,20 @@ ARCHIVES = text(f"""
     WHERE system.manufacturer_name = :manufacturer AND system.system_name = :system
         AND release.grouping_status <> 'media_ambiguous'
     ORDER BY release.display_title, packages.names, release.id
+""")
+
+
+REDUMP_FILES = text("""
+    SELECT DISTINCT signature.sha1_set_digest AS signature, package.archive_name AS archive,
+           package.resolved_path AS path, file.member_path AS name, file.sha1_hex AS sha1,
+           file.size, file.sha1_verified AS verified
+    FROM catalog.release_content_signature signature
+    JOIN catalog.release_package part ON part.release_id = signature.release_id
+    JOIN catalog.package package ON package.id = part.package_id
+    JOIN catalog.package_file file ON file.package_id = package.id
+    WHERE signature.sha1_set_digest = ANY(CAST(:signatures AS text[]))
+      AND package.source_collection = 'Redump' AND package.resolved_path IS NOT NULL
+    ORDER BY signature, archive, name
 """)
 
 

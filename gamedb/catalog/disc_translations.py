@@ -12,14 +12,13 @@ from tempfile import TemporaryDirectory
 from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile
 
 from libarchive.exception import ArchiveError
-from sqlalchemy import text
 
 from gamedb.config import PROJECT_ROOT
 from gamedb.database import create_database_engine
 from gamedb.exo.media import location_path
 from gamedb.vgm.archives import safe_member
 
-from .disc_catalog import DISC_ADDON_PARENTS
+from .disc_catalog import DISC_ADDON_PARENTS, REDUMP_FILES
 from .disc_patching import (
     DISC_PATCH_EXTENSIONS, MODE1_USER_DATA_SIZE, RAW_CD_SECTOR_SIZE, extract_mode1_iso,
     patch_disc_image, repair_xa_form1_checksums,
@@ -35,20 +34,6 @@ FILE_LINE = re.compile(r'^\s*FILE +"([^"\r\n]+)" +BINARY\s*$', re.I | re.M)
 MODE1_TRACK_LINE = r'(?m)^(FILE +"%s" +BINARY[ \t]*\r?\n[ \t]+TRACK +[0-9]{2} +)MODE1/2352(?=[ \t]*\r?$)'
 CHUNK_SIZE = 1024 * 1024
 
-BASE_FILES = text("""
-    SELECT DISTINCT signature.sha1_set_digest AS signature, package.archive_name AS archive,
-           package.resolved_path AS path, file.member_path AS name, file.sha1_hex AS sha1,
-           file.size, file.sha1_verified AS verified
-    FROM catalog.release_content_signature signature
-    JOIN catalog.release_package part ON part.release_id = signature.release_id
-    JOIN catalog.package package ON package.id = part.package_id
-    JOIN catalog.package_file file ON file.package_id = package.id
-    WHERE signature.sha1_set_digest = ANY(CAST(:signatures AS text[]))
-      AND package.source_collection = 'Redump' AND package.resolved_path IS NOT NULL
-    ORDER BY signature, archive, name
-""")
-
-
 def _digest(path, algorithm):
     with path.open("rb") as stream:
         return file_digest(stream, algorithm).hexdigest()
@@ -61,28 +46,36 @@ def _reviewed_bases(connection, platform, reviews):
     catalog = connection.exec_driver_sql(f"SELECT payload FROM {table} WHERE singleton").scalar_one_or_none()
     if catalog is None:
         raise ValueError(f"Publish the {platform} retail catalog before importing translations")
-    wanted = {tuple(disc["archiveName"] for disc in review["discs"]) for review in reviews.values()}
+    wanted = {tuple(disc["archiveName"] for disc in review["discs"]): review.get("market", "NA")
+              for review in reviews.values()}
+    markets = set()
     published = defaultdict(dict)
     components = {}
     for game in catalog["games"]:
         for release in game["releases"]:
+            markets.add(release["market"])
             if release["status"] != "matched":
                 continue
             for archive in release.get("archives", ()):
                 names = tuple(archive["archiveNames"])
-                if names in wanted and (platform != "playstation" or archive["regions"] == ["US"]):
-                    published[names].setdefault(archive["signature"], game["title"])
-                    if archive.get("components"):
-                        components[archive["signature"]] = archive["components"]
+                if names not in wanted:
+                    continue
+                if platform == "playstation":
+                    region = {"NA": "US", "JP": "JP"}[wanted[names]]
+                    if release["market"] != wanted[names] or region not in archive["regions"]:
+                        continue
+                published[names].setdefault(archive["signature"], game["title"])
+                if archive.get("components"):
+                    components[archive["signature"]] = archive["components"]
     signatures = {signature for matches in published.values() for signature in matches}
     signatures.update(part["signature"] for parts in components.values() for part in parts)
     files = defaultdict(list)
-    for row in connection.execute(BASE_FILES, {"signatures": sorted(signatures)}).mappings():
+    for row in connection.execute(REDUMP_FILES, {"signatures": sorted(signatures)}).mappings():
         files[row["signature"], row["archive"]].append(dict(row))
     for signature, parts in components.items():
         for part in parts:
             files[signature, part["name"]] = files[part["signature"], part["name"]]
-    return published, files
+    return published, files, markets
 
 
 def _extract_patches(archive, plan, work):
@@ -367,9 +360,11 @@ def sync_disc_translations(source, root, rom_root, *, platform, report=None):
     try:
         with engine.connect().execution_options(isolation_level="REPEATABLE READ") as connection, connection.begin():
             connection.exec_driver_sql("SET TRANSACTION READ ONLY")
-            bases, files = _reviewed_bases(connection, platform, reviews)
+            bases, files, markets = _reviewed_bases(connection, platform, reviews)
     finally:
         engine.dispose()
+    if platform == "playstation":
+        reviews = {key: project for key, project in reviews.items() if project.get("market", "NA") in markets}
     root.mkdir(parents=True, exist_ok=True)
     records, failures = [], {}
     for project, review in reviews.items():

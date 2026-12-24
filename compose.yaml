@@ -85,17 +85,17 @@ services:
       - &tosec
         type: volume
         source: tosec
-        target: /mnt/synology/roms/TOSEC
+        target: /mnt/synology/isos/TOSEC
         read_only: true
         volume: {nocopy: true}
       - &tosec-iso
         <<: *tosec
         source: tosec-iso
-        target: /mnt/synology/roms/TOSEC-ISO
+        target: /mnt/synology/isos/TOSEC-ISO
       - &tosec-pix
         <<: *tosec
         source: tosec-pix
-        target: /mnt/synology/roms/TOSEC-PIX
+        target: /mnt/synology/isos/TOSEC-PIX
       - /mnt/synology/backup/games/Undub:/mnt/synology/backup/games/Undub:ro
 
   cloudflared:

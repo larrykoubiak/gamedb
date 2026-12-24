@@ -1,4 +1,4 @@
-"""Publish the US PlayStation retail catalog and its verified Redump sets."""
+"""Publish the reviewed US checklist and optional international Redump releases."""
 
 from collections import defaultdict
 import json
@@ -7,15 +7,17 @@ from gamedb.config import PROJECT_ROOT
 from gamedb.vgm.inventory import BROWSER_AUDIO
 
 from . import retail
-from .disc_catalog import redump_archives
+from .disc_catalog import DISC_SYSTEMS, redump_archives
+from .playstation_dat import REGIONS, load_plan
 from .playstation_media import add_manuals, apply_reviewed_artwork, manual_inventory
 from .playstation_source import retail_list
+from .playstation_world import add_world
 from .references import read_index
 from .retail_media import add_descriptions_and_art
 from .soundtracks import add_soundtracks
 
 
-SYSTEM = ("Sony", "PlayStation")
+SYSTEM = DISC_SYSTEMS["playstation"]
 MARKETS = {"NA": {"US"}}
 THUMBNAILS = {"playstation": ("Sony - PlayStation", "ccee75c7744d81676b6725307aca27ef6be6231a")}
 SOURCE_DIRECTORY = PROJECT_ROOT / "data/media/cache/playstation-retail"
@@ -86,7 +88,10 @@ def add_pressings(catalog, archives, reviews):
             claimed.add(archive["signature"])
 
 
-def seed_playstation(report=None, *, publish_catalog=False, sources=None):
+def seed_playstation(report=None, *, publish_catalog=False, sources=None, world=None):
+    plan = load_plan(world) if world else None
+    markets = {**MARKETS, **REGIONS} if plan else MARKETS
+    audit = None
     reference = json.loads(REFERENCE.read_text(encoding="utf-8"))
     reviews = reference.get("games", {})
     directory = sources or SOURCE_DIRECTORY
@@ -107,7 +112,13 @@ def seed_playstation(report=None, *, publish_catalog=False, sources=None):
         apply_reviewed_artwork(catalog, reviews)
         add_pressings(catalog, archives, reviews)
         add_manuals(catalog, manuals, reviews)
-        catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog, MARKETS)
+        if plan:
+            audit = add_world(connection, catalog, plan, thumbs, THUMBNAILS, reference)
+            if publish_catalog and not audit["linkedDiscs"]:
+                raise ValueError("No complete international pressings matched the export. Run without --publish for an audit.")
+            retail.summarize_matches(catalog, len(archives) + audit["eligibleArchives"], markets)
+            catalog["summary"]["world"] = {k: len(v) if isinstance(v, (list, dict)) else v for k, v in audit.items()}
+        catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog, markets)
         catalog["summary"]["soundtracks"] = add_soundtracks(
             connection, catalog, platform=SYSTEM, secondary_platform=None,
             formats=sorted(SOUNDTRACK_FORMATS),
@@ -117,5 +128,7 @@ def seed_playstation(report=None, *, publish_catalog=False, sources=None):
         if publish_catalog:
             retail.publish(connection, catalog, "playstation")
     if report is not None:
+        if audit:
+            catalog["worldAudit"] = audit
         retail.write_report(report, catalog)
     return {"revision": catalog["source"]["revision"], "published": publish_catalog, **catalog["summary"]}
