@@ -10,7 +10,7 @@ from libarchive import file_writer
 from gamedb.vgm.archives import open_vgm_location
 from gamedb.vgm.fetch_joshw import link_playstation_packages, packages
 from gamedb.vgm.importer import resolve
-from gamedb.vgm.inventory import Soundtrack, scan
+from gamedb.vgm.inventory import SUFFIXES, Soundtrack, scan
 from gamedb.vgm.joshw import DEFAULT_SYSTEMS, PSF_COLLECTION, prefer_playstation_sources, soundtrack_name
 from gamedb.vgm.matching import TitleIndex
 from gamedb.vgm.tags import add_track_tags
@@ -146,9 +146,13 @@ class JoshWTests(unittest.TestCase):
             with file_writer(str(source), "7zip") as archive:
                 for path, data in recordings.items():
                     archive.add_file_from_memory(path, len(data), data)
+            streams = source.with_name("Streamed Game (2008-05)(Studio)[NDS].7z")
+            with file_writer(str(streams), "7zip") as archive:
+                archive.add_file_from_memory("Opening.BIN", 6, b"stream")
 
             (root / "Unrelated.nsf").write_bytes(b"NESM\x1a")
-            album, = scan(root, subdirectory=Path("JoshW/2sf"))
+            with patch("gamedb.vgm.inventory._music_suffixes", return_value=SUFFIXES | {".bin"}):
+                album, streamed_album = scan(root, subdirectory=Path("JoshW/2sf"))
             add_track_tags(root, album.assets, {"mini2sf"})
             self.assertEqual(album.system, ("Nintendo", "Nintendo DS"))
             self.assertEqual((album.title, album.aliases), ("Actual Game", ("Regional Title",)))
@@ -157,3 +161,7 @@ class JoshWTests(unittest.TestCase):
             library, = [asset for asset in album.assets if asset["kind"] == "support"]
             with open_vgm_location(root, library) as stream:
                 self.assertEqual(stream.read(), b"library")
+            self.assertEqual(
+                [asset["name"] for asset in streamed_album.assets if asset["kind"] == "track"],
+                ["Opening.BIN"],
+            )

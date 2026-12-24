@@ -348,6 +348,11 @@ def scan(root: Path, *, subdirectory: Path | None = None, source_paths: set[str]
         tracks_for_set(root, soundtrack)
         assets = soundtrack.assets
         if soundtrack.collection == JOSHW_COLLECTION:
+            # Sequenced DS rips can include unrelated BIN data alongside their tracks.
+            if soundtrack.source_name.startswith("2sf/") and any(
+                asset["format"] in {"2sf", "mini2sf", "ncsf", "minincsf"} for asset in assets
+            ):
+                assets[:] = [asset for asset in assets if asset["format"] != "bin"]
             package = next((asset for asset in assets if asset["kind"] == "archive"), assets[0])
             soundtrack.source_evidence = {"joshwPath": package["source_path"].partition("/")[2]}
             if soundtrack.system == PS2 and (review := ps2_playback_reviews().get(soundtrack.source_name)):
