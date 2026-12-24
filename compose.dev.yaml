@@ -13,6 +13,7 @@ services:
       GAMEDB_PREVIEW_CACHE: /data/media/previews
       GAMEDB_CHD_CACHE: /data/media/chd
       GAMEDB_ROM_ROOT: /mnt/synology
+      GAMEDB_EXO_ROOT: /mnt/synology/roms/eXo
       GAMEDB_MANUAL_ROOT: /mnt/manuals
       GAMEDB_TRANSLATION_ROOT: /app/data/media/translations
     ports:
@@ -39,7 +40,6 @@ services:
         <<: *tosec
         source: /mnt/synology/isos/TOSEC-PIX
         target: /mnt/synology/isos/TOSEC-PIX
-      - /mnt/synology/backup/games/Undub:/mnt/synology/backup/games/Undub:ro
 
   deriver:
     build:
@@ -49,7 +49,11 @@ services:
     entrypoint: ["python", "-m", "gamedb.derive"]
     command: ["--plan"]
     volumes:
-      - /mnt/synology/backup/games/Undub:/mnt/synology/backup/games/Undub:ro
+      - type: bind
+        source: /mnt/synology/roms/Undub
+        target: /mnt/synology/roms/Undub
+        read_only: true
+        bind: {create_host_path: false}
     profiles: [tools]
 
   catalog-builder:
@@ -58,6 +62,7 @@ services:
       target: catalog-builder
     env_file: .env
     environment:
+      GAMEDB_EXO_ROOT: /mnt/synology/roms/eXo
       GAMEDB_TRANSLATION_ROOT: /app/data/media/translations
     entrypoint: ["python", "-m", "gamedb.catalog"]
     command: ["rebuild", "--plan"]

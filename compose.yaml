@@ -60,6 +60,7 @@ services:
       <<: *database-environment
       GAMEDB_PREVIEW_CACHE: /data/media/previews
       GAMEDB_CHD_CACHE: /data/media/chd
+      GAMEDB_EXO_ROOT: /mnt/synology/roms/eXo
       GAMEDB_MANUAL_ROOT: /mnt/manuals
       GAMEDB_TRANSLATION_ROOT: /app/data/media/translations
     depends_on:
@@ -74,7 +75,6 @@ services:
           - web
     volumes:
       - ./data/media/launchbox:/data/media/launchbox
-      - /mnt/exo:/mnt/exo:ro
       - ./data/media/previews:/data/media/previews
       - ./data/media/chd:/data/media/chd
       - "${GAMEDB_TRANSLATION_HOST_ROOT:-./data/media/translations}:/app/data/media/translations:ro"
@@ -96,7 +96,6 @@ services:
         <<: *tosec
         source: tosec-pix
         target: /mnt/synology/isos/TOSEC-PIX
-      - /mnt/synology/backup/games/Undub:/mnt/synology/backup/games/Undub:ro
 
   cloudflared:
     image: cloudflare/cloudflared:latest
@@ -119,7 +118,11 @@ services:
         condition: service_healthy
     volumes:
       - ./data/libretro-database:/data/libretro-database:ro
-      - /mnt/synology/backup/games/Undub:/mnt/synology/backup/games/Undub:ro
+      - type: bind
+        source: /mnt/synology/roms/Undub
+        target: /mnt/synology/roms/Undub
+        read_only: true
+        bind: {create_host_path: false}
     profiles: [tools]
 
   catalog-builder:
@@ -130,6 +133,7 @@ services:
     env_file: .env
     environment:
       <<: *database-environment
+      GAMEDB_EXO_ROOT: /mnt/synology/roms/eXo
       GAMEDB_TRANSLATION_ROOT: /app/data/media/translations
     depends_on:
       db:
@@ -142,6 +146,5 @@ services:
       - *tosec
       - *tosec-iso
       - *tosec-pix
-      - /mnt/exo:/mnt/exo:ro
       - "${GAMEDB_VGM_HOST_ROOT:-/mnt/synology/music/VGM/By Format}:/mnt/vgm:ro"
     profiles: [tools]

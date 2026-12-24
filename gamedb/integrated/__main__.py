@@ -13,7 +13,7 @@ from .importer import IntegratedImporter
 
 
 DEFAULT_ROOT = Path(os.environ.get(
-    "GAMEDB_INTEGRATED_ROOT", "/mnt/synology/backup/games/Undub"
+    "GAMEDB_INTEGRATED_ROOT", "/mnt/synology/roms/Undub"
 ))
 DEFAULT_MANIFEST = Path(__file__).resolve().parents[2] / "reference" / "integrated_releases.csv"
 

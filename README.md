@@ -753,10 +753,16 @@ without adding rows to `staging.rv_files`. The maintained manifest supplies the
 catalog title and system while every ZIP member is CRC-checked and SHA-1 hashed:
 
 ```sh
-python -m gamedb import-integrated /mnt/synology/backup/games/Undub
+python -m gamedb import-integrated /mnt/synology/roms/Undub
 python -m gamedb derive --rebuild
 python -m gamedb rebuild
 ```
+
+Undub lives on the 918 under `/volume2/roms/Undub`. Explorer reads it through
+the existing read-only ROM mount. The deriver mounts only the Undub directory
+from that share. Keep the logical prefix `Integrated/Undub` in
+[`reference/path_mappings.csv`](reference/path_mappings.csv) when moving the
+library. The importer accepts `GAMEDB_INTEGRATED_ROOT` to override its default.
 
 The Undub collection is described by
 [`reference/integrated_releases.csv`](reference/integrated_releases.csv). All
@@ -765,10 +771,13 @@ filename describes a narrower audio, video, or edit fix.
 
 ## eXo staging
 
-On `larry-tower`, inventory the read-only eXo library with the deriver image.
+The full eXo library lives in `/volume2/roms/eXo` on the 918. The top level
+contains `Data`, `Images`, `Manuals` and the nested `eXo` package directory.
+For a one-off inventory, give the deriver read-only access to that library.
 
 ```sh
-docker compose run --rm --no-deps -v /mnt/exo:/mnt/exo:ro deriver \
+docker compose run --rm --no-deps \
+  -v /mnt/synology/roms/eXo:/mnt/exo:ro deriver \
   python -m gamedb import-exo /mnt/exo --dry-run
 ```
 
@@ -795,8 +804,13 @@ ambiguous associations and missing source references are recorded in
 
 ## Browsing eXo
 
+The catalog builder and Explorer read `/mnt/synology/roms/eXo` through the
+existing read-only ROM mount. Both Compose files set `GAMEDB_EXO_ROOT` to
+that path. Existing snapshots use relative file paths, so moving the library
+doesn't require reimporting it. Preserve file modification times to nanosecond
+precision when copying. Explorer checks them along with each loose file's size.
+
 After staging a new snapshot, publish its editions and attachments on `larry-tower`.
-The catalog builder and Explorer both read the library at `/mnt/exo`.
 
 ```sh
 docker compose run --rm --no-deps catalog-builder python -m gamedb.catalog rebuild --layers exo
