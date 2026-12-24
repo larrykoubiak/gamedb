@@ -5,8 +5,7 @@ import shutil
 import zipfile
 from pathlib import Path
 
-from .resolver import safe_path
-
+from .resolver import review_zn_firmware, safe_path
 
 # MAME 0.285 marks these two drivers as lacking LAN emulation while retaining
 # single-cabinet support. FBNeo marks their cabinet link MCU optional.
@@ -23,9 +22,15 @@ def partition_link_firmware(source_key, shortname, missing):
     name = LINK_FIRMWARE.get((source_key, shortname))
     required, optional = [], []
     for item in missing:
-        if (name and item.get("name") == name and item.get("owner") == shortname
-                and item.get("kind") == "rom" and item.get("reason") == "undumped"
-                and item.get("status") == "nodump" and str(item.get("size")) == "4096"):
+        if (
+            name
+            and item.get("name") == name
+            and item.get("owner") == shortname
+            and item.get("kind") == "rom"
+            and item.get("reason") == "undumped"
+            and item.get("status") == "nodump"
+            and str(item.get("size")) == "4096"
+        ):
             optional.append({**item, "feature": "Linked cabinet play"})
         else:
             required.append(item)
@@ -44,8 +49,11 @@ def resolve_path(root, value):
 
 def prepare_manifest(manifest, root):
     """Return a public plan plus private locators; never expose host paths."""
-    plan = manifest["plan"]
-    missing, optional = partition_link_firmware(manifest.get("sourceKey"), plan["shortname"], plan["missing"])
+    # Older snapshots may still list the ZN MCU as a blocking requirement.
+    plan = review_zn_firmware(manifest.get("sourceKey"), manifest["plan"])
+    missing, optional = partition_link_firmware(
+        manifest.get("sourceKey"), plan["shortname"], plan["missing"]
+    )
     result = {k: v for k, v in manifest.items() if k != "plan"}
     result.update(
         shortname=plan["shortname"],
@@ -59,8 +67,8 @@ def prepare_manifest(manifest, root):
         preferredCore=plan.get("preferredCore", "mame_libretro.so"),
         compatibleEmulators=plan.get("compatibleEmulators", []),
     )
-    if optional:
-        result["omittedOptional"] = optional
+    if optional or plan.get("omittedOptional"):
+        result["omittedOptional"] = [*plan.get("omittedOptional", []), *optional]
     for source in plan["assets"]:
         install_root = source.get("installRoot", "roms")
         if install_root not in ("roms", "system"):

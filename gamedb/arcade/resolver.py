@@ -30,10 +30,49 @@ def chain(machines, name, relationship="romof"):
     return result
 
 
+def review_zn_firmware(source_key, plan):
+    """Keep the original DAT requirements and signature, including the ZN MCU."""
+    # MAME models this MCU in zn_state. Taito G-Net uses the same base board.
+    # Only the undumped MCU is optional, never the board's BIOS or security ROMs.
+    if source_key != "MAME:0.285" or plan.get("sourceDriver") not in (
+        "sony/zn.cpp",
+        "sony/taitogn.cpp",
+    ):
+        return plan
+    required = []
+    omitted = []
+    for item in plan["missing"]:
+        if (
+            item.get("kind") == "rom"
+            and item.get("owner") == plan["shortname"]
+            and item.get("name") == "78081g503.ic655"
+            and item.get("region") == "upd78081"
+            and str(item.get("size")) == "8192"
+            and item.get("status") == "nodump"
+            and item.get("reason") == "undumped"
+            and not item.get("sha1")
+            and not item.get("crc")
+        ):
+            omitted.append(
+                {**item, "feature": "Sony ZN microcontroller emulated by MAME"}
+            )
+        else:
+            required.append(item)
+    if not omitted:
+        return plan
+    return {
+        **plan,
+        "missing": required,
+        "omittedOptional": [*plan.get("omittedOptional", []), *omitted],
+        "complete": not required,
+    }
+
+
 class Resolver:
-    def __init__(self, machines, files, emulator="MAME"):
+    def __init__(self, machines, files, emulator="MAME", *, source_key=None):
         self.machines = machines
         self.emulator = emulator
+        self.source_key = source_key
         self.inventory = defaultdict(list)
         for file in files:
             self.inventory[(file["kind"], file["set_name"])].append(file)
@@ -194,7 +233,7 @@ class Resolver:
             facts.append({"key": "dump_modification", "value": "hacked"})
         if definition.get("year", "").isdigit():
             facts.append({"key": "release_date", "value": definition["year"]})
-        return {
+        plan = {
             "facts": facts,
             "sourceDriver": definition.get("sourcefile"),
             "assets": sorted(assets.values(), key=lambda a: a["installPath"]),
@@ -208,6 +247,7 @@ class Resolver:
                 "status", "unknown"
             ),
         }
+        return review_zn_firmware(self.source_key, plan)
 
 
 def install_signature(source_key, name, requirements):

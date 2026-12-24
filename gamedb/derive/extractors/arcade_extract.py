@@ -79,7 +79,9 @@ class ArcadeExtractor:
                     "Resolve MAME package paths before arcade interpretation"
                 )
             emulator = src["source_key"].split(":")[0]
-            resolver = Resolver(definitions, files, emulator)
+            resolver = Resolver(
+                definitions, files, emulator, source_key=src["source_key"]
+            )
             sample_definitions, sample_inventory, sample_digest = load_samples(
                 connection, src["source_key"]
             )

@@ -91,7 +91,10 @@ def annotate_sources(sources):
                 if target is not source:
                     # A different shortname requires a different launch package.
                     resolved = Resolver(
-                        target["definitions"], bundled, target["emulator"]
+                        target["definitions"],
+                        bundled,
+                        target["emulator"],
+                        source_key=target["key"],
                     ).resolve(name)
                     if (
                         not resolved["complete"]

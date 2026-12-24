@@ -1480,6 +1480,14 @@ It checks the matching game ROM and BIOS requirements, then serves the
 existing MAME ZIPs and CHD with a package-local Flycast BIOS. The manifest
 identifies the original catalogue release and supplies its Flycast bundle URL.
 
+For MAME 0.285, the [Sony ZN](https://github.com/mamedev/mame/blob/mame0285/src/mame/sony/zn.cpp)
+and [Taito G-Net](https://github.com/mamedev/mame/blob/mame0285/src/mame/sony/taitogn.cpp)
+drivers emulate the ZN microcontroller. GameDB records its undumped 8 KiB
+`78081g503.ic655` firmware in `omittedOptional`. The DAT requirement stays in
+the machine signature. A missing BIOS, a changed ROM or another undumped
+required chip still blocks the bundle. This exception is specific to these
+two drivers and the reviewed MAME version.
+
 Completeness is separate from MAME's reported emulation status. Missing ROMs,
 undumped required chips, samples, missing host files or changed ZIP member
 size/CRC produce an incomplete manifest and block bundle downloads with HTTP
