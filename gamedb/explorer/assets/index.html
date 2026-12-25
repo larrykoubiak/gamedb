@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Browse GameDB’s home console and handheld catalogs by manufacturer and generation.">
+  <meta name="description" content="Browse GameDB’s home consoles, handhelds, and computers by manufacturer and era.">
   <title>GameDB</title>
   <link rel="stylesheet" href="/styles.css?v=21">
-  <link rel="stylesheet" href="/home.css?v=13">
-  <script src="/home.js?v=5" defer></script>
+  <link rel="stylesheet" href="/home.css?v=20">
+  <script src="/home.js?v=7" defer></script>
 </head>
 <body class="catalog-home">
   <header class="home-bar">
@@ -15,6 +15,7 @@
       <a class="home-brand" href="/" aria-current="page"><span class="home-mark" aria-hidden="true"></span>GameDB</a>
       <div class="home-navigation">
         <a class="home-jump" href="#handhelds">Handhelds</a>
+        <a class="home-jump" href="#computers">Computers</a>
         <a class="home-archive" href="/archive">V1 archive <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
@@ -614,6 +615,255 @@
                 <a class="catalog-card" data-era="7th" href="/catalog/gameking3" data-catalog="gameking3"
                     data-archive="/archive?system=801572394cf1c723b7f31b924a5314d6" title="TimeTop GameKing 3">
                   <span class="catalog-card-art"><img src="/system-icons/retail-logo-gameking3.png?v=2" width="1075" height="176" alt="TimeTop GameKing 3"></span>
+                </a>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="catalog-section computer-section" aria-labelledby="computers">
+      <header class="catalog-heading">
+        <h2 id="computers">Computers</h2>
+        <span class="catalog-count" hidden></span>
+      </header>
+      <table class="system-matrix computer-matrix" role="table" aria-label="Computers by manufacturer and era">
+        <colgroup>
+          <col class="maker-column">
+          <col>
+          <col>
+          <col>
+        </colgroup>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Manufacturer</th>
+            <th scope="col" role="columnheader" data-era="1970s"><span>1970s</span></th>
+            <th scope="col" role="columnheader" data-era="1980s-8-bit"><span>1980s 8-bit</span></th>
+            <th scope="col" role="columnheader" data-era="16-32-bit-computers"><span>16/32-bit computers</span></th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <th scope="row" role="rowheader">Acorn</th>
+            <td role="cell" data-era="1970s"></td>
+            <td role="cell" data-era="1980s-8-bit">
+              <div class="catalog-stack">
+                <a class="catalog-card" data-era="1980s-8-bit" data-catalog="bbc" href="/archive?system=09fc406daa5a9ae07010aa796237edb3">
+                  <span class="catalog-card-art catalog-card-art-label">
+                    BBC Micro
+                    <img src="/system-icons/computer-logo-bbc-micro.png?v=2" width="122" height="149" alt="">
+                  </span>
+                </a>
+                <a class="catalog-card" data-era="1980s-8-bit" data-catalog="electron" href="/archive?system=168ba33d2e0a09cf903cab37dcec035e">
+                  <span class="catalog-card-art"><img src="/system-icons/computer-logo-acorn-electron.png" width="550" height="109" alt="Acorn Electron"></span>
+                </a>
+              </div>
+            </td>
+            <td role="cell" data-era="16-32-bit-computers">
+              <a class="catalog-card" data-era="16-32-bit-computers" data-catalog="archimedes" href="/archive?system=35fd8af29925bfc3da3da81d619053e3">
+                <span class="catalog-card-art"><img src="/system-icons/computer-logo-acorn-archimedes.png" width="550" height="117" alt="Acorn Archimedes"></span>
+              </a>
+            </td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">Apple</th>
+            <td role="cell" data-era="1970s">
+              <a class="catalog-card" data-era="1970s" data-catalog="apple2" href="/archive?system=86e2dee9879b9908d455b4e8f49cb3d4">
+                <span class="catalog-card-art"><img src="/system-icons/computer-logo-apple-ii.png" width="550" height="162" alt="Apple II"></span>
+              </a>
+            </td>
+            <td role="cell" data-era="1980s-8-bit"></td>
+            <td role="cell" data-era="16-32-bit-computers">
+              <div class="catalog-stack">
+                <a class="catalog-card" data-era="16-32-bit-computers" data-catalog="mac" href="/archive?system=b34bf69cc56936a6aa2de5ab69403fcc">
+                  <span class="catalog-card-art"><img src="/system-icons/computer-logo-macintosh.png" width="550" height="116" alt="Macintosh"></span>
+                </a>
+                <a class="catalog-card" data-era="16-32-bit-computers" data-catalog="apple2gs" href="/archive?system=56f64012171fcc7e8e190b59808326a6">
+                  <span class="catalog-card-art"><img src="/system-icons/computer-logo-apple-iigs.png" width="550" height="153" alt="Apple IIGS"></span>
+                </a>
+              </div>
+            </td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">Atari</th>
+            <td role="cell" data-era="1970s">
+              <a class="catalog-card" data-era="1970s" data-catalog="atari8" href="/archive?system=aecc294027daabf755d3d8c3465b3cca">
+                <span class="catalog-card-art"><img src="/system-icons/computer-logo-atari-8-bit.png" width="550" height="77" alt="Atari 8-bit"></span>
+              </a>
+            </td>
+            <td role="cell" data-era="1980s-8-bit"></td>
+            <td role="cell" data-era="16-32-bit-computers">
+              <a class="catalog-card" data-era="16-32-bit-computers" data-catalog="atarist" href="/archive?system=7536daa3cd279e9ad0ac6e874b025d1d">
+                <span class="catalog-card-art"><img src="/system-icons/computer-logo-atari-st.png" width="550" height="91" alt="Atari ST"></span>
+              </a>
+            </td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">Commodore</th>
+            <td role="cell" data-era="1970s">
+              <a class="catalog-card" data-era="1970s" data-catalog="pet" href="/archive?system=04c6bf93cea1764c94522ae6750e2a7c">
+                <span class="catalog-card-art"><img src="/system-icons/computer-logo-commodore-pet.png" width="550" height="180" alt="Commodore PET"></span>
+              </a>
+            </td>
+            <td role="cell" data-era="1980s-8-bit">
+              <div class="catalog-stack">
+                <a class="catalog-card" data-era="1980s-8-bit" data-catalog="vic20" href="/archive?system=9625b5a0430046ec23c698be1ff53366">
+                  <span class="catalog-card-art"><img src="/system-icons/computer-logo-vic-20.png" width="550" height="169" alt="Commodore VIC-20"></span>
+                </a>
+                <a class="catalog-card" data-era="1980s-8-bit" data-catalog="c64" href="/archive?system=32d19d029dc7c916bdb964285364caaf">
+                  <span class="catalog-card-art"><img src="/system-icons/computer-logo-commodore-64.png?v=2" width="196" height="56" alt="Commodore 64"></span>
+                </a>
+                <a class="catalog-card" data-era="1980s-8-bit" data-catalog="plus4" href="/archive?system=515b70faf542c94df13ca64bfa6e64c4" title="Commodore 264 series (C16, C116 and Plus/4)">
+                  <span class="catalog-card-art"><img src="/system-icons/computer-logo-commodore-264.png?v=2" width="254" height="60" alt="Commodore 264 series (C16, C116 and Plus/4)"></span>
+                </a>
+              </div>
+            </td>
+            <td role="cell" data-era="16-32-bit-computers">
+              <a class="catalog-card" data-era="16-32-bit-computers" data-catalog="amiga" href="/archive?system=0ec24f3a4d72d432c66c1cd786d81a77">
+                <span class="catalog-card-art catalog-card-art-dark"><img src="/system-icons/computer-logo-amiga.png" width="550" height="126" alt="Amiga"></span>
+              </a>
+            </td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">Fujitsu</th>
+            <td role="cell" data-era="1970s"></td>
+            <td role="cell" data-era="1980s-8-bit">
+              <a class="catalog-card" data-era="1980s-8-bit" data-catalog="fm7" href="/archive?system=927a60fc7a018b25fd244a3d7e81692c">
+                <span class="catalog-card-art"><img src="/system-icons/computer-logo-fujitsu-fm-7.png" width="550" height="262" alt="Fujitsu FM-7"></span>
+              </a>
+            </td>
+            <td role="cell" data-era="16-32-bit-computers">
+              <a class="catalog-card" data-era="16-32-bit-computers" data-catalog="fmtowns" href="/archive?system=5250687a252fcc828f83caec1a3ac5f4">
+                <span class="catalog-card-art"><img src="/system-icons/computer-logo-fm-towns.png" width="550" height="180" alt="Fujitsu FM Towns"></span>
+              </a>
+            </td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">NEC</th>
+            <td role="cell" data-era="1970s">
+              <a class="catalog-card" data-era="1970s" data-catalog="pc8001" href="/archive?system=64bd90339c673022a7c2346a4a6cdbd5">
+                <span class="catalog-card-art"><img src="/system-icons/computer-logo-nec-pc-8001.png" width="418" height="62" alt="NEC PC-8001"></span>
+              </a>
+            </td>
+            <td role="cell" data-era="1980s-8-bit">
+              <div class="catalog-stack">
+                <a class="catalog-card" data-era="1980s-8-bit" data-catalog="pc6001" href="/archive?system=ce36e2a0f420fef0bbe7de5dcef1fa17">
+                  <span class="catalog-card-art"><img src="/system-icons/computer-logo-nec-pc-6001.png" width="445" height="72" alt="NEC PC-6001"></span>
+                </a>
+                <a class="catalog-card" data-era="1980s-8-bit" data-catalog="pc88" href="/archive?system=3094bdb680108713e2f6c84faa071c66" title="NEC PC-8801">
+                  <span class="catalog-card-art"><img src="/system-icons/computer-logo-nec-pc-88.png" width="550" height="152" alt="NEC PC-88"></span>
+                </a>
+              </div>
+            </td>
+            <td role="cell" data-era="16-32-bit-computers">
+              <details class="catalog-card catalog-family" data-era="16-32-bit-computers" data-catalog="pc98">
+                <summary class="catalog-card-art"><img src="/system-icons/computer-logo-nec-pc-98.png" width="550" height="138" alt="NEC PC-98"></summary>
+                <div class="catalog-family-options">
+                  <a href="/archive?system=48bc0d9055ce3a635f34c59f65294e5f">PC-9801</a>
+                  <a href="/archive?system=e0592bfa9a1697f14011fc7af33bf5ab">PC-9821</a>
+                </div>
+              </details>
+            </td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">Sharp</th>
+            <td role="cell" data-era="1970s"></td>
+            <td role="cell" data-era="1980s-8-bit">
+              <a class="catalog-card" data-era="1980s-8-bit" data-catalog="x1" href="/archive?system=1ecf9aa9a0bc4a66659c4967ff962578">
+                <span class="catalog-card-art"><img src="/system-icons/computer-logo-sharp-x1.png" width="550" height="250" alt="Sharp X1"></span>
+              </a>
+            </td>
+            <td role="cell" data-era="16-32-bit-computers">
+              <a class="catalog-card" data-era="16-32-bit-computers" data-catalog="x68000" href="/archive?system=9a6eeb505517f4947ddcce28098962f6">
+                <span class="catalog-card-art"><img src="/system-icons/computer-logo-sharp-x68000.png" width="550" height="153" alt="Sharp X68000"></span>
+              </a>
+            </td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">Sinclair</th>
+            <td role="cell" data-era="1970s"></td>
+            <td role="cell" data-era="1980s-8-bit">
+              <div class="catalog-stack">
+                <details class="catalog-card catalog-family" data-era="1980s-8-bit" data-catalog="zx81">
+                  <summary class="catalog-card-art catalog-card-art-pair" aria-label="Sinclair ZX80 and ZX81">
+                    <img src="/system-icons/computer-logo-sinclair-zx80.png" width="550" height="201" alt="Sinclair ZX80">
+                    <img src="/system-icons/computer-logo-sinclair-zx81.png" width="550" height="82" alt="Sinclair ZX81">
+                  </summary>
+                  <div class="catalog-family-options">
+                    <a href="/archive?system=275103e6778e9835abb80028288521ab">ZX80</a>
+                    <a href="/archive?system=bee2eb0c5850191b6267d359787661d9">ZX81</a>
+                  </div>
+                </details>
+                <a class="catalog-card" data-era="1980s-8-bit" data-catalog="spectrum" href="/archive?system=ca4f0438223c7a5c56f5e8261edbe93f">
+                  <span class="catalog-card-art"><img src="/system-icons/computer-logo-zx-spectrum.png" width="550" height="86" alt="ZX Spectrum"></span>
+                </a>
+              </div>
+            </td>
+            <td role="cell" data-era="16-32-bit-computers">
+              <a class="catalog-card" data-era="16-32-bit-computers" data-catalog="ql" href="/archive?system=026090a59e6baabef47d3075228c6429">
+                <span class="catalog-card-art"><img src="/system-icons/computer-logo-sinclair-ql.png" width="409" height="295" alt="Sinclair QL"></span>
+              </a>
+            </td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">Tandy Radio Shack</th>
+            <td role="cell" data-era="1970s">
+              <a class="catalog-card" data-era="1970s" data-catalog="trs80" href="/archive?system=035363715786083a3d2aeee841df4f4e" title="TRS-80 Model I">
+                <span class="catalog-card-art"><img src="/system-icons/computer-logo-trs-80-model-i.png?v=2" width="170" height="20" alt="TRS-80 Model I"></span>
+              </a>
+            </td>
+            <td role="cell" data-era="1980s-8-bit">
+              <a class="catalog-card" data-era="1980s-8-bit" data-catalog="coco" href="/archive?system=23d6f00fd939af7b1aab67dea0d6ce1e">
+                <span class="catalog-card-art"><img src="/system-icons/computer-logo-trs-80-color-computer.png" width="550" height="113" alt="TRS-80 Color Computer"></span>
+              </a>
+            </td>
+            <td role="cell" data-era="16-32-bit-computers"></td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">Others</th>
+            <td role="cell" data-era="1970s"></td>
+            <td role="cell" data-era="1980s-8-bit">
+              <div class="catalog-stack">
+                <a class="catalog-card" data-era="1980s-8-bit" data-catalog="cpc" href="/archive?system=4a4529b40a247f01ad69cb686189f87a" title="Amstrad CPC (464, 664, 6128 and Plus models)">
+                  <span class="catalog-card-art"><img src="/system-icons/computer-logo-amstrad-cpc.png" width="550" height="213" alt="Amstrad CPC"></span>
+                </a>
+                <details class="catalog-card catalog-family" data-era="1980s-8-bit" data-catalog="msx">
+                  <summary class="catalog-card-art" title="MSX (ASCII and Microsoft)"><img src="/system-icons/computer-logo-msx.png" width="550" height="228" alt="MSX"></summary>
+                  <div class="catalog-family-options">
+                    <a href="/archive?system=7c094c04b72077b307ad97e50caf3782">MSX</a>
+                    <a href="/archive?system=7793d4773a67bce9566282adba759799">MSX2</a>
+                    <a href="/archive?system=acf939e8a63af7f47472e85033cc3447">MSX2+</a>
+                    <a href="/archive?system=8b100de2104482893b061d142df2825e">MSX turbo R</a>
+                  </div>
+                </details>
+                <a class="catalog-card" data-era="1980s-8-bit" data-catalog="oric" href="/archive?system=18e3730a0aab7c7258c5e31ef3a18d81" title="Tangerine Oric-1 and Oric Atmos">
+                  <span class="catalog-card-art"><img src="/system-icons/computer-logo-oric.png" width="550" height="247" alt="Tangerine Oric-1 and Oric Atmos"></span>
+                </a>
+                <a class="catalog-card" data-era="1980s-8-bit" data-catalog="to7" href="/archive?system=e7d598ff2bbc42e40048cf3ce6eed515" title="Thomson TO7">
+                  <span class="catalog-card-art"><img src="/system-icons/computer-logo-thomson-to7.png" width="550" height="145" alt="Thomson TO7"></span>
+                </a>
+                <a class="catalog-card" data-era="1980s-8-bit" data-catalog="mo5" href="/archive?system=8df70b3c7354a5cc61115253b0fc2455" title="Thomson MO5">
+                  <span class="catalog-card-art catalog-card-art-dark"><img src="/system-icons/computer-logo-thomson-mo5.png" width="550" height="143" alt="Thomson MO5"></span>
+                </a>
+              </div>
+            </td>
+            <td role="cell" data-era="16-32-bit-computers">
+              <div class="catalog-stack">
+                <details class="catalog-card catalog-family" data-era="16-32-bit-computers">
+                  <summary class="catalog-card-art catalog-card-art-label" aria-label="IBM PC" title="IBM PC and compatibles">
+                    <img src="/system-icons/computer-logo-ibm-pc.png?v=2" width="488" height="197" alt="">
+                    PC
+                  </summary>
+                  <div class="catalog-family-options">
+                    <a data-catalog="ibmpc" href="/archive?system=644bc48c4e455d7379b4f5f44e02e18a">IBM PC and compatibles</a>
+                    <a data-catalog="pcjr" href="/archive?system=5d2fc5911d4aee3b54a349f1841b8916">IBM PCjr</a>
+                    <a data-catalog="exodos" href="/archive?system=397dfc6c575423f52f701e9c7d4b190c">eXo MS-DOS</a>
+                    <a data-catalog="exowin9x" href="/archive?system=1af52c10328e787e1ce584c7d085af09">eXo Windows 9x</a>
+                    <a data-catalog="exoscummvm" href="/archive?system=cebd3e9ce2ff2cccd6d413f745a1c698">eXo ScummVM</a>
+                  </div>
+                </details>
+                <a class="catalog-card" data-era="16-32-bit-computers" data-catalog="ti99" href="/archive?system=fef42516eef44a4d4c5e32619b1b3da2">
+                  <span class="catalog-card-art"><img src="/system-icons/computer-logo-ti-99-4a.png" width="550" height="133" alt="Texas Instruments TI-99/4A"></span>
                 </a>
               </div>
             </td>

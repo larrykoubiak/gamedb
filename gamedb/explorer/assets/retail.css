@@ -213,7 +213,8 @@
   padding: .35rem;
   object-fit: contain;
 }
-.snes-game-cover:empty::before {
+.snes-game-cover:empty::before,
+.snes-game-cover:has(> .computer-music-badge:only-child)::before {
   content: "";
   width: min(40%, 4.5rem);
   aspect-ratio: 1;
@@ -623,3 +624,97 @@
   .snes-release-table th, .snes-release-table td { padding-block: .5rem; }
   #snes-detail:not([hidden]) + .snes-source { margin-top: 1rem; padding-top: .55rem; }
 }
+
+.computer-catalog .snes-platform-logo[data-platform="zx81"] {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.computer-catalog .snes-platform-logo[data-platform="zx81"] img {
+  min-width: 0;
+  max-width: 45%;
+}
+.computer-catalog .snes-platform-logo:is([data-platform="amiga"], [data-platform="mo5"]) { background: #221f25; }
+.computer-catalog .snes-browse-controls { max-width: 70rem; flex-basis: 55rem; }
+.computer-catalog .snes-hardware { flex-basis: 9rem; }
+.computer-catalog .snes-search { flex-basis: 15rem; }
+.computer-catalog .snes-game-cover { aspect-ratio: 4 / 5; }
+.computer-catalog .snes-game-cover::before {
+  width: 68%;
+  image-rendering: auto;
+  opacity: .65;
+}
+.computer-catalog:has(.snes-platform-logo:is([data-platform="pc98"], [data-platform="atari8"])) .snes-game-cover::before {
+  filter: grayscale(1) invert(1);
+}
+.computer-catalog .snes-game-cover .computer-music-badge,
+.computer-more-images {
+  position: absolute;
+  right: .5rem;
+  bottom: .5rem;
+  border: 1px solid #396759;
+  border-radius: .3rem;
+  padding: .18rem .4rem;
+  color: #b6e4d1;
+  background: #15362f;
+  font: 650 .71rem/1.35 var(--font-sans);
+}
+.computer-catalog .artwork-zoom { position: relative; }
+.computer-catalog .soundtrack-download { display: none; }
+.computer-catalog .soundtrack-set { width: 100%; margin-bottom: .45rem; text-overflow: ellipsis; }
+.computer-catalog .snes-game-heading { justify-content: center; }
+.computer-catalog .snes-search-status { font-variant-numeric: tabular-nums; }
+.computer-catalog .snes-description { --description-lines: 4; max-width: 76ch; }
+.computer-description-source { margin-inline-start: .8rem; color: var(--accent-strong); font-size: .82rem; }
+.snes-text-button[hidden] + .computer-description-source { margin-inline-start: 0; }
+.computer-releases h2 { margin: 1.25rem 0 .5rem; font: 650 1rem/1.3 var(--font-sans); }
+.computer-releases .snes-release-table thead th:nth-child(2) { width: 38%; }
+.computer-releases .snes-release-table thead th:last-child { width: 30%; }
+.computer-releases details { border-top: 1px solid var(--line-soft); overflow-wrap: anywhere; }
+.computer-releases summary { padding: .7rem 0; color: var(--accent-strong); cursor: pointer; font-size: .92rem; }
+.computer-releases .snes-facts { margin: .25rem 0 1rem; grid-template-columns: minmax(6rem, 11rem) minmax(0, 1fr); }
+@media (max-width: 56rem) {
+  .computer-catalog .snes-heading .snes-browse-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: none;
+    flex-basis: 100%;
+  }
+  .computer-catalog .snes-browse-controls > * { grid-area: auto; width: 100%; }
+  .computer-catalog .snes-browse-controls .snes-search { grid-column: 1 / -1; }
+  .computer-catalog .snes-browse-controls .snes-pagination { display: none; }
+  .computer-catalog .snes-browse-controls #snes-hardware[hidden] ~ #retail-region { grid-column: 1 / -1; }
+  .computer-releases .snes-facts { grid-template-columns: 34% minmax(0, 1fr); }
+}
+@media (max-width: 32rem) {
+  .computer-catalog .snes-topbar { padding-block: .55rem; row-gap: .45rem; }
+  .computer-catalog #snes-back { order: 2; flex-basis: 100%; }
+  .computer-catalog .snes-browse-controls select { font-size: .875rem; }
+}
+
+.computer-releases .computer-disks thead th:nth-child(2) { width: 25%; }
+.computer-releases .computer-disks thead th:nth-child(3) { width: 9%; }
+.computer-releases .computer-disks thead th:last-child { width: 34%; }
+.computer-disks .disk-controls { display: flex; align-items: baseline; gap: .75rem; justify-content: space-between; }
+.disk-controls select {
+  min-width: 0;
+  flex: 1;
+  background: var(--panel);
+  border: 1px solid var(--book-rule);
+  border-radius: .3rem;
+  padding: .2rem;
+  font: inherit;
+  color: inherit;
+  text-overflow: ellipsis;
+}
+.disk-controls button { flex: none; }
+.computer-disks .disk-unavailable { color: var(--muted); }
+.computer-disks .disk-contents { border: none; }
+.computer-disks .disk-contents summary { padding: .25rem 0 0; font-size: .78rem; color: var(--muted); }
+.disk-contents ul { font: .78rem/1.45 var(--font-mono); margin: .4rem 0 0; padding-left: 1rem; }
+@media (max-width: 54rem) {
+  .computer-disks tbody td:last-child { grid-column: 1 / -1; }
+  .computer-disks tbody tr + tr { margin-top: .45rem; }
+}
+.computer-releases table + table { margin-top: 1.25rem; }
+.computer-disks .disk-with-base { margin-top: .35rem; font-size: .82rem; }

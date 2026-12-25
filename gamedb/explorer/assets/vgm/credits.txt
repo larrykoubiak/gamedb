@@ -67,3 +67,11 @@ distribute the decoder under the license below.
 /vgm/vgmstream-license.txt
 https://github.com/vgmstream/vgmstream/releases/tag/r2168
 https://github.com/vgmstream/vgmstream/archive/refs/tags/r2168.tar.gz
+
+SNDH files that time out during startup use AtariAudio 1.31 by Arnaud Carré
+with the Musashi CPU emulator by Karl Stenerud. Both use the MIT license.
+/vgm/atariaudio-c05942f/LICENSE.txt
+https://github.com/arnaud-carre/AtariAudio/tree/c05942fb90723ad20df5eff523e8e2a76df27ea1
+
+Additional Amiga replay formats use the server's UADE 3.05 player.
+https://zakalwe.fi/uade/

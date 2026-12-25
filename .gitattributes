@@ -1,0 +1,2 @@
+# Keep the original Hall of Light export byte-for-byte for its source checksum.
+reference/hol_stock.csv -text whitespace=cr-at-eol

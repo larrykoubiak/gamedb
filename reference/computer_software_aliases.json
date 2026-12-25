@@ -1,0 +1,46 @@
+{
+  "amiga": {
+    "separate": {
+      "amigaocs_flop/aburneru": "https://amiga.abime.net/games/view/after-burner-sega",
+      "amigaocs_flop/atraincs": "https://amiga.abime.net/games/view/a-train-construction-set",
+      "amigaocs_flop/asterogg": "https://amiga.abime.net/games/view/ast%C3%A9rix-operation-getafix",
+      "amigaocs_flop/batlisledd2": "https://amiga.abime.net/games/view/battle-isle-93-the-moon-of-chromos",
+      "amigaocs_flop/bloodwycdd": "https://amiga.abime.net/games/view/bloodwych-the-extended-levels",
+      "amigaocs_flop/fbmang2ek": "https://amiga.abime.net/games/view/football-manager-2-expansion-kit",
+      "amigaocs_flop/leadbgt1": "https://amiga.abime.net/games/view/leader-board-tournament-disk-1",
+      "amigaocs_flop/populouspl": "https://amiga.abime.net/games/view/populous-the-promised-lands",
+      "amigaocs_flop/simcityte": "https://amiga.abime.net/games/view/sim-city-terrain-editor"
+    },
+    "aliases": [
+      {"from": "amigaaga_flop/bblow_a", "to": "amigaocs_flop/bblow", "source": "https://openretro.org/game/befbd022-fd8f-5235-8ddd-1a1459bd83d6/edit"},
+      {"from": "amigaaga_flop/bloodn_a", "to": "amigaocs_flop/bloodnet", "source": "https://openretro.org/game/c73dafaf-8977-5013-9bcc-7bbc3fb40e2a/edit"},
+      {"from": "amigaaga_flop/brutaldx", "to": "amigaocs_flop/brutalfb", "source": "https://openretro.org/game/fd1b5960-9c60-52ad-bbc6-b3e46e7ef798/edit"},
+      {"from": "amigaaga_flop/civilz_a", "to": "amigaocs_flop/civiliz", "source": "https://openretro.org/game/8449acf2-b781-5316-8cdb-1a73d2b1dff6/edit"},
+      {"from": "amigaaga_flop/clueg_a", "to": "amigaocs_flop/clue", "source": "https://openretro.org/game/d41a732c-2b00-54db-bc69-c789a63457a5/edit"},
+      {"from": "amigaaga_flop/dennis_a", "to": "amigaocs_flop/dennis", "source": "https://openretro.org/game/9da7927c-bfb7-5219-994b-763d8bf88a63/edit"},
+      {"from": "amigaaga_flop/dgen_a", "to": "amigaocs_flop/dgen", "source": "https://openretro.org/game/16dd70a9-baea-5aef-9869-9e5c63a70916/edit"},
+      {"from": "amigaaga_flop/exile_a", "to": "amigaocs_flop/exile", "source": "https://openretro.org/game/a31b384e-7c49-58cf-b87f-7f7a471b1061/edit"},
+      {"from": "amigaaga_flop/gshp2k_a", "to": "amigaocs_flop/gship2k", "source": "https://openretro.org/game/1372e3cf-3b1a-5d31-a9d3-1bb528fd1f1f/edit"},
+      {"from": "amigaaga_flop/jpond2_a", "to": "amigaocs_flop/robocod", "source": "https://openretro.org/game/1fd55344-fa54-5e2b-ac92-ce60090cbee7/edit"},
+      {"from": "amigaaga_flop/oscar_a", "to": "amigaocs_flop/oscar", "source": "https://openretro.org/game/73ab1d3e-c2fc-5e4c-8ad8-2e4b3efd2100/edit"},
+      {"from": "amigaaga_flop/otball_a", "to": "amigaocs_flop/otballea", "source": "https://www.lemonamiga.com/game/on-the-ball-league-edition"},
+      {"from": "amigaaga_flop/otbalw_a", "to": "amigaocs_flop/otballwc", "source": "https://www.lemonamiga.com/game/on-the-ball-world-cup-edition"},
+      {"from": "amigaaga_flop/pbfant_a", "to": "amigaocs_flop/pbfant", "source": "https://openretro.org/game/dd6a826f-7106-55d3-9503-435bdb6a2e9c/edit"},
+      {"from": "amigaaga_flop/pbprel_a", "to": "amigaocs_flop/pbprelud", "source": "https://openretro.org/game/8fa583a2-b0ed-5839-b8b2-baa20dba974c/edit"},
+      {"from": "amigaaga_flop/russel_a", "to": "amigaocs_flop/detroit", "source": "https://www.mobygames.com/game/2694/detroit/"},
+      {"from": "amigaaga_flop/secnds_a", "to": "amigaocs_flop/secndsam", "source": "https://openretro.org/game/ea5c0aef-9e4e-5ecc-949f-383a48633bd1/edit"},
+      {"from": "amigaaga_flop/simons_a", "to": "amigaocs_flop/simonsor", "source": "https://openretro.org/game/5f533c1a-9476-597a-887c-34371866d422/edit"},
+      {"from": "amigaaga_flop/ufo_a", "to": "amigaocs_flop/ufo", "source": "https://openretro.org/game/853741df-cb87-54a5-8dff-99cd609fd83b/edit"},
+      {"from": "amigaaga_flop/zool_a", "to": "amigaocs_flop/zool", "source": "https://openretro.org/game/9de48d93-2b7e-5ee3-9901-9b4d6a707dc2/edit"},
+      {"from": "amigaecs_flop/silputty", "to": "amigaocs_flop/putty", "source": "https://www.mobygames.com/game/7697/putty/trivia/"},
+      {"from": "amigaocs_flop/anstoss", "to": "amigaocs_flop/otballea", "source": "https://www.mobygames.com/game/2791/on-the-ball/"},
+      {"from": "amigaocs_flop/asterogg", "to": "amigaocs_flop/asterog", "source": "https://www.mobygames.com/game/4926/asterix-operation-getafix/credits/amiga/"},
+      {"from": "amigaocs_flop/downtrol", "to": "amigaocs_flop/realmtrl", "source": "https://www.mobygames.com/game/16460/realm-of-the-trolls/"},
+      {"from": "amigaocs_flop/jbond", "to": "amigaocs_flop/ostealth", "source": "https://www.mobygames.com/game/2236/007-james-bond-the-stealth-affair/releases/amiga/"},
+      {"from": "amigaocs_flop/ooze", "to": "amigaocs_flop/oozecn", "source": "https://www.mobygames.com/game/3996/ooze-creepy-nites/"},
+      {"from": "amigaocs_flop/protent2", "to": "amigaocs_flop/gcourts2", "source": "https://www.mobygames.com/game/5873/jimmy-connors-pro-tennis-tour/releases/"},
+      {"from": "amigaocs_flop/slayerpr", "to": "amigaocs_flop/slayer", "source": "https://www.mobygames.com/game/18321/slayer/releases/"},
+      {"from": "amigaocs_flop/towertop", "to": "amigaocs_flop/nebulus", "source": "https://www.mobygames.com/game/3874/tower-toppler/releases/amiga/"}
+    ]
+  }
+}

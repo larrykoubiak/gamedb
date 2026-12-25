@@ -21,12 +21,15 @@ from sqlalchemy.exc import SQLAlchemyError
 from gamedb.arcade.bundle import prepare_manifest, public_manifest, write_bundle
 from gamedb.arcade.flycast import flycast_disc, flycast_manifest
 from gamedb.catalog.disc_catalog import DISC_ADDON_PARENTS
-from gamedb.catalog.retail import RETAIL_PLATFORMS, V2_CATALOG_PLATFORMS
+from gamedb.catalog.computer_publication import COMPUTER_IMAGE
+from gamedb.catalog.retail import COMPUTER_CATALOGS, RETAIL_PLATFORMS, V2_CATALOG_PLATFORMS
 from gamedb.catalog.translations import TRANSLATION_PLATFORMS, translation_roots
 from gamedb.config import ProjectEnvironment
 from gamedb.database import create_database_engine
+from gamedb.explorer import computer_disks
 from gamedb.explorer.cache import JsonResponseCache
 from gamedb.explorer.chd import ChdCache
+from gamedb.explorer.computer_music import serve_module_subsong
 from gamedb.explorer.disc_audio import DISC_AUDIO_PATH, disc_soundtracks, serve_disc_audio
 from gamedb.explorer.joshw_audio import JOSHW_AUDIO_PATH, JoshwAudioCache, cached_joshw_albums, serve_joshw_audio
 from gamedb.explorer.manuals import manual_roots
@@ -36,18 +39,29 @@ from gamedb.explorer.related_media import (
     serve_retail_manual, serve_retail_manual_pages, serve_retail_translation, serve_retail_translation_rom, serve_vgm,
     translation_index_revision,
 )
+from gamedb.explorer import exo_pc
 from gamedb.explorer.repository import CatalogChanged, CatalogRepository, validate_metadata_filters
 from gamedb.launchbox.image_cache import LaunchBoxImageCache, valid_filename
 
 
 ASSET_DIRECTORY = Path(__file__).with_name("assets")
+# Only serve the reviewed snapshot packaged with Explorer, never a NAS directory.
+COMPUTER_REPORT = "/reports/computers/"
+COMPUTER_REPORT_FILES = {
+    COMPUTER_REPORT: ("Computer-Coverage.html", "text/html; charset=utf-8"),
+    COMPUTER_REPORT + "Computer-Coverage.pdf": ("Computer-Coverage.pdf", "application/pdf"),
+    COMPUTER_REPORT + "Computer-Coverage.xlsx": (
+        "Computer-Coverage.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    ),
+}
 PROJECT_ENV = Path(__file__).resolve().parent.parent / ".env"
 USERNAME = re.compile(r"[A-Za-z0-9_.-]{1,64}")
 SYSTEM_TITLES = re.compile(r"/api/systems/([0-9]+)/titles")
 SOFTWARE_RELEASES = re.compile(r"/api/software/([0-9]+)/releases")
 SOFTWARE_VGM = re.compile(r"/api/(?:v1/)?software/([0-9]+)/soundtracks")
 RETAIL_SYSTEM = "(" + "|".join(RETAIL_PLATFORMS) + ")"
-V2_CATALOG_SYSTEM = "(" + "|".join(V2_CATALOG_PLATFORMS) + ")"
+V2_COMPUTERS = COMPUTER_CATALOGS | exo_pc.LABELS
+V2_CATALOG_SYSTEM = "(" + "|".join((*V2_CATALOG_PLATFORMS, *V2_COMPUTERS)) + ")"
 RETAIL_API = re.compile(rf"/api/{V2_CATALOG_SYSTEM}-retail")
 RETAIL_PAGE = re.compile(rf"/catalog/{V2_CATALOG_SYSTEM}")
 RETAIL_MANUAL_PATH = rf"{RETAIL_SYSTEM}-manual/([0-9a-f]{{64}})"
@@ -61,6 +75,10 @@ SOFTWARE_FACTS = re.compile(r"/api/software/([0-9]+)/facts")
 SOFTWARE_PAGE = re.compile(r"/software/(?:([1-9][0-9]{0,18})-([0-9a-f]{32})|exo/([0-9a-f]{64}))")
 INSTALL_MANIFEST = re.compile(r"/api/v1/releases/([0-9a-f]{32})/install-manifest")
 INSTALL_BUNDLE = re.compile(r"/api/v1/releases/([0-9a-f]{32})/install-bundle")
+COMPUTER_DISKS = re.compile(
+    r"/api/v1/(" + "|".join(COMPUTER_CATALOGS) + r")/releases/([0-9a-f]{32})/disk-sets/([0-9a-f]{64})/download"
+)
+PC98_TRANSLATION = re.compile(r"/api/v1/pc98/releases/([0-9a-f]{32})/translations/([0-9a-f]{64})/download")
 PACKAGE_DOWNLOAD = re.compile(
     r"/api/v1/releases/([0-9a-f]{32})/packages/([0-9a-f]{32})/download"
 )
@@ -92,28 +110,56 @@ VGM_STATIC_TYPES = {
     SNDH_DECODER_PREFIX + "ym2149_wasm.js": "text/javascript; charset=utf-8",
     SNDH_DECODER_PREFIX + "ym2149_wasm_bg.wasm": "application/wasm",
     SNDH_DECODER_PREFIX + "LICENSE.txt": "text/plain; charset=utf-8",
+    "/vgm/atariaudio-c05942f/sndh.wasm": "application/wasm",
+    "/vgm/atariaudio-c05942f/LICENSE.txt": "text/plain; charset=utf-8",
 }
 
 
 def _library_home(body, repository):
     published = set(repository.published_retail_platforms(catalog_only=True))
-    backed = set(repository.locally_backed_retail_platforms(published))
+    computers = published.intersection(V2_COMPUTERS)
+    backed = set(repository.locally_backed_retail_platforms(published - computers)) | computers
     archive_keys = None
     page = BeautifulSoup(body, "html.parser")
-    for card in page.select(".catalog-card[href]"):
-        platform = card.get("data-catalog") or card["href"].rsplit("/", 1)[-1]
-        if platform not in V2_CATALOG_PLATFORMS:
-            card.decompose()
+    # A single computer catalogue can replace multiple V1 system links.
+    for family in page.select(".catalog-family[data-catalog]"):
+        if family["data-catalog"] in computers:
+            family.name = "a"
+            family["class"].remove("catalog-family")
+            family["href"] = "/catalog/" + family["data-catalog"]
+            family.summary.name = "span"
+            family.select_one(".catalog-family-options").decompose()
+    for link in page.select(".catalog-card[href], .catalog-family a[href]"):
+        href = link["href"]
+        if link.get("data-catalog") in computers:
+            if link["data-catalog"] == exo_pc.PLATFORM:
+                link.string = "IBM PC · eXo"
+            link["href"] = "/catalog/" + link["data-catalog"]
             continue
-        if platform in backed:
-            continue
-        archive = card.get("data-archive", "").removeprefix("/archive?system=")
-        if platform not in published and archive:
+        if href.startswith("/archive?system="):
+            archive = href
+        else:
+            platform = link.get("data-catalog") or href.rsplit("/", 1)[-1]
+            if platform not in V2_CATALOG_PLATFORMS:
+                link.decompose()
+                continue
+            if platform in backed:
+                continue
+            archive = link.get("data-archive", "") if platform not in published else ""
+        if archive:
             if archive_keys is None:
                 archive_keys = {system["key"] for system in repository.systems() if system["gameCount"] > 0}
-            if archive in archive_keys:
+            if archive.removeprefix("/archive?system=") in archive_keys:
                 continue
-        card.decompose()
+        link.decompose()
+    for family in page.select(".catalog-family"):
+        if not family.find("a", href=True):
+            family.decompose()
+    computers = page.select_one(".computer-section")
+    if computers is not None and not computers.select_one(".catalog-card"):
+        computers.decompose()
+        if jump := page.select_one('.home-jump[href="#computers"]'):
+            jump.decompose()
     return page.encode("utf-8")
 
 
@@ -271,6 +317,8 @@ class ExplorerHandler(BaseHTTPRequestHandler):
 
     def do_HEAD(self):  # noqa: N802 - BaseHTTPRequestHandler API
         path = urlparse(self.path).path
+        if path in COMPUTER_REPORT_FILES or path == COMPUTER_REPORT.rstrip("/"):
+            return self.do_GET()
         if RETAIL_TRANSLATION_DOWNLOAD.fullmatch(path):
             return self.do_GET()
         if manual := RETAIL_MANUAL.fullmatch(path):
@@ -305,6 +353,11 @@ class ExplorerHandler(BaseHTTPRequestHandler):
                 return self._json_response(detail)
             vgm_asset = re.fullmatch(r"/related-media/vgm/([0-9a-f]{64})", parsed.path)
             if vgm_asset:
+                if "subsong" in query:
+                    selection = query["subsong"][0]
+                    if not re.fullmatch("[1-9][0-9]{0,3}", selection):
+                        return self.send_error(HTTPStatus.NOT_FOUND)
+                    return serve_module_subsong(self, self.server.repository.vgm_asset(vgm_asset[1]), int(selection))
                 return serve_vgm(self, vgm_asset[1], flac=query.get("audio") == ["flac"])
             if joshw := JOSHW_AUDIO_PATH.fullmatch(parsed.path):
                 return serve_joshw_audio(self, *joshw.groups(), flac=query.get("audio") == ["flac"])
@@ -338,11 +391,15 @@ class ExplorerHandler(BaseHTTPRequestHandler):
                     return self._retail_browse_response(platform)
                 catalog = self.server.repository.retail_catalog(platform, game_key=game_key)
                 if catalog is None:
-                    label = RETAIL_PLATFORMS[platform]
+                    label = (V2_COMPUTERS | RETAIL_PLATFORMS)[platform]
                     error = f"This {label} catalog entry could not be found." if game_key is not None else (
                         f"The {label} retail catalog has not been published."
                     )
                     return self._json_response({"error": error}, HTTPStatus.NOT_FOUND)
+                if platform in V2_COMPUTERS:
+                    if not self.server.vgm_root:
+                        catalog.pop("soundtracks", None)
+                    return self._json_response(catalog)
                 if game_key is not None:
                     self._add_retail_install_urls(catalog["game"])
                     add_local_manuals(catalog["game"], self.server.retail_manual_roots[platform], platform)
@@ -360,7 +417,7 @@ class ExplorerHandler(BaseHTTPRequestHandler):
                 return self._json_response({
                     "softwareCorrections": self.server.corrections_enabled,
                     "vgm": bool(self.server.vgm_root),
-                    **{f"{platform}Retail": platform in published for platform in RETAIL_PLATFORMS},
+                    **{f"{platform}Retail": platform in published for platform in (*RETAIL_PLATFORMS, *V2_COMPUTERS)},
                 })
             if parsed.path == "/api/metadata-options":
                 system_id = query.get("system_id", [""])[0]
@@ -384,6 +441,11 @@ class ExplorerHandler(BaseHTTPRequestHandler):
                         self, self.server.retail_manual_roots[manual[1]], manual[2], preview_size=int(preview[1]),
                     )
                 return self._media_response(preview[2], int(preview[1]))
+
+            if disks := COMPUTER_DISKS.fullmatch(parsed.path):
+                return computer_disks.serve(self, *disks.groups(), base_key=query.get("base", [None])[0])
+            if translation := PC98_TRANSLATION.fullmatch(parsed.path):
+                return computer_disks.serve_translation(self, *translation.groups())
 
             match = INSTALL_MANIFEST.fullmatch(parsed.path)
             if match:
@@ -454,6 +516,18 @@ class ExplorerHandler(BaseHTTPRequestHandler):
                     int(match.group(1)), software_id, title_filter
                 ))
 
+            if parsed.path == COMPUTER_REPORT.rstrip("/"):
+                self.send_response(HTTPStatus.FOUND)
+                self.send_header("Location", COMPUTER_REPORT)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            if report := COMPUTER_REPORT_FILES.get(parsed.path):
+                filename, content_type = report
+                asset = "reports/" + filename
+                if not (ASSET_DIRECTORY / asset).is_file():
+                    return self.send_error(HTTPStatus.NOT_FOUND)
+                return self._asset_response(asset, content_type, "private, no-store")
             if parsed.path in ("/", "/index.html", "/archive", "/archive/"):
                 source_key = query.get("exo", [""])[0]
                 if re.fullmatch(r"[0-9a-f]{64}", source_key):
@@ -628,7 +702,7 @@ class ExplorerHandler(BaseHTTPRequestHandler):
         revision = current_revision()
         if revision[0] is None:
             return self._json_response(
-                {"error": f"The {RETAIL_PLATFORMS[platform]} retail catalog has not been published."},
+                {"error": f"The {(V2_COMPUTERS | RETAIL_PLATFORMS)[platform]} catalog has not been published."},
                 HTTPStatus.NOT_FOUND,
             )
 
@@ -708,7 +782,8 @@ class ExplorerHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", cache_control)
         self.end_headers()
-        self.wfile.write(body)
+        if self.command != "HEAD":
+            self.wfile.write(body)
 
     def _media_response(self, encoded_path, preview_size=None):
         try:
@@ -718,7 +793,14 @@ class ExplorerHandler(BaseHTTPRequestHandler):
                 if not source:
                     return self.send_error(HTTPStatus.NOT_FOUND)
                 return serve_related_media(self,source[2],revision=source[1],preview_size=preview_size)
-            if decoded.startswith("launchbox/"):
+            if decoded.startswith("computers/"):
+                relative = decoded.removeprefix("computers/")
+                if not COMPUTER_IMAGE.fullmatch(relative):
+                    return self.send_error(HTTPStatus.NOT_FOUND)
+                path = self.server.computer_art / relative
+                if path.resolve() != path:
+                    return self.send_error(HTTPStatus.NOT_FOUND)
+            elif decoded.startswith("launchbox/"):
                 parts = decoded.split("/")
                 if len(parts) != 3 or parts[1] not in {"boxart", "snap", "title", "logo"} or not valid_filename(parts[2]):
                     raise ValueError("Invalid LaunchBox media path")
@@ -994,6 +1076,7 @@ class ExplorerServer(ThreadingHTTPServer):
         self.thumbnail_root = Path(os.environ.get(
             "GAMEDB_LIBRETRO_THUMBNAILS", "/data/libretro-thumbnails"
         ))
+        self.computer_art = Path(os.environ.get("GAMEDB_COMPUTER_ART", "/data/media/computers")).resolve()
         self.launchbox_cache = LaunchBoxImageCache(os.environ.get(
             "GAMEDB_LAUNCHBOX_IMAGE_CACHE", "/data/media/launchbox"
         ))

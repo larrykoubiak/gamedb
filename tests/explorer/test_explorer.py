@@ -54,10 +54,58 @@ class ExplorerTests(unittest.TestCase):
         for slug in ("3ds", "psvita", "gamate"):
             self.assertNotIn(f'href="/catalog/{slug}"'.encode(), html)
 
+    def test_computer_matrix_keeps_available_libraries_and_family_variants(self):
+        template = (ASSET_DIRECTORY / "index.html").read_bytes()
+        repository = Mock()
+        repository.published_retail_platforms.return_value = []
+        repository.locally_backed_retail_platforms.return_value = []
+        repository.systems.return_value = [
+            {"key": "0ec24f3a4d72d432c66c1cd786d81a77", "gameCount": 3},
+            {"key": "7c094c04b72077b307ad97e50caf3782", "gameCount": 0},
+            {"key": "7793d4773a67bce9566282adba759799", "gameCount": 7},
+        ]
+        page = BeautifulSoup(_library_home(template, repository), "html.parser")
+        self.assertEqual([img["alt"] for img in page.select(".computer-section a img")], ["Amiga"])
+        self.assertEqual([link.get_text(strip=True) for link in page.select(".catalog-family a")], ["MSX2"])
+        self.assertEqual([img["alt"] for img in page.select(".catalog-family summary img")], ["MSX"])
+        self.assertIsNotNone(page.select_one('a[href="#computers"]'))
+        repository.systems.assert_called_once()
+
+        repository.systems.return_value = []
+        empty_page = BeautifulSoup(_library_home(template, repository), "html.parser")
+        self.assertIsNone(empty_page.select_one(".computer-section"))
+        self.assertIsNone(empty_page.select_one('a[href="#computers"]'))
+
+    def test_computer_cards_link_to_published_catalogues_without_rom_packages(self):
+        repository = Mock()
+        machines = ["amiga", "atarist", "atari8", "pc98", "c64", "x1", "x68000", "ibmpc",
+                    "exodos", "exowin9x", "exoscummvm"]
+        repository.published_retail_platforms.return_value = machines
+        repository.locally_backed_retail_platforms.return_value = []
+        repository.systems.return_value = []
+        page = BeautifulSoup(_library_home((ASSET_DIRECTORY / "index.html").read_bytes(), repository), "html.parser")
+        for platform in machines:
+            href = f"/catalog/{platform}"
+            self.assertIsNotNone(page.select_one(f'.computer-section a[href="{href}"]'))
+            self.assertIsNotNone(RETAIL_PAGE.fullmatch(href))
+            self.assertIsNotNone(RETAIL_API.fullmatch(f"/api/{platform}-retail"))
+        repository.locally_backed_retail_platforms.assert_called_once_with(set())
+
+    def test_pc98_family_keeps_both_archives_before_publication(self):
+        repository = Mock()
+        repository.published_retail_platforms.return_value = []
+        repository.locally_backed_retail_platforms.return_value = []
+        repository.systems.return_value = [
+            {"key": "48bc0d9055ce3a635f34c59f65294e5f", "gameCount": 1},
+            {"key": "e0592bfa9a1697f14011fc7af33bf5ab", "gameCount": 1},
+        ]
+        page = BeautifulSoup(_library_home((ASSET_DIRECTORY / "index.html").read_bytes(), repository), "html.parser")
+        self.assertEqual([link.text for link in page.select('details[data-catalog="pc98"] a')], ["PC-9801", "PC-9821"])
+
     def test_catalog_matrix_and_routes_follow_the_generation_scope(self):
         page = BeautifulSoup((ASSET_DIRECTORY / "index.html").read_bytes(), "html.parser")
         cards = {card["href"].rsplit("/", 1)[-1]: int(card["data-era"][:-2])
-                 for card in page.select(".catalog-card")}
+                 for card in page.select('.catalog-card[href^="/catalog/"]')}
         self.assertEqual(RETAIL_GENERATIONS.keys(), RETAIL_PLATFORMS.keys())
         self.assertEqual(cards, {slug: RETAIL_GENERATIONS[slug] for slug in V2_CATALOG_PLATFORMS})
         for slug in ("3ds", "psvita", "analoguepocket", "playdate"):

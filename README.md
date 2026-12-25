@@ -154,6 +154,558 @@ The catalog uses the indexed VGM library for cartridge and DS music. PSP
 game pages also offer matching JoshW archives and load their supported tracks
 on demand.
 
+## Computer software rosters
+
+The [computer library](#computer-metadata-artwork-and-local-soundtracks)
+groups each game with its regional releases and editions. The commands in
+this section prepare its regional source drafts, with one row per work
+and documented market. They preserve local titles, publishers and source
+records. Uncertain matches stay in separate review lists.
+
+The Amiga roster starts with the [saved CSV](reference/hol_stock.csv) from
+the [Hall of Light released commercial list](https://amiga.abime.net/games/list/?view=grid&released=yes&licence-id=1).
+Each eligible page has one entry in `hallOfLight.games`, keyed by its slug.
+The import checks the release flag and the Commercial licence, including mixed
+licences, and keeps only OCS, ECS and AGA. It flags clipped titles and holds
+explicit CD titles for format review. A shared page can still describe a floppy
+edition of a game that also appeared on CD32 or CDTV.
+
+The CSV has no territories. The `software` array groups regional floppy
+evidence by Hall of Light game and market. Games without a documented market
+stay in the index with status `needsRegion`. The primary evidence comes from
+retail and budget records in MAME 0.285 for
+[OCS](https://github.com/mamedev/mame/blob/mame0285/hash/amigaocs_flop.xml),
+[ECS](https://github.com/mamedev/mame/blob/mame0285/hash/amigaecs_flop.xml)
+and [AGA](https://github.com/mamedev/mame/blob/mame0285/hash/amigaaga_flop.xml).
+The [reviewed groupings](reference/computer_software_aliases.json) join
+localized titles and chipset editions and keep distinct expansions separate.
+The importer uses a unique title, year and chipset match or a
+[reviewed link](reference/amiga_hol_links.csv). Ambiguous identities stay
+in `identityReview`. The report retains the regional source's year and flags
+uncertain dates and chipset disagreements in `sourceChecks`.
+The optional OpenRetro snapshot supplies legacy Hall of
+Light IDs for complete floppy sets matched by size and SHA-1.
+
+When present, the [Libretro Amiga database](https://github.com/libretro/libretro-database)
+adds missing markets from explicitly labelled IPF or ADF records with a
+matching title and year. These references carry `regionEvidenceOnly`. Disks
+already indexed by MAME cannot introduce another market. Optional LaunchBox
+metadata adds `boxReview` suggestions for unplaced games when both sides of
+a box carry the same region label. These suggestions do not create software
+entries. No covers, disk images or download packages are required.
+
+The Atari ST draft uses Atarimania's [commercial](https://www.atarimania.com/machines/atari-st?license=4)
+and [commercial compilation only](https://www.atarimania.com/machines/atari-st?license=5)
+listings. It retains country flags, groups reissues when the original is
+unambiguous and excludes TT or Falcon exclusives, arcade cabinets and magazine editions.
+
+```sh
+python -m gamedb prepare-computer amiga --report data/logs/computer-retail/amiga.json \
+  --launchbox data/launchbox/Metadata.zip
+python -m gamedb prepare-computer atarist --report data/logs/computer-retail/atarist.json
+```
+
+Use `--sources` to change the default cache at `data/media/cache/computer-retail`.
+It holds the three Amiga XML lists, the optional
+`openretro-amiga.json.gz` (the Amiga UUID dictionary from the OpenRetro sync
+snapshot) and the paginated ST lists under `atarimania-st/`. The optional
+`Commodore - Amiga.rdb` is read from `data/rdb/` by default, or from the
+specified `--sources` directory. Omit `--launchbox` to skip the box review.
+
+### Computer metadata, artwork and local soundtracks
+
+The two rosters above supply the page URLs for a resumable cache under
+`data/media/cache/computer-retail/details`. Hall of Light uses a desktop
+Chromium session with the optional Python `playwright` package installed.
+Keep that browser window open during collection. On Linux, prefix the two
+Amiga collection commands with `xvfb-run -a` if you have the wrapper and
+want a separate display. Closing the window interrupts the current request.
+Atarimania uses HTTPS directly. Each collector skips completed files, accepts
+`--limit` for sampling and stops on access restrictions or persistent errors.
+
+```sh
+for platform in amiga atarist; do
+  python -m gamedb.catalog.computer_cache "$platform"
+  python -m gamedb.catalog.computer_artwork "$platform"
+  python -m gamedb prepare-computer-media "$platform" --vgm-root "/mnt/synology/music/VGM/By Format"
+done
+python -m scripts.computer_media_review
+```
+
+The artwork pass saves original front covers where labelled, otherwise a
+representative packaging scan, and up to two screenshots per version or
+edition. A version whose only artwork is disk scans gets one of those.
+Atarimania groups box and disk scans together. Each file has a
+checksum, dimensions and detected format. All eligible gallery URLs remain
+in the report. Use `--all-images` to fetch the remaining screen, box and
+disk images, or `--follow` to start during page collection. A repeat pass
+can select another image from the same gallery after an HTTP 404. Use
+`--retry-missing` to check those URLs again.
+
+`prepare-computer-media` works offline with a complete or partial cache.
+It preserves the original drafts and writes `amiga-media.json` and
+`atarist-media.json` under `data/logs/computer-retail`. The Amiga report
+adds documented markets from released commercial OCS, ECS and AGA versions
+and keeps broad labels such as Worldwide only when no specific market is
+known. It holds mixed hardware pages without a separate qualifying release.
+
+Each media report has one `software` entry per work. Its `releases` array
+groups the regional evidence, and `recordIds` links to the original pages,
+credits and scans in `records`. A game with no known market can still appear
+with an empty array. Amiga hardware checks appear separately in `heldGames`.
+With the complete ST page cache, the importer uses separate title and
+version fields, reciprocal same-title edition links and
+[reviewed local titles](reference/atarist_software_aliases.csv). An ST
+link to a different title can also be a sequel or expansion, so it needs
+review before it can join two games.
+
+The optional `--vgm-root` links existing game sets in `UnExotica/Game`
+and `sndh_lf` to the works. Ambiguous matches go to `soundtrackReview`.
+Each linked file keeps its inventory key. SNDH headers provide subtune
+counts, default selections and, when available, frame timings. Installing
+the system library `libopenmpt` before building the report also enables
+sequence detection for MOD, MED, OKT and SFX files. The totals under
+`summary.soundtracks.subtunesByFormat` count files scanned, files with
+multiple subtunes and total selections, including single tunes and short
+cues. Missing counts mean the file could not be inspected.
+
+For ST scores, the importer checks the filename and embedded title, accounts
+for trailing articles such as `Prehistoric Tale (A)`, and checks the date and
+musician. [Reviewed SNDH names](reference/atarist_sndh_titles.csv) resolve
+spelling and subtitle differences and still require an agreeing composer.
+The browser uses AtariAudio as a fallback if the primary SNDH decoder
+times out during initialization.
+
+The catalog and Explorer images include UADE for self-contained Amiga
+formats such as DW, HIP and HIPC. For a local Linux build, run
+`sh scripts/build_uade.sh "$PWD/.local/uade"` and export
+`GAMEDB_UADE="$PWD/.local/uade/bin/gamedb-uade"` before preparing the
+Amiga report and serving the review. The build uses a C compiler, Make,
+pkg-config, curl and bzip2. The importer plays through the sequences to
+check their lengths and omit silent or failed selections. This step can
+take a while. Identical sets under alternate titles appear once in the
+player. UADE playback stops at the reported end or four minutes, whichever
+comes first. Formats that require external sample banks are outside this
+single-file player.
+
+For the [local review](http://127.0.0.1:8766/) with playback, run this
+from the project root after generating the HTML.
+
+```sh
+python -m scripts.computer_media_review --serve --vgm-root "/mnt/synology/music/VGM/By Format"
+```
+
+The server binds to loopback. It serves the page, gallery images, player
+assets and matched music from the specified library. The browser handles
+SNDH selections directly. For modules with several sequences the server
+uses `libopenmpt` or UADE to decode only the selected subtune into a temporary WAV
+stream. The library stays read-only. Use **Multiple subtunes** to find
+these games. Omit `--vgm-root` from the server command for a silent review.
+Regenerate the reports and HTML after collection changes, and restart the
+server after changing the music inventory. The review commands leave the
+live catalog and game packages unchanged.
+
+### PC-98, Commodore 64 and Atari 8-bit
+
+The PC-98 and C64 imports read the saved `pc98-c64-source-survey.json` in
+`data/media/cache/computer-retail`. The December 2026 snapshot lives in
+`pc98-c64-survey-20261225` beside it. Its README and scripts describe the
+saved HTML, MediaWiki revisions, MAME indexes and Neo Kobe ZIP directory
+inventory. The research workbook in `data/logs/computer-retail` preserves
+candidate links, including those held back from publication.
+
+* [GSDB](https://gsdb.f5.si/index.php?cat=pc98) supplies Japanese PC-9801
+  and PC-9821 game names, publishers, dates and list prices. A game needs
+  a genre, year, publisher and positive price. Dates retain their original
+  precision. The Neo Kobe folder name can supply a Latin title when the
+  evidence agrees. The directory above it can be a publishing label.
+  Reviewed Japanese and Latin pairs are in `reference/pc98_software_aliases.csv`.
+* [Preservation64](https://preservation64.de/index.php?title=Category:C64_Game)
+  supplies retail and budget copies with edition and market evidence.
+  `reference/c64_software_aliases.csv` joins reviewed regional names. The
+  optional second source is a set of original cartridges and tapes whose
+  single ZIP entry matches the installed Libretro RDB by member name,
+  size and CRC. A supplementary game also requires a released LaunchBox
+  entry with a publisher, year, genre and front cover reference. Conflicting
+  LaunchBox years are shown separately in the edition details.
+* [Atarimania](https://www.atarimania.com/machines/atari-400-800-xl-xe?license=4)
+  supplies commercial games and individual titles sold only on compilations.
+  Reciprocal edition links and `reference/atari8_software_aliases.csv`
+  group regional and media variants. Previews, compilations, data disks,
+  computing lessons and unclear categories go into review. The genre
+  menu can include or exclude the other educational titles.
+
+The following commands reuse saved inputs. Use an empty source directory
+when taking a fresh snapshot of the listings. The optional SID step reads
+the installed PostgreSQL inventory. Run it on a machine configured for that
+database, or copy its private compressed index into the cache.
+
+```sh
+python -m scripts.computer_evidence --atari8
+python -m scripts.computer_evidence --no-intro /mnt/synology/roms/No-Intro
+python -m scripts.computer_evidence --sid
+reports=data/logs/computer-retail
+for platform in pc98 atari8 c64; do
+  python -m gamedb prepare-computer "$platform" --report "$reports/$platform.json"
+done
+python -m gamedb.catalog.computer_cache atari8
+python -m gamedb.catalog.computer_library pc98 --fetch
+python -m gamedb.catalog.computer_library atari8 --fetch --gallery-gaps
+python -m gamedb.catalog.computer_library c64 --fetch
+python -m gamedb prepare-computer-media pc98
+python -m gamedb prepare-computer-media atari8
+python -m gamedb prepare-computer-media c64 --vgm-root "/mnt/synology/music/VGM/By Format"
+```
+
+The media pass reads the local `thumbnail-source` mirror of Libretro
+thumbnails and the LaunchBox game and artwork reference cached from
+`data/launchbox/Metadata.zip`. Use `--launchbox` on a roster command to
+refresh that reference. Missing and rejected artwork is reported separately.
+Pass `--gallery-gaps` to fill missing Atari scans and screens from the
+original game pages. Omit the SID index and `--vgm-root` for a silent C64
+catalog. When enabled, title, year and company must identify a single game.
+The SID header, file size and modification time must agree with the inventory.
+Subtune lengths come from the local `C64Music/DOCUMENTS/Songlengths.md5`
+when the number of lengths agrees with the file.
+
+### Sharp X68000 and X1
+
+The Sharp import reads MAME 0.285 software lists from
+`data/media/cache/computer-retail/sharp`. Save the original XML files from
+[MAME](https://github.com/mamedev/mame/tree/mame0285/hash) using the names
+`x68k_flop.xml`, `x1_flop.xml` and `x1_cass.xml`. For X68000, optional
+[GSDB](https://gsdb.f5.si/index.php?cat=x68k) year pages in `sharp/gsdb/*.html`
+can supply prices and genres when a Japanese title and year match exactly.
+
+The roster uses the game sections, excluding demos, extras and unidentified
+compilations. Alternate dumps stay with the same edition. Tape and floppy
+editions of a game share a single Japan release. X1 turbo requirements
+and boot instructions come from the source record. The
+[arcade list](reference/sharp_arcade.csv) supplies the **Arcade ports**
+filter and regional names. The [metadata links](reference/sharp_software_aliases.csv)
+attach artwork and credits independently of the media match.
+
+```sh
+reports=data/logs/computer-retail
+for platform in x68000 x1; do
+  python -m gamedb prepare-computer "$platform" --report "$reports/$platform.json"
+  python -m gamedb.catalog.computer_library "$platform" --fetch
+  python -m gamedb prepare-computer-media "$platform"
+done
+python -m gamedb.catalog.computer_set_builder --platform x68000 --platform x1
+python -m gamedb.catalog.computer_publication "$reports" \
+  --disk-library /mnt/synology --platform x68000 --platform x1
+```
+
+The builder looks for a complete edition in TOSEC first, then in
+`/mnt/synology/isos/MESS/ROMs/{x68k_flop,x1_flop,x1_cass}`. Each member
+must have a good dump status and match the listed size, format and SHA-1.
+Multi-disk sets follow the software list order. The library records modified
+dumps and keeps WAV cassette captures separate from floppy formats.
+
+### Filling computer descriptions and artwork gaps
+
+Run this after preparing the computer media reports. Use repeated `--platform`
+options to limit the pass to the systems you have prepared.
+
+```sh
+reports=data/logs/computer-retail
+python -m gamedb.catalog.computer_enrichment --reports "$reports" \
+  --output "$reports/enriched" --launchbox data/launchbox/Metadata.zip --fetch
+```
+
+The command adds descriptions and fills missing covers and screenshots
+without changing the work or release keys. It reads local Libretro
+thumbnails from `thumbnail-source` under the computer cache. The optional
+`--fetch` requests missing LaunchBox images and checks the bytes against
+the metadata. Omit `--launchbox` to reuse the private computer index.
+An exact Hall of Light ID can supply an OpenRetro description for an
+Amiga game with no matched LaunchBox overview. The detailed report counts
+additional images under `supplementalArtwork` and descriptions by source.
+Pass the enriched directory to the publication command to use those reports.
+
+### Publishing the computer catalogs
+
+The [Computers section](http://larry-tower:8000/#computers) links to
+[Amiga](http://larry-tower:8000/catalog/amiga),
+[Atari ST](http://larry-tower:8000/catalog/atarist),
+[Atari 8-bit](http://larry-tower:8000/catalog/atari8),
+[PC-98](http://larry-tower:8000/catalog/pc98),
+[Sharp X68000](http://larry-tower:8000/catalog/x68000?origin=arcade),
+[Sharp X1](http://larry-tower:8000/catalog/x1?origin=arcade) and
+[Commodore 64](http://larry-tower:8000/catalog/c64) when their
+catalogs are published. [IBM PC · eXo](http://larry-tower:8000/catalog/ibmpc)
+appears when the eXo index has a PC shelf. It groups PC editions by work
+across DOS, Windows and ScummVM and links to the full eXo record. The
+collection and environment filters use the published editions. Rebuilding
+eXo refreshes this catalog without copying its packages.
+The [MS-DOS](http://larry-tower:8000/catalog/exodos),
+[Windows 9x](http://larry-tower:8000/catalog/exowin9x) and
+[ScummVM](http://larry-tower:8000/catalog/exoscummvm) links open individual V2
+catalogs with the same membership as the corresponding V1 shelves. These
+collections overlap. Each includes a link back to its own V1 archive.
+Unpublished computers keep their V1 links when that archive is available.
+
+The [computer coverage dashboard](http://larry-tower:8000/reports/computers/)
+is a dated snapshot. Explorer serves the reviewed `Computer-Coverage.html`,
+`Computer-Coverage.pdf` and `Computer-Coverage.xlsx` files when included under
+`gamedb/explorer/assets/reports/` in its image. The hosted HTML uses
+origin-relative catalog links. The report files stay out of version control.
+Computer catalogs can be browsed before ROM packaging. They use the retail
+API and have a separate scope from console generation reports.
+
+Atari ST uses the [genre mapping](gamedb/catalog/atarist_genres.py) when
+publishing. The original Atarimania categories remain searchable, appear in
+edition details and continue to work in saved genre links. Select
+**Exclude education** to leave educational titles out of a search.
+
+Use the Explorer image containing the computer routes. Mount the artwork
+read-only at `/data/media/computers`, preserving each platform's
+`<platform>/images` directory. Compose uses
+`GAMEDB_COMPUTER_ART_HOST_ROOT` or the local collection cache by default.
+On the tower, check the active pinned release and its overrides before
+recreating Explorer. Keep raw media reports outside the public artwork mount.
+
+With the project's database and VGM index available, run the following
+from the project root. Omit `--publish` to validate the input and print
+the totals without writing to PostgreSQL.
+
+```sh
+python -m gamedb.catalog.computer_publication data/logs/computer-retail --publish
+```
+
+The default refreshes Amiga and Atari ST. To refresh a subset in one
+transaction, select each catalog explicitly.
+
+```sh
+python -m gamedb.catalog.computer_publication data/logs/computer-retail \
+  --platform pc98 --platform atari8 --platform c64 --publish
+```
+
+Explorer serves
+previews and scans from the mounted artwork directory. It uses inventory
+keys for playback. The music filter counts games with playable assets.
+The Amiga DW and MOD filters also select the matching score first when
+a game has multiple soundtracks. Regional records,
+editions and artwork appear together on the game page. A publication
+does not modify the V1 library, the VGM inventory or ROM packages.
+
+### Computer release library
+
+The seven disk-based V2 computer catalogs can share a library under
+`/mnt/synology/roms/GameDB/<platform>`. Each regional release has one ZIP
+named with its title, market and stable release key. Multi-image sets include
+an ordered UTF-8 M3U. The ZIP comment stores the original source, image names,
+sizes and checksums. The library can serve downloads independently of TOSEC.
+
+Run the builder from the host with the current media reports, a readable
+package inventory and write access to the library. It prefers complete TOSEC
+sets, then verified No-Intro matches. The three TOSEC collections remain
+under `/mnt/synology/isos`. No source archive is modified.
+
+```sh
+python -m gamedb.catalog.computer_set_builder --root /mnt/synology --download
+```
+
+PC-98 also uses the saved Neo Kobe inventory from the source survey. Keep
+the original collection under `/mnt/synology/isos/Scene/NEC PC-98`. The
+builder fills gaps after TOSEC using approved GSDB associations. It checks
+ZIP sizes and CRCs against the survey, selects one image per floppy within
+one archive, and orders the disks by number or role. Unconfirmed labels,
+gaps and releases with only a hard disk or CD stay available for review
+in `pc98-library.json`.
+
+Omit `--download` for local copies only. With it, the two Atari catalogs
+can fill gaps from downloads linked on cached Atarimania edition pages.
+The builder checks each page against the media report, downloads supported
+images and checks disk counts and ordering. For compilations and named
+disks, [reviewed orders](reference/atarimania_image_order.csv) apply only
+to the listed platform, source record and complete set of image hashes.
+Two single-sided ST disks can
+correspond to one double-sided image with data on both sides. Unclear sets
+stay out of the library. Repeat `--platform` to select systems or use
+`--limit` to bound requests per platform. Reruns verify existing ZIPs and
+leave them in place. Review `<platform>-library.json` in the reports directory
+for source details and remaining gaps. Image integrity checks do not prove
+the program boots.
+
+To check the library against the catalogs, run
+
+```sh
+python -m gamedb.catalog.computer_publication data/logs/computer-retail \
+  --disk-library /mnt/synology --platform atarist --platform atari8 \
+  --platform amiga --platform c64 --platform pc98 --platform x68000 --platform x1
+```
+
+Add `--publish` to update the selected catalogs once Explorer supports the
+library and has the read-only `roms` mount. Keep `--disk-library` on future
+refreshes to retain those links. For a single platform, `--disk-review FILE`
+writes the verified inventory even on a dry run.
+
+### Amiga floppies
+
+The Amiga catalog links No-Intro IPFs and TOSEC game ADFs and SPS IPFs
+to existing OCS, ECS and AGA releases. It keeps CD32, CDTV, CD rips,
+demos, known bad dumps and incomplete sets out of the downloads.
+The inventory never adds a new game or territory.
+
+Run these commands after preparing the Amiga roster and media report.
+The first checks the roster's cached MAME, OpenRetro and Libretro source
+digests and writes a private `amiga-disk-sources.json`. The second checks
+the package inventory and writes a release-by-release audit.
+
+```sh
+reports=data/logs/computer-retail
+python -m gamedb.catalog.amiga_disk_sources "$reports"
+python -m gamedb.catalog.computer_publication "$reports" --platform amiga \
+  --disk-review "$reports/amiga-disk-review.json"
+```
+
+Add `--publish` to the second command to replace only the Amiga catalog.
+For publication on another host, keep `amiga-disk-sources.json` beside
+`amiga-media.json`. Regenerate the references whenever the regional draft
+changes. Without the snapshot the publisher reads the draft and source
+files locally.
+
+An IPF archive must match a complete MAME edition by size and SHA-1, or
+have a documented Libretro first disk and a complete numbered No-Intro
+archive. Identical SPS and No-Intro sets appear once. OpenRetro file lists
+and [reviewed ADF sets](reference/amiga_adf_sets.csv) identify shared data
+disks when only the boot disk carries a crack label. Reviewed sets record
+the volume names, ordered disk hashes and expected regional release.
+The release must also match independently for retired Hall of Light IDs.
+Otherwise the TOSEC edition labels must agree across the whole set. Regional
+selection checks the title, publisher, year, chipset, market and language
+against the available edition evidence. Unresolved regions stay in the audit.
+
+For both Amiga and Atari ST, the [TOSEC naming convention](https://www.tosecdev.org/tosec-naming-convention)
+treats a missing country and language as English or language-neutral. This
+can resolve a tie when exactly one release supports English and all other
+candidates have known languages that exclude English. Europe and the UK
+remain separate markets.
+
+The media selector offers ADF and IPF filters. Documented ADF variants
+without trainer or hack flags generally take priority over IPF, followed by
+other ADFs. The [PUAE observations](reference/amiga_puae.csv) record the
+stage reached with a specific set and Kickstart version.
+The authenticated `GET /api/v1/amiga/releases/{release}/disk-sets/{set}/download`
+verifies each member before returning a ZIP. Extract it and open the
+relative M3U playlist for multi-disk games. AGA playlists include an
+`(A1200)` model tag. [PUAE](https://docs.libretro.com/library/puae/)
+uses the playlist for disk changes and needs CAPSIMG for IPF.
+
+### Atari ST disks and add-ons
+
+The Atari ST publication reads verified local No-Intro IPF archives and
+TOSEC STX and ST disks in Games, Educational and Applications. Only existing
+catalog releases qualify. Multi-disk sets stay within one folder, which
+also determines where the download service checks the images. To review
+the matches without publishing, run
+
+```sh
+reports=data/logs/computer-retail
+python -m gamedb.catalog.computer_publication "$reports" --platform atarist \
+  --disk-review "$reports/atarist-disk-review.json"
+```
+
+Add `--publish` to replace only the ST catalog. The private audit lists
+accepted release keys, source record IDs and held archives with their reasons.
+Publication refreshes these links whenever the package inventory is present.
+The [title mappings](reference/atarist_disk_titles.csv) reconcile spellings.
+TOSEC matching checks the publisher and distributor first. It also accepts
+a developer, licensor or game designer credited on a dated edition. No-Intro supplies an
+explicit market. Country, software language,
+year, version and disk totals further constrain the choice. A title alone
+cannot choose between releases. The [reviewed editions](reference/atarist_disk_editions.csv)
+use the ordered image hashes to distinguish otherwise ambiguous sets.
+For ST and STX images with no country tag and an explicit or implied English
+language, prefer an English-capable European release when several markets
+of one game still fit. The audit records this preference in `marketBasis`.
+It cannot break a tie between games or override explicit country or
+translation tags. The original sales territory may remain unknown.
+
+The [publisher reviews](reference/atarist_disk_credits.csv) bind a particular
+archive credit to a regional publisher by ordered image hashes and record.
+The explicit version and language must agree with the edition. For example,
+TOSEC credits FTL on the English 1.2, German 1.2 and French 1.3 Dungeon
+Master disks that correspond to Mirrorsoft releases.
+
+The [date reviews](reference/atarist_disk_dates.csv) bind exact ordered
+disk hashes to an Atarimania record, its release year and the archive year.
+For example, the English Zork disks carry the copyright dates seen in the
+games. The ST catalog dates are later. The publisher, market, language,
+version and disk checks still apply to reviewed dates.
+
+The [single-disk repacks](reference/atarist_repacked.csv) link specific
+double-sided ST and STX images to editions sold on two single-sided disks.
+The table records the image hash, disk geometry and number of nonuniform
+sectors on side two. This includes images without a crack flag, such as the
+English and French editions of Bobo. Playability requires a separate check.
+The [reviewed layouts](reference/atarist_disk_layouts.csv) also cover sets
+that consolidate several single-sided disks. Each review applies to one
+Atarimania record and the complete ordered sequence of image hashes.
+For Zak McKracken both English two-disk sets contain the same 59 room files
+as the Atari ST edition in eXoScummVM. The purported single-disk copy
+contains only 16. The [original manual](https://www.gamesdatabase.org/Media/SYSTEM/Atari_ST/manual/Formated/Zak_McKracken_and_the_Alien_Mindbenders_-_1988_-_LucasArts_-_Lucasfilm.pdf#page=4)
+describes the two-disk layout.
+
+The **Menu disks** filter shows games available on a compilation when no
+standalone set is linked in any region. Each download contains the full
+image or the ordered pair needed by the selected game. Use the launch
+instructions for the menu key, program name and any disk swap. A compilation
+cannot serve as the base disk of an add-on.
+
+The [Atari Legend mappings](reference/atarist_menu_disks.csv) and references
+to Atari Legend in the date reviews adapt
+[Atari Legend's database export](https://www.atarilegend.com/data/database-dumps/)
+of 20 December 2026 and are shared under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+This table pairs the local image's SHA-1 with the SHA-512 of the corresponding
+raw or MSA-encoded image in the export. It covers intact single-disk menus
+with an identified game entry. The commercial release's title or alias,
+year and company must also match an existing Atarimania edition.
+
+The [ST Compile Index reviews](reference/atarist_indexed_menus.csv) record
+separate Hatari tests of local TOSEC images. The original indexes provide
+leads. The index column identifies a database row by ID or a text file by
+line number. For each match, check the program against the catalog and
+record its exact launch steps, the last screen observed, the machine and
+TOS version. The importer requires all reviewed disk hashes in order and
+checks the regional release, record, title, year, publisher, software
+languages and catalog version. Blank edition fields also have to match.
+The market identifies the catalog entry. A compilation may have circulated
+in other markets. Launch tests do not establish full playthroughs.
+
+The [add-on list](reference/atarist_addons.csv) places data disks, expansions
+and hint disks under their parent games. Their own regional releases keep
+their keys and publishers. Old game links open the parent page. A required
+data disk within a numbered set stays with that set.
+
+Only complete, coherent sets qualify for download. Numbered disks can have
+different roles such as Intro, Graphics and Data. The **Unconfirmed sets**
+filter shows games with at least one unresolved regional set. Its release
+row lists disk numbers without an eligible match, or reports an unconfirmed
+pairing when every number occurs but the versions may differ. Other regions
+of the same game can still have downloads.
+
+Untested sets generally
+prefer unmarked STX, IPF and ST in that order, then cracks and other
+modifications. An unmarked image has no guarantee of authenticity.
+[Hatari observations](reference/atarist_hatari.csv) describe only the stage
+reached with a specific set, 1 MB of RAM and normal floppy timing.
+The media selector filters by format and availability. Choose a set in
+the release row and expand the disk count to inspect its members.
+
+The authenticated `GET /api/v1/atarist/releases/{release}/disk-sets/{set}/download`
+returns a ZIP after checking every image against its published size and
+SHA-1. Multi-disk downloads include a relative M3U playlist for
+[hatariB](https://docs.libretro.com/library/hatarib/). Extract the ZIP
+before opening the playlist or mounting individual disks in standalone
+[Hatari](https://www.hatari-emu.org/doc/manual.html). IPF requires CAPS.
+An add-on can also request `?base={set}` for its published same-market
+base set. The combined playlist starts with the game. Pairing indicates
+matching release metadata and does not guarantee in-game compatibility.
+
 ## V2 catalog completion
 
 The V2 retail catalog covers hardware through the seventh generation. The

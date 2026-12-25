@@ -5,18 +5,24 @@ function showCatalogs(capabilities = {}) {
   let totalRetail = 0;
   for (const section of catalogSections) {
     const matrix = section.querySelector(".system-matrix");
+    const computers = section.classList.contains("computer-section");
     let retail = 0;
     let archive = 0;
-    for (const link of matrix.querySelectorAll(".catalog-card")) {
-      const platform = link.dataset.catalog || link.pathname.split("/").at(-1);
-      const published = capabilities[`${platform}Retail`] !== false;
-      const archiveUrl = link.dataset.archive;
-      link.hidden = !published && !archiveUrl;
-      if (archiveUrl) {
-        link.href = published ? `/catalog/${platform}` : archiveUrl;
-        archive += Number(!published);
+    if (computers) {
+      retail = matrix.querySelectorAll('a[href^="/catalog/"]').length;
+      archive = matrix.querySelectorAll('a[href^="/archive?system="]').length;
+    } else {
+      for (const link of matrix.querySelectorAll(".catalog-card")) {
+        const platform = link.dataset.catalog || link.pathname.split("/").at(-1);
+        const published = capabilities[`${platform}Retail`] !== false;
+        const archiveUrl = link.dataset.archive;
+        link.hidden = !published && !archiveUrl;
+        if (archiveUrl) {
+          link.href = published ? `/catalog/${platform}` : archiveUrl;
+          archive += Number(!published);
+        }
+        retail += Number(published);
       }
-      retail += Number(published);
     }
     const rows = Array.from(matrix.tBodies[0].rows);
     for (const row of rows) row.hidden = !row.querySelector(visibleCard);
@@ -31,7 +37,7 @@ function showCatalogs(capabilities = {}) {
     }
 
     const count = section.querySelector(".catalog-count");
-    count.textContent = section.classList.contains("handheld-section")
+    count.textContent = computers || section.classList.contains("handheld-section")
       ? [
           retail && `${retail} V2 ${retail === 1 ? "catalog" : "catalogs"}`,
           archive && `${archive} V1 ${archive === 1 ? "library" : "libraries"}`,

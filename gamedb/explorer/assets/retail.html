@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Retail catalog | GameDB</title>
   <link rel="stylesheet" href="/styles.css?v=21">
-  <link rel="stylesheet" href="/retail.css?v=6">
+  <link rel="stylesheet" href="/retail.css?v=11">
   <link rel="stylesheet" href="/manual-reader.css">
-  <script src="/vgm/player.js?v=7" defer></script>
-  <script src="/vgm/soundtracks.js?v=4" defer></script>
+  <script src="/vgm/player.js?v=9" defer></script>
+  <script src="/vgm/soundtracks.js?v=6" defer></script>
   <script src="/artwork-viewer.js" defer></script>
   <script src="/manual-reader.js" defer></script>
-  <script src="/retail.js?v=30" defer></script>
+  <script src="/retail.js?v=45" defer></script>
 </head>
 <body class="snes-page">
   <nav class="snes-topbar" aria-label="Catalog navigation">
@@ -35,6 +35,18 @@
         </select>
         <select id="snes-genre" class="snes-genre" aria-label="Genre">
           <option value="">All genres</option>
+        </select>
+        <select id="computer-origin" class="snes-hardware" aria-label="Game origin" hidden>
+          <option value="">All origins</option>
+          <option value="arcade">Arcade ports</option>
+        </select>
+        <select id="computer-media" class="snes-hardware" aria-label="Media" hidden>
+          <option value="">All media</option>
+          <option value="music">With music</option>
+          <option value="multi">2+ subtunes</option>
+          <option value="artwork">With artwork</option>
+          <option value="scans">Box or disk scans</option>
+          <option value="missing">Without artwork</option>
         </select>
         <label class="snes-translation-filter" hidden>
           <input id="snes-translated" type="checkbox">

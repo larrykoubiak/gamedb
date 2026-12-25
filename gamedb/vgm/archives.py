@@ -10,8 +10,11 @@ from libarchive.exception import ArchiveError
 
 from gamedb.exo.media import location_path, open_location
 
-
 ARCHIVE_FORMATS = {"7z": "7zip", "lha": "lha"}
+
+
+class UnreadableMember(ValueError):
+    """The archive reader could not extract a member from the indexed file."""
 
 
 def member_name(entry):
@@ -67,7 +70,7 @@ def packed_locations(root, locations):
                     if not positions:
                         return
         except ArchiveError as error:
-            raise ValueError("Could not read the soundtrack archive member") from error
+            raise UnreadableMember("Could not read the soundtrack archive member") from error
         raise ValueError("Soundtrack archive member unavailable")
 
 

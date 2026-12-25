@@ -7,6 +7,7 @@ from pathlib import Path
 
 from gamedb.config import ProjectEnvironment
 
+from .computers import COMPUTER_PLATFORMS, prepare_computer
 from .retail import (
     CLASSIC_CARTRIDGE_PLATFORMS,
     HANDHELD_CATALOG_PLATFORMS,
@@ -54,6 +55,27 @@ def _run_seed(args):
     except (OSError, ValueError) as error:
         args.seed_parser.error(str(error))
     print(json.dumps(result, indent=2))
+    return 0
+
+
+def _prepare_computer(args):
+    try:
+        summary = prepare_computer(args.platform, args.report, sources=args.sources, launchbox=args.launchbox)
+    except (OSError, ValueError) as error:
+        args.command_parser.error(str(error))
+    print(json.dumps(summary, indent=2))
+    return 0
+
+
+def _computer_media(args):
+    from .computer_media import CACHE, prepare_media
+
+    try:
+        summary = prepare_media(args.platform, roster=args.roster, cache=args.cache or CACHE,
+                                report=args.report, vgm_root=args.vgm_root)
+    except (OSError, ValueError) as error:
+        args.command_parser.error(str(error))
+    print(json.dumps(summary, indent=2))
     return 0
 
 
@@ -114,6 +136,19 @@ def main(argv=None) -> int:
                   platforms=CLASSIC_CARTRIDGE_PLATFORMS, aliases=("seed-second-generation",))
     _seed_command(commands, "handheld", ("handhelds", "seed_handheld"), "Build a handheld retail catalog",
                   platforms=HANDHELD_PLATFORMS)
+    computer = commands.add_parser("prepare-computer", help="Prepare a regional computer software roster")
+    computer.add_argument("platform", choices=COMPUTER_PLATFORMS)
+    computer.add_argument("--report", type=Path, required=True, help="Write the regional roster as JSON")
+    computer.add_argument("--sources", type=Path, help="Directory of saved catalog sources")
+    computer.add_argument("--launchbox", type=Path, help="Metadata.zip for computer titles and artwork")
+    computer.set_defaults(command_handler=_prepare_computer, command_parser=computer)
+    media = commands.add_parser("prepare-computer-media", help="Join cached game pages, artwork and local music")
+    media.add_argument("platform", choices=COMPUTER_PLATFORMS)
+    media.add_argument("--roster", type=Path, help="Regional roster from prepare-computer")
+    media.add_argument("--report", type=Path, help="Write an enriched draft as JSON")
+    media.add_argument("--cache", type=Path, help="Saved computer game pages and images")
+    media.add_argument("--vgm-root", type=Path, help="Local VGM By Format directory for soundtrack matching")
+    media.set_defaults(command_handler=_computer_media, command_parser=media)
     handheld_art = commands.add_parser("sync-handheld-artwork", help="Fill artwork gaps in published handheld catalogs")
     handheld_art.add_argument("--platform", action="append", choices=HANDHELD_CATALOG_PLATFORMS,
                               help="Limit the update to the selected platform. Repeat for multiple platforms")

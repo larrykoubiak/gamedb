@@ -1,0 +1,104 @@
+record,title,genre,aliases
+x1_cass/digdug,Dig Dug,Action,
+x1_cass/frontlin,Front Line,Action,
+x1_cass/galaxian,Galaxian,Shoot 'em Up,
+x1_cass/hyprol84,Hyper Olympics '84,Sports,Hyper Sports
+x1_cass/mappy,Mappy,Platform,
+x1_cass/pacman,Pac-Man,Maze,
+x1_cass/rallyx,Rally-X,Maze,
+x1_cass/wildwest,Wild Western,Action,
+x1_cass/xevious,Xevious,Shoot 'em Up,Xevious
+x1_flop/1942,1942,Shoot 'em Up,
+x1_flop/bosco,Bosconian,Shoot 'em Up,
+x1_flop/chackn,Chack'n Pop,Action,
+x1_flop/dbuster,Dragon Buster,Action,
+x1_flop/druaga,Tower of Druaga,Maze,
+x1_flop/frontlin,Front Line,Action,
+x1_flop/galaga,Galaga,Shoot 'em Up,
+x1_flop/galaxian,Galaxian X-1,Shoot 'em Up,
+x1_flop/gradius,Gradius,Shoot 'em Up,Nemesis
+x1_flop/gyrodine,Gyrodine,Shoot 'em Up,
+x1_flop/hyprol84,Hyper Olympics '84,Sports,Hyper Sports
+x1_flop/legkage,Kage no Densetsu - The Legend of Kage,Action,The Legend of Kage
+x1_flop/mappy,Mappy,Platform,
+x1_flop/penguinw,Penguin-kun Wars,Sports,Penguin Wars
+x1_flop/sharrier,Space Harrier,Shoot 'em Up,
+x1_flop/toypop,Toy Pop,Action,
+x1_flop/xevious,Xevious,Shoot 'em Up,Xevious
+x68k_flop/aburner2,Afterburner II,Shoot 'em Up,After Burner II
+x68k_flop/ajax,Ajax,Shoot 'em Up,A-Jax|Typhoon
+x68k_flop/aliensyn,Alien Syndrome,Action,Alien Syndrome
+x68k_flop/argos,Video Game Anthology vol. 9 - Argos no Senshi,Platform,Rygar
+x68k_flop/arknoid2,Arkanoid - Revenge of Doh,Action,
+x68k_flop/atomrobo,Atomic Robo-Kid,Shoot 'em Up,
+x68k_flop/baraduke,Video Game Anthology Vol. 13 - Baraduke,Action,
+x68k_flop/bnzabros,Bonanza Bros.,Action,Bonanza Brothers
+x68k_flop/bosco,Bosconian,Shoot 'em Up,
+x68k_flop/bublbobl,Bubble Bobble,Platform,
+x68k_flop/butasan,Video Game Anthology Vol. 6 - Butasan,Action,
+x68k_flop/cameltry,Cameltry,Puzzle,
+x68k_flop/cclimber,Video Game Anthology Vol. 5 - Crazy Climber / Crazy Climber 2,Action,
+x68k_flop/chasehq,Chase H.Q.,Racing,
+x68k_flop/chelnov,Video Game Anthology Vol. 2 - Atomic Runner Chelnov,Shoot 'em Up,Atomic Runner
+x68k_flop/chukatai,Chuka Taisen,Shoot 'em Up,Cloud Master
+x68k_flop/columns,Columns,Puzzle,
+x68k_flop/cotton,Cotton - Fantastic Night Dreams,Shoot 'em Up,
+x68k_flop/daimakai,Dai Makaimura,Platform,Ghouls ’n Ghosts|Ghouls n Ghosts|Dai Makaimura
+x68k_flop/dashyar,Dash Yarou,Racing,
+x68k_flop/dbuster,Video Game Anthology vol. 7 - Dragon Buster,Action,
+x68k_flop/deathbra,Death Brade,Fighting,Mutant Fighter
+x68k_flop/digdug,Video Game Anthology vol. 12 - Dig Dug / Dig Dug II,Action,
+x68k_flop/dspirit,Dragon Spirit,Shoot 'em Up,Dragon Spirit
+x68k_flop/dtwinbee,Detana!! TwinBee,Shoot 'em Up,Bells & Whistles
+x68k_flop/dynduke,Dynamite Duke,Shoot 'em Up,
+x68k_flop/excthour,Video Game Anthology Vol. 8 - Exciting Hour / Syusse Oozumou,Sports,Mat Mania
+x68k_flop/fantzone,Fantasy Zone,Shoot 'em Up,
+x68k_flop/ffight,Final Fight,Beat 'em Up,
+x68k_flop/flstory,The Fairyland Story,Platform,
+x68k_flop/fshark,Hishouzame - Flying Shark,Shoot 'em Up,Flying Shark|Sky Shark
+x68k_flop/fullthrt,Full Throttle,Racing,Full Throttle|Top Speed
+x68k_flop/galaga88,Galaga '88,Shoot 'em Up,
+x68k_flop/garou,Garou Densetsu - Shukumei no Tatakai,Fighting,Fatal Fury|Fatal Fury King of Fighters
+x68k_flop/garou2,Garou Densetsu 2 - Aratanaru Tatakai,Fighting,Fatal Fury 2
+x68k_flop/garousp,Garou Densetsu Special,Fighting,Fatal Fury Special
+x68k_flop/gemini,Gemini Wing,Shoot 'em Up,Gemini Wing
+x68k_flop/genpei,Genpei Toumaden,Action,
+x68k_flop/gradius,Gradius,Shoot 'em Up,Nemesis
+x68k_flop/gradius2,Gradius II - Gofer no Yabou,Shoot 'em Up,Vulcan Venture|Gradius 2
+x68k_flop/imagefig,Image Fight,Shoot 'em Up,
+x68k_flop/klax,Klax,Puzzle,
+x68k_flop/ktiger,Kyuukyoku Tiger,Shoot 'em Up,Twin Cobra
+x68k_flop/libbler,Video Game Anthology Vol. 4 - Libble Rabble,Puzzle,
+x68k_flop/mahoudai,Mahou Daisakusen,Shoot 'em Up,Sorcer Striker
+x68k_flop/marble,Marble Madness,Action,
+x68k_flop/marchen,Marchen Maze,Action,
+x68k_flop/motos,Motos,Action,
+x68k_flop/mrdo,Video Game Anthology vol. 10 - Mr. Do! / Mr. Do! vs Unicorns,Action,
+x68k_flop/nekdodge,Nekketsu Koukou Dodgeball Bu,Sports,Super Dodge Ball
+x68k_flop/pacland,Video Game Anthology vol. 11 - Pac-Land,Platform,
+x68k_flop/pacmania,Pac-Mania,Action,
+x68k_flop/parodius,Parodius Da!,Shoot 'em Up,
+x68k_flop/puyopuyo,Puyo Puyo,Puzzle,
+x68k_flop/puzznic,Puzznic,Puzzle,
+x68k_flop/quarth,Quarth,Puzzle,
+x68k_flop/quiztori,Quiz Torimonochou,Quiz,
+x68k_flop/rtishtar,The Return of Ishtar,Action,The Return of Ishtar
+x68k_flop/rtype,R-Type,Shoot 'em Up,
+x68k_flop/ryukyu,Ryuukyuu,Puzzle,
+x68k_flop/salamand,Salamander,Shoot 'em Up,Life Force
+x68k_flop/sf2ce,Street Fighter II' Champion Edition,Fighting,Street Fighter II Champion Edition|Street Fighter 2|Street Fighter II Dash
+x68k_flop/shangon,Super Hang-On,Racing,Super Hang-On
+x68k_flop/sharrier,Space Harrier,Shoot 'em Up,
+x68k_flop/srmp23,Super Real Mahjong PII & PIII,Mahjong,Super Real Mahjong PII|Super Real Mahjong PIII
+x68k_flop/srmp4,Super Real Mahjong PIV,Mahjong,
+x68k_flop/ssf2,Super Street Fighter II - The New Challengers,Fighting,Super Street Fighter 2
+x68k_flop/starfrce,Video Game Anthology Vol. 3 - Star Force,Shoot 'em Up,
+x68k_flop/strider,Strider Hiryuu,Action,Strider
+x68k_flop/syvalion,Syvalion,Shoot 'em Up,
+x68k_flop/tblade,Thunder Blade,Shoot 'em Up,Thunder Blade
+x68k_flop/terracre,Video Game Anthology Vol. 1 - Terra Cresta / Moon Cresta,Shoot 'em Up,
+x68k_flop/tnzs,The New Zealand Story,Platform,
+x68k_flop/twinbee,Twin Bee,Shoot 'em Up,
+x68k_flop/usvball,U.S. Championship Beach Volley V'ball,Sports,V-Ball
+x68k_flop/viewpoin,Viewpoint,Shoot 'em Up,
+x68k_flop/xevious,Super Xevious,Shoot 'em Up,Xevious

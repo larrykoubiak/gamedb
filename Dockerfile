@@ -27,7 +27,19 @@ COPY derive.yml /app/derive.yml
 CMD ["python", "-m", "gamedb.derive", "--plan"]
 
 
+FROM python:3.11-slim AS uade-builder
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential pkg-config bzip2 curl ca-certificates
+WORKDIR /build
+COPY gamedb/vgm/uade_decode.c gamedb/vgm/
+COPY scripts/build_uade.sh scripts/
+RUN sh scripts/build_uade.sh
+
+
 FROM postgres-runtime AS catalog-runtime
+
+COPY --from=uade-builder /opt/uade /opt/uade
 
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends libarchive13t64 \
@@ -79,6 +91,7 @@ RUN pip install --no-cache-dir -r /app/requirements-catalog.txt
 
 COPY gamedb/__init__.py gamedb/config.py gamedb/database.py /app/gamedb/
 COPY gamedb/catalog /app/gamedb/catalog
+COPY gamedb/rdb /app/gamedb/rdb
 COPY gamedb/exo /app/gamedb/exo
 COPY gamedb/vgm /app/gamedb/vgm
 COPY gamedb/launchbox /app/gamedb/launchbox

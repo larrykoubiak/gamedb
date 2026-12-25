@@ -27,6 +27,8 @@ GameDB commands:
   seed-optical  Build an optical retail catalog, including the sixth-generation consoles.
   seed-cartridge  Build an early cartridge retail catalog.
   seed-handheld  Build a handheld retail catalog.
+  prepare-computer  Prepare a regional computer software roster.
+  prepare-computer-media  Enrich a computer roster with cached metadata, artwork and local music.
   seed-nes        Build the NES and Famicom retail catalog.
   prepare-playstation  Prepare international PlayStation releases from a Redump DAT.
   seed-playstation  Build the PlayStation retail catalog.
@@ -135,6 +137,7 @@ def main(argv=None) -> int:
         "sync-dreamcast-translations", "sync-playstation2-translations", "sync-gamecube-translations",
         "seed-cartridge", "sync-cartridge-manuals", "sync-cartridge-soundtracks",
         "seed-handheld", "sync-handheld-artwork", "sync-handheld-manuals", "sync-handheld-translations",
+        "prepare-computer", "prepare-computer-media",
         "seed-second-generation", "sync-second-generation-manuals", "sync-second-generation-soundtracks",
     }:
         from gamedb.catalog.cli import main as catalog_main

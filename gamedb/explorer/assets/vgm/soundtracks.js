@@ -145,7 +145,7 @@ function renderSoundtracks(container, soundtracks, {compact = false} = {}) {
     tracks: album.assets.filter(asset => asset.kind === "track")
       .sort((first, second) => trackOrder.compare(first.name, second.name))
       .flatMap(asset => {
-        const playable = asset.playable || Boolean(asset.playbackUrl) || canPlayVgm(asset);
+        const playable = asset.playable || Boolean(asset.playbackUrl || asset.subsongUrls?.length) || canPlayVgm(asset);
         if (asset.playlistSongs?.length) return asset.playlistSongs.map(({number, title}, index) => ({
           asset, playable, name: title || `Song ${index + 1}`, subsongs: 1, playlistSong: number,
         }));
@@ -172,7 +172,8 @@ function renderSoundtracks(container, soundtracks, {compact = false} = {}) {
   const picker = root.querySelector(".soundtrack-playlist-tools select");
   picker.hidden = albums.length === 1;
   const sharedTitle = compact && albums.every(album => album.title === albums[0].title);
-  const labels = albums.map(({title, collection}) => {
+  const labels = albums.map(({title, collection, setLabel}) => {
+    if (setLabel) return setLabel;
     const source = compact && collection === "spcsets" ? "SNESMusic" : collection;
     return sharedTitle ? source : `${title} · ${source}`;
   });
@@ -198,6 +199,10 @@ function renderSoundtracks(container, soundtracks, {compact = false} = {}) {
     options.name = trackList.name;
     optionsSummary = soundtrackElement("summary", "Options");
     const tools = picker.parentElement;
+    if (albums.length > 1 && albums.every(a => a.setLabel)) {
+      picker.className = "soundtrack-set";
+      root.prepend(picker);
+    }
     tools.append(credits);
     const sources = new Map(albums.filter(album => album.sourceUrl).map(album => [album.sourceUrl, album.collection]));
     for (const [url, collection] of sources) {
@@ -267,16 +272,19 @@ function renderSoundtracks(container, soundtracks, {compact = false} = {}) {
     subtunes.hidden = selected.subsongs <= 1;
     if (!subtunes.hidden) {
       const first = selected.defaultSubsong;
-      const defaultLabel = first ? `Default song (${songTitles?.[first - 1] || first})` : "Default song";
-      if (songTrack !== selected || song.options.length !== selected.subsongs + 1
-          || song.options[0]?.label !== defaultLabel) {
-        song.replaceChildren(new Option(defaultLabel, "0"));
+      const implicit = !first || first > selected.subsongs;
+      if (songTrack !== selected || song.options.length !== selected.subsongs + Number(implicit)
+          || (song.options[0]?.value === "0") !== implicit) {
+        song.replaceChildren();
+        if (implicit) song.add(new Option("Default song", "0"));
         for (let index = 1; index <= selected.subsongs; index++) {
-          song.add(new Option(songTitles?.[index - 1] || `Song ${index}`, index));
+          const label = songTitles?.[index - 1] || `Song ${index}`;
+          const ms = selected.asset.subsongDurationsMs?.[index - 1];
+          song.add(new Option(ms ? `${label} · ${soundtrackTime(ms / 1000)}` : label, index));
         }
         songTrack = selected;
       }
-      song.value = String(subtune);
+      song.value = String(subtune || (implicit ? 0 : first));
     }
     for (const track of new Set([highlighted, selected])) {
       if (!track) continue;
@@ -312,6 +320,7 @@ function renderSoundtracks(container, soundtracks, {compact = false} = {}) {
     phase = "loading";
     volume.value = soundtrackVolume;
     const {asset} = selected;
+    const songUrl = asset.subsongUrls?.[(subtune || selected.defaultSubsong || 1) - 1];
     const canEmulate = canPlayVgm(asset);
     const playDirect = () => startBrowserMusic(asset, callbacks);
     const emulate = () => startVgmPlayback(asset, libraries, callbacks);
@@ -320,7 +329,12 @@ function renderSoundtracks(container, soundtracks, {compact = false} = {}) {
       : null;
     let primary = emulate;
     let fallback = convert;
-    if (asset.playable) {
+    if (songUrl) {
+      // Some module decoders expose only the entire file. A fallback to it
+      // would silently start a different tune.
+      primary = () => startBrowserMusic({...asset, url: songUrl}, callbacks);
+      fallback = null;
+    } else if (asset.playable) {
       primary = playDirect;
     } else if (convert && (!canEmulate || preferStreamConversion.has(asset.format))) {
       primary = convert;
@@ -423,7 +437,7 @@ function renderSoundtracks(container, soundtracks, {compact = false} = {}) {
       item.append(soundtrackDownload(asset));
       return item;
     }));
-    credits.hidden = !album.tracks.some(track => canPlayVgm(track.asset));
+    credits.hidden = !album.tracks.some(({asset}) => canPlayVgm(asset) || asset.subsongUrls?.length || asset.playbackUrl);
     rows = new Map();
     tracks.replaceChildren(...album.tracks.map((track, index) => {
       const row = document.createElement("li");

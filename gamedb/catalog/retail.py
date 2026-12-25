@@ -1,14 +1,14 @@
 """Match and publish retail catalogs against GameDB inventory."""
 
+import csv
+import json
+import re
+import unicodedata
 from collections import Counter, defaultdict
 from contextlib import contextmanager
-import csv
 from itertools import product
-import json
 from pathlib import Path
-import re
 from tempfile import NamedTemporaryFile
-import unicodedata
 
 from sqlalchemy import text
 
@@ -17,6 +17,7 @@ from gamedb.catalog.software_identity import SOFTWARE_KEY_SQL
 from gamedb.database import create_database_engine
 from gamedb.launchbox.matching import title_key
 
+from .computer_platforms import ROSTER
 
 EARLY_DISC_PLATFORMS = {
     "pcfx": "PC-FX", "cd32": "Amiga CD32", "3do": "3DO", "playdia": "Bandai Playdia", "pippin": "Apple Bandai Pippin",
@@ -85,6 +86,12 @@ HANDHELD_SYSTEMS = {
 }
 HANDHELD_PLATFORMS = {key: label for key, (_, _, label) in HANDHELD_SYSTEMS.items()}
 HANDHELD_CATALOG_PLATFORMS = (*HANDHELD_PLATFORMS, "virtualboy")
+COMPUTER_CATALOGS = {
+    **{p: config.label for p, config in ROSTER.items()},
+    "amiga": "Amiga", "atarist": "Atari ST", "pc98": "NEC PC-98",
+    "x1": "Sharp X1", "x68000": "Sharp X68000",
+    "atari8": "Atari 8-bit", "c64": "Commodore 64",
+}
 RETAIL_PLATFORMS = {"snes": "SNES", "megadrive": "Mega Drive", "nes": "NES / Famicom",
                     "playstation": "PlayStation", "neogeo": "Neo Geo", "mastersystem": "Master System",
                     "pcengine": "PC Engine / TurboGrafx-16", "n64": "Nintendo 64", "saturn": "Sega Saturn",
@@ -216,7 +223,7 @@ PUBLICATION_SCHEMA = """
 
 
 def retail_tables(platform):
-    if platform not in RETAIL_PLATFORMS:
+    if platform not in RETAIL_PLATFORMS and platform not in COMPUTER_CATALOGS:
         raise ValueError(f"Unknown retail platform {platform!r}")
     prefix = {"3do": "threedo", "3ds": "threeds"}.get(platform, platform)
     return tuple(f"app.{prefix}_retail_{part}" for part in ("catalog", "image", "soundtrack"))

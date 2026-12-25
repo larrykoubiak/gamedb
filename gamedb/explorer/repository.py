@@ -11,10 +11,12 @@ from gamedb.catalog.cartridges import verified_roms_sql
 from gamedb.catalog.neogeo import PLATFORM as NEOGEO, SET_NAME as NEOGEO_SET, add_arcade_sets, arcade_sets_sql
 from gamedb.catalog.disc_catalog import DISC_ADDON_PARENTS, DISC_SYSTEMS
 from gamedb.catalog.retail import (
-    HANDHELD_CATALOG_PLATFORMS, RETAIL_PLATFORMS, V2_CATALOG_PLATFORMS, published_platforms_sql, retail_tables,
+    COMPUTER_CATALOGS, HANDHELD_CATALOG_PLATFORMS, RETAIL_PLATFORMS, V2_CATALOG_PLATFORMS,
+    published_platforms_sql, retail_tables,
 )
 from gamedb.catalog.software_identity import SOFTWARE_KEY_SQL
 from gamedb.config import PROJECT_ROOT
+from gamedb.explorer import exo_pc
 from gamedb.explorer.cache import JsonResponseCache
 from gamedb.explorer.retail_metadata import add_release_metadata
 from gamedb.explorer.soundtrack_audio import flac_formats
@@ -346,13 +348,52 @@ class CatalogRepository:
     def systems(self, revision=None, hide_rom_hacks=False):
         return self._listing_query(self.systems_sql(hide_rom_hacks), revision)
 
+    def _exo_revisions(self):
+        if not self._read_listing("""
+            SELECT to_jsonb(to_regclass('catalog.exo_publication') IS NOT NULL
+                        AND to_regclass('catalog.exo_browse') IS NOT NULL
+                        AND to_regclass('catalog.exo_shelf') IS NOT NULL)
+        """):
+            return {}
+        snapshot = self._read_listing("""
+            SELECT jsonb_build_object('revision', jsonb_build_array(revision,source_revision),
+                'scopes', (SELECT jsonb_object_agg(archive, id) FROM (
+                    SELECT 'ibmpc' AS archive, id FROM catalog.system
+                    WHERE manufacturer_name='IBM' AND system_name='PC Compatibles'
+                    UNION ALL SELECT shelf_key, id FROM catalog.exo_shelf
+                ) shelves WHERE EXISTS (SELECT FROM catalog.exo_browse WHERE scope_id=shelves.id)))
+            FROM catalog.exo_publication WHERE singleton
+        """)
+        if not snapshot:
+            return {}
+        scopes = snapshot["scopes"] or {}
+        return {slug: (int(scopes[key]), snapshot["revision"])
+                for slug, archive in exo_pc.ARCHIVES.items()
+                if (key := slug if slug == exo_pc.PLATFORM else archive) in scopes}
+
+    def _exo_pc_catalog(self, platform, *, game_key=None, browse=False):
+        revision = self._exo_revisions().get(platform)
+        if not revision:
+            return None
+        selection = f"AND left(b.work_key,32)={quote_sql_text(game_key)}" if game_key else ""
+        rows = self._read_listing(SqlTemplate(QUERY_DIRECTORY / "exo_pc.sql").render(
+            scope=str(revision[0]), selection=selection, editions=exo_pc.EDITIONS[platform],
+            details="" if browse else exo_pc.DETAILS,
+        ))
+        return exo_pc.catalog(rows, single=bool(game_key), browse=browse, platform=platform)
+
     def retail_available(self, platform):
+        if platform in exo_pc.ARCHIVES:
+            return platform in self._exo_revisions()
         table, _, _ = retail_tables(platform)
         return self._read_listing(f"SELECT to_jsonb(to_regclass('{table}') IS NOT NULL)")
 
     def published_retail_platforms(self, *, catalog_only=False):
-        platforms = V2_CATALOG_PLATFORMS if catalog_only else RETAIL_PLATFORMS
-        return self._read_listing(published_platforms_sql(platforms))
+        platforms = (*V2_CATALOG_PLATFORMS, *COMPUTER_CATALOGS) if catalog_only else RETAIL_PLATFORMS
+        published = self._read_listing(published_platforms_sql(platforms))
+        if catalog_only:
+            published = [*published, *self._exo_revisions()]
+        return published
 
     def locally_backed_retail_platforms(self, published):
         """Find published catalogs with an original match or a reviewed local variant."""
@@ -418,6 +459,8 @@ class CatalogRepository:
     def retail_catalog(self, platform, *, game_key=None, browse=False):
         if game_key is not None and not CONTENT_SIGNATURE.fullmatch(game_key):
             raise ValueError("Invalid retail catalog key")
+        if platform in exo_pc.ARCHIVES:
+            return self._exo_pc_catalog(platform, game_key=game_key, browse=browse and game_key is None)
         if not self.retail_available(platform):
             return None
         table, _, _ = retail_tables(platform)
@@ -430,6 +473,9 @@ class CatalogRepository:
                 CROSS JOIN LATERAL jsonb_array_elements(payload->'games') AS games(game)
                 WHERE singleton AND (game->>'key' = {key} OR (game->'formerKeys') ? {key})
             """)
+            if catalog and platform in COMPUTER_CATALOGS:
+                catalog["soundtracks"] = catalog["game"].pop("soundtrackLinks", [])
+                return catalog
             if catalog:
                 game = catalog["game"]
                 if platform == NEOGEO:
@@ -448,8 +494,47 @@ class CatalogRepository:
             return self.retail_browse(platform)
         return self._read_listing(f"SELECT payload FROM {table} WHERE singleton")
 
-    def retail_browse(self, platform):
+    def computer_disk_set(self, platform, release_key, set_key, *, translation=False):
+        if platform not in COMPUTER_CATALOGS or (translation and platform != "pc98"):
+            raise ValueError("Invalid computer platform")
+        if not CONTENT_SIGNATURE.fullmatch(release_key) or not re.fullmatch("[0-9a-f]{64}", set_key):
+            raise ValueError("Invalid disk set key")
+        if not self.retail_available(platform):
+            return None
         table, _, _ = retail_tables(platform)
+        field = "translations" if translation else "diskSets"
+        return self._read_listing(f"""
+            SELECT item || jsonb_build_object('title', release->'titles'->>0, 'market', release->>'market')
+            FROM {table}
+            CROSS JOIN LATERAL jsonb_array_elements(payload->'games') AS g(game)
+            CROSS JOIN LATERAL jsonb_array_elements(
+                (game->'releases') || coalesce(game->'addonReleases', '[]'::jsonb)
+            ) AS releases(release)
+            CROSS JOIN LATERAL jsonb_array_elements(release->'{field}') AS sets(item)
+            WHERE singleton AND release->>'key' = {quote_sql_text(release_key)}
+                AND item->>'key' = {quote_sql_text(set_key)}
+        """)
+
+    def retail_browse(self, platform):
+        if platform in exo_pc.ARCHIVES:
+            return self._exo_pc_catalog(platform, browse=True)
+        table, _, _ = retail_tables(platform)
+        if platform in COMPUTER_CATALOGS:
+            # Keep works with no documented market. Gallery and music details
+            # are sent only when the user opens a game.
+            fields = ("releases", "addonReleases") if platform in {"atarist", "amiga"} else ("releases",)
+            compact = "- 'addonDescriptions' " + " ".join(f"""
+                || jsonb_build_object('{field}', (SELECT coalesce(jsonb_agg(
+                    release - 'diskSets' - 'preferredDiskSet' - 'translations' ORDER BY n), '[]'::jsonb)
+                    FROM jsonb_array_elements(game->'{field}') WITH ORDINALITY AS r(release, n)))
+            """ for field in fields)
+            return self._read_listing(f"""
+                SELECT jsonb_build_object('source', payload->'source', 'summary', payload->'summary',
+                    'games', (SELECT jsonb_agg(game - 'editions' - 'gallery' - 'soundtrackLinks'
+                                              - 'description' {compact} ORDER BY ord)
+                              FROM jsonb_array_elements(payload->'games') WITH ORDINALITY AS g(game, ord)))
+                FROM {table} WHERE singleton
+            """)
         genres = "SELECT NULL::bigint AS game_order, NULL::jsonb AS items WHERE false"
         if platform != NEOGEO and self._retail_facts_available():
             verified = self._retail_verified_releases_sql("""
@@ -479,6 +564,8 @@ class CatalogRepository:
         ))
 
     def retail_browse_revision(self, platform):
+        if platform in exo_pc.ARCHIVES:
+            return self._exo_revisions().get(platform)
         table, _, _ = retail_tables(platform)
         relations = self._read_listing(f"""
             SELECT jsonb_build_object(
@@ -699,7 +786,7 @@ class CatalogRepository:
     def vgm_asset(self, key):
         if not re.fullmatch(r"[a-f0-9]{64}", key):
             raise ValueError("Invalid VGM asset key")
-        tables = [retail_tables(platform)[2] for platform in RETAIL_PLATFORMS]
+        tables = [retail_tables(platform)[2] for platform in (*RETAIL_PLATFORMS, *COMPUTER_CATALOGS)]
         existence = ", ".join(f"to_regclass('{table}') IS NOT NULL" for table in tables)
         present = self._read_listing(f"""
             SELECT CASE WHEN to_regclass('vgm.asset') IS NOT NULL

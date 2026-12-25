@@ -64,7 +64,9 @@
 
 .home-navigation {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: clamp(.6rem, 2vw, 1rem);
 }
 
@@ -110,7 +112,8 @@
   padding-block: 1.08rem 2rem;
 }
 
-.handheld-section {
+.handheld-section,
+.computer-section {
   margin-top: clamp(1.2rem, 2.5vw, 1.7rem);
 }
 
@@ -155,19 +158,22 @@
   width: clamp(7.4rem, 10vw, 8.9rem);
 }
 
-[data-era="2nd"] {
+[data-era="2nd"],
+[data-era="1970s"] {
   --era-accent: #e7bf7f;
   --era-band: #362e22;
   --era-wash: #28251e;
 }
 
-[data-era="3rd"] {
+[data-era="3rd"],
+[data-era="1980s-8-bit"] {
   --era-accent: #efa992;
   --era-band: #392924;
   --era-wash: #29221f;
 }
 
-[data-era="4th"] {
+[data-era="4th"],
+[data-era="16-32-bit-computers"] {
   --era-accent: #a8cfb3;
   --era-band: #26362d;
   --era-wash: #212b25;
@@ -190,6 +196,10 @@
   --era-band: #253537;
   --era-wash: #222d2d;
 }
+
+[data-era="1970s"] { --era-label: "1970s"; }
+[data-era="1980s-8-bit"] { --era-label: "1980s 8-bit"; }
+[data-era="16-32-bit-computers"] { --era-label: "16/32-bit computers"; }
 
 .system-matrix th,
 .system-matrix td {
@@ -244,8 +254,16 @@
   gap: .4rem;
 }
 
-.system-matrix:not(.handheld-matrix) .catalog-stack:has(> .catalog-card:not([hidden]) ~ .catalog-card:not([hidden])) {
+.system-matrix:not(.handheld-matrix, .computer-matrix) .catalog-stack:has(> .catalog-card:not([hidden]) ~ .catalog-card:not([hidden])) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.computer-matrix .catalog-stack {
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+}
+
+.computer-matrix .catalog-card {
+  align-self: start;
 }
 
 .catalog-card {
@@ -268,7 +286,8 @@
   box-shadow: 0 2px 4px #090c0950;
 }
 
-.catalog-home a:focus-visible {
+.catalog-home a:focus-visible,
+.catalog-home summary:focus-visible {
   z-index: 2;
   outline-color: var(--home-highlight);
 }
@@ -293,7 +312,73 @@
   object-fit: contain;
 }
 
+.catalog-card-art-label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .35rem;
+  color: var(--book-ink);
+  font: 800 1.125rem/1 var(--font-sans);
+  white-space: nowrap;
+}
+
+.catalog-card-art-label img {
+  width: auto;
+  height: 1.4rem;
+}
+
 .catalog-card-art-dark { background: #221f25; }
+
+.catalog-card-art-pair {
+  grid-template-columns: repeat(2, minmax(0, 4.5rem));
+  justify-content: center;
+  gap: .45rem;
+}
+
+.catalog-family summary {
+  position: relative;
+  padding-inline: 1.25rem;
+  color: var(--book-ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.catalog-family summary::-webkit-details-marker { display: none; }
+
+.catalog-family summary::after {
+  position: absolute;
+  inset: 50% .58rem auto auto;
+  width: .38rem;
+  height: .38rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-70%) rotate(45deg);
+  content: "";
+}
+
+.catalog-family[open] summary::after {
+  transform: translateY(-20%) rotate(225deg);
+}
+
+.catalog-family-options {
+  display: grid;
+  gap: .16rem;
+  padding-top: .23rem;
+}
+
+.catalog-family-options a {
+  padding: .43rem .55rem;
+  border-radius: .32rem;
+  color: var(--home-ink);
+  font-size: .82rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.catalog-family-options a:hover {
+  background: var(--era-wash);
+  color: var(--era-accent);
+}
 
 #no-retail-catalogs {
   color: var(--home-muted);
@@ -373,7 +458,7 @@
     color: var(--era-accent);
     margin: .12rem .21rem .24rem;
     font: 600 .67rem/1.2 var(--font-mono);
-    content: attr(data-era) " gen";
+    content: var(--era-label, attr(data-era) " gen");
   }
 }
 

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; media-src 'self'; style-src 'unsafe-inline'; img-src 'self' file: data:;">
+<link rel="icon" href="data:,">
+<title>Computer library · GameDB</title>
+<style>
+:root{color-scheme:dark;--paper:#171c19;--card:#252c27;--line:#3d4840;--ink:#f3eee5;--quiet:#bec8bf;--accent:#f2b48e;--mint:#a7daca}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main,header{width:min(94%,1500px);margin:auto}
+header,.bar,.stack,.metrics{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{height:74px;border-bottom:1px solid var(--line);justify-content:space-between}
+.brand{font:bold 26px Georgia,serif;letter-spacing:-1px}
+.mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--accent);color:#322622;margin-right:10px;font:24px/1 monospace}
+h1,h2{font:500 clamp(31px,4vw,47px)/1.07 Georgia,serif;margin:26px 0 12px;letter-spacing:-.03em}
+h2{font-size:30px;margin:8px 0 16px}
+h3{font-size:16px;margin:19px 0 10px}
+button,input,select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px 14px;color:inherit;background:var(--card);max-width:100%}
+button,select{cursor:pointer}
+button:hover,a:hover{border-color:var(--accent);color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav{display:flex;gap:5px}
+nav button{padding:9px 18px;font-weight:600;background:transparent;border-color:transparent}
+nav button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#231c19}
+.metrics{color:var(--quiet);gap:8px 25px;font-size:14px}
+.metrics b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{margin:23px 0 12px}
+input{flex:1;min-width:215px}
+input::placeholder{color:var(--quiet)}
+.quiet,#count,small{color:var(--quiet)}
+#count{font-size:13px;margin:0 0 16px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(182px,1fr));gap:18px}
+.tile{padding:0;text-align:left;overflow:hidden;position:relative;display:flex;flex-direction:column;transition:border-color .15s}
+.art{width:100%;aspect-ratio:4/5;display:grid;place-items:center;background:linear-gradient(145deg,#141915,#0d100e);overflow:hidden;position:relative}
+.art img{position:absolute;width:100%;height:100%;object-fit:contain}
+.caption{padding:13px;width:100%}
+.caption b{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.28}
+.caption small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
+.note{background:#173d33;color:var(--mint);border:1px solid #3d6c5e;font-weight:700;font-size:11px;padding:3px 7px;border-radius:5px;position:absolute;bottom:8px;right:8px}
+#next{display:block;margin:24px auto}
+#next[hidden]{display:none}
+footer{padding:18px 0 36px;border-top:1px solid var(--line);font-size:13px;color:var(--quiet)}
+dialog{background:var(--paper);border:1px solid var(--line);border-radius:14px;width:min(94%,1080px);padding:0;max-height:92vh;color:inherit}
+dialog::backdrop{background:#050a07cf}
+.close{position:absolute;top:14px;right:14px;z-index:1;font-size:20px;line-height:1;padding:9px 13px}
+#content{padding:26px;display:grid;grid-template-columns:42% 1fr;gap:28px;overflow-wrap:anywhere}
+.panel{min-width:0}.panel h2{padding-right:40px}
+.viewer{background:#0d100e;display:grid;place-items:center;aspect-ratio:4/5}
+.viewer img{width:100%;max-height:58vh;object-fit:contain;display:block}
+.stack{margin:10px 0;gap:8px}
+.stack button{padding:2px;border-radius:4px}
+.stack button[aria-pressed=true]{border-color:var(--accent)}
+.stack img{display:block;width:60px;height:59px;object-fit:contain}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 5px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{color:var(--quiet);font-weight:500;min-width:92px}
+a{color:var(--accent)}
+summary{cursor:pointer;color:var(--mint);padding:6px 0}
+p{margin:4px 0 11px}
+
+.soundtrack-playlist{font-size:14px;min-width:0}
+.soundtrack-playlist [hidden],.soundtrack-download{display:none}
+.soundtrack-player{padding:14px;background:#121814;border:1px solid var(--line);border-radius:11px}
+.soundtrack-player-header,.soundtrack-timeline,.soundtrack-controls,.soundtrack-transport,.soundtrack-playlist-tools,.soundtrack-controls label{display:flex;align-items:center;gap:8px}
+.soundtrack-player-header,.soundtrack-controls{justify-content:space-between}
+.soundtrack-current-title{margin:0;font-weight:650;font-size:16px}
+.soundtrack-current-credit,.soundtrack-player-status{margin:0;font-size:13px;color:var(--mint)}
+.soundtrack-player-status:empty,.soundtrack-current-credit:empty{display:none}
+.soundtrack-timeline{margin:13px 0;font:12px monospace;color:var(--quiet)}
+.soundtrack-playlist input{min-width:0;padding:0;accent-color:var(--accent);margin:0;cursor:pointer}
+.soundtrack-controls,.soundtrack-playlist-tools{flex-wrap:wrap;font-size:12px;color:var(--quiet)}
+.soundtrack-controls label{max-width:100%}
+.soundtrack-volume input{width:80px}
+.soundtrack-playlist select{padding:6px;min-width:0;font-size:13px}
+.soundtrack-button{display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%}
+.soundtrack-button:disabled{opacity:.35;cursor:default}
+.soundtrack-main-play{width:42px;height:42px;color:var(--paper);background:var(--accent)}
+.soundtrack-main-play:hover{color:var(--paper);background:#ffd4b7}
+.soundtrack-button::before{content:"";background:currentColor;width:14px;height:14px}
+.soundtrack-button[data-icon=play]::before{clip-path:polygon(15% 0,100% 50%,15% 100%)}
+.soundtrack-button[data-icon=pause]::before{background:linear-gradient(90deg,currentColor 34%,transparent 34% 66%,currentColor 66%)}
+.soundtrack-button[data-icon=previous]::before,.soundtrack-button[data-icon=next]::before{clip-path:polygon(100% 4%,100% 96%,17% 54%,17% 96%,0 96%,0 4%,17% 4%,17% 46%)}
+.soundtrack-button[data-icon=next]::before{transform:scaleX(-1)}
+.soundtrack-playlist-bar{display:flex;flex-wrap:wrap;gap:0 16px}
+.soundtrack-playlist-bar details[open]{flex-basis:100%}
+.soundtrack-tracks{list-style:none;padding:0;margin:0;max-height:210px;overflow:auto}
+.soundtrack-track{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px;border-radius:6px;font-size:12px;color:var(--quiet)}
+.soundtrack-track.is-current{background:#173d33}
+.soundtrack-track-name{color:var(--ink);border:0;text-align:left;background:none;padding:0;font-size:14px}
+.soundtrack-track-name small{display:block}
+.soundtrack-credits{margin:0}
+.music-files{font-size:13px}
+@media(max-width:700px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#content{grid-template-columns:1fr;padding:16px;gap:8px}.metrics{gap:4px 12px}nav button{padding:7px 10px}header{height:60px}.brand{font-size:21px}.mark{width:26px;height:26px;font-size:18px;margin-right:6px}input{flex-basis:100%}select{flex:1;min-width:0;padding:10px 6px;font-size:13px}.bar{gap:6px}.caption{padding:9px}.art{aspect-ratio:4/5}.viewer{aspect-ratio:auto;min-height:180px}.viewer img{max-height:45vh}main,header{width:92%}}
+</style></head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">▣</span>GameDB</div>
+<nav aria-label="Computer"><button type="button" aria-pressed="true">Amiga</button><button type="button" aria-pressed="false">Atari ST</button></nav>
+</header>
+<main><h1>Computer library</h1>
+<div class="metrics" id="metrics"></div>
+<div class="bar"><input id="query" type="search" aria-label="Search games" placeholder="Search games, publishers or musicians">
+<select id="market" aria-label="Region"></select>
+<select id="filter" aria-label="Show games"><option value="local">With local artwork</option><option value="all">All games</option><option value="box">Box or package scans</option><option value="audio">With music</option><option value="multi">Multiple subtunes</option><option value="mod">MOD files</option><option value="dw">DW files</option><option value="empty">Without local artwork</option><option value="pending">Awaiting metadata</option><option value="review">Check hardware</option></select>
+</div><div id="count" aria-live="polite"></div><section id="grid" aria-label="Games"></section>
+<button type="button" id="next">Show more</button>
+<footer>Local draft · Hall of Light and Atarimania. Regional evidence also comes from MAME and Libretro. Soundtrack references point to your SNDH and UnExoticA collections.</footer></main>
+<dialog id="detail" aria-labelledby="name"><button type="button" class="close" aria-label="Close">×</button><div id="content"></div></dialog>
+<!--REVIEW_PLAYER-->
+<script type="application/json" id="data">__CATALOG_DATA__</script>
+<script>
+const $=s=>document.querySelector(s),data=JSON.parse($('#data').textContent);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9+]+/g,'');
+const num=n=>n.toLocaleString('en-US');
+const el=(tag,txt,cls)=>{let e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+function img(file,alt){const i=el('img');i.alt=alt;i.loading='lazy';i.src=source.cache+'/'+file;return i}
+function link(text,url){const a=el('a',text);a.href=url;a.target='_blank';a.rel='noreferrer';return a}
+let source,platform,results,index;
+for(const info of Object.values(data))for(const g of info.games){
+    const credits=g.facts.flatMap(([,f])=>[...(f.Audio||[]),...(f['Musician(s)']||[]),...(f.Publisher||[]),...(f.Version||[])]);
+    g.lookup=norm([g.title,...g.names,...g.releases.flatMap(r=>[r[1],r[3]]),...credits,...g.music.map(t=>t.composer)].join(' '));
+    g.dw=g.music.some(t=>t.formats.includes('dw'));
+    g.mod=g.music.some(t=>t.formats.includes('mod'));
+    g.multi=g.music.some(t=>t.tracks.some(track=>track[3]>1));
+}
+function select(label){
+    platform=label;source=data[label];
+    for(const key of ['mod','dw','review']){
+        const option=$('#filter option[value='+key+']');
+        option.hidden=platform!=='Amiga';
+        if(option.hidden&&option.selected)$('#filter').value=key==='review'?'all':'audio'
+    }
+    for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(b.textContent===label));
+    const s=source.summary;
+    $('#metrics').replaceChildren();
+    for(const [n,t] of [[num(s.software),'games'],[num(s.regionalReleases),'regional releases'],[num(s.pages)+' / '+num(s.requested),'catalogue pages'],[num(s.artwork.cached+(s.supplementalArtwork?.images||0)),'local images'],[num(source.games.filter(g=>!g.held&&g.music.length).length),'games with music']]){
+        const item=el('span');item.append(el('b',n),' '+t);$('#metrics').append(item)
+    }
+    const market=$('#market');market.replaceChildren(new Option('All markets',''));
+    for(const m of Object.keys(s.markets))market.add(new Option(m,m));
+    refresh()
+}
+function refresh(){
+    const filter=$('#filter').value, q=norm($('#query').value), market=$('#market').value;
+    results=source.games.filter(g=>(filter==='review'||!g.held)&&(!q||g.lookup.includes(q))&&(!market||g.releases.some(r=>r[0]===market))&&
+        ({all:true,local:g.images.length,box:g.images.some(i=>['box','package'].includes(i[0])),audio:g.music.length,multi:g.multi,dw:g.dw,mod:g.mod,empty:!g.images.length,pending:!g.urls.length,review:g.held})[filter]);
+    $('#grid').replaceChildren();index=0;more()
+}
+function more(){
+    for(const g of results.slice(index,index+42)){
+        const button=el('button',null,'tile'),art=el('span',null,'art'),cap=el('span',null,'caption');
+        if(g.images.length)art.append(img(g.images[0][1],''));else art.append(el('small',g.held?'Check hardware':'No local image'));
+        if(g.music.length)art.append(el('span','♪ '+(g.dw?'DW':g.mod?'MOD':platform==='Amiga'?'Modules':'SNDH'),'note'));
+        cap.append(el('b',g.title),el('small',[g.year,g.publisher||g.genre].filter(Boolean).join(' · ')||platform));
+        button.append(art,cap);button.onclick=()=>openGame(g);$('#grid').append(button);index++
+    }
+    $('#next').hidden=index>=results.length;
+    $('#count').textContent=results.length?num(index)+' of '+num(results.length)+' games':'No matching games. Try another filter.'
+}
+function line(table,k,v){
+    const t=el('tr');t.append(el('th',k),el('td',v));table.append(t)
+}
+function musicPlayer(fields,g){
+    if(!g.music.length)return;
+    fields.append(el('h3','Soundtrack'));
+    const albums=[];
+    if(typeof renderSoundtracks==='function'){
+        for(const t of g.music){
+            const assets=t.tracks.map(([name,format,key,subsongs,defaultSubsong,subsongDurationsMs,slots])=>{
+                const url='/tracks/'+key;
+                const asset={name,format,kind:'track',artist:t.composer,url,subsongs,defaultSubsong,subsongDurationsMs};
+                if(format!=='sndh'&&subsongs>1){
+                    asset.subsongUrls=Array.from({length:subsongs},(_,i)=>url+'/'+(slots?.[i]||i+1)+'.wav');
+                }else if(format!=='sndh'&&subsongs===1){
+                    asset.playbackUrl=url+'/'+(slots?.[0]||1)+'.wav';
+                }
+                return asset
+            }).filter(a=>a.playbackUrl||a.subsongUrls?.length||canPlayVgm(a));
+            if(assets.length)albums.push({title:t.title,collection:t.composer||t.formats.join(', ').toUpperCase(),assets})
+        }
+    }
+    if(albums.length)renderSoundtracks(fields,albums,{compact:true});
+    else fields.append(el('p',g.music.map(t=>[t.title,t.composer,t.formats.join(', ').toUpperCase()].filter(Boolean).join(' · ')).join(' / ')));
+    const files=el('details',null,'music-files');
+    files.append(el('summary','Local files'));
+    for(const t of g.music){
+        for(const path of t.files)files.append(el('p',path));
+        for(const [name,,,n] of t.tracks){
+            if(platform==='Amiga'||n>1)files.append(el('small',name+(n>1?' · '+n+' subtunes':'')),el('br'));
+        }
+    }
+    fields.append(files)
+}
+function openGame(g){
+    const media=el('div'),fields=el('div',null,'panel');
+    const name=el('h2',g.title);name.id='name';fields.append(name);
+    if(g.held)fields.append(el('p','Check hardware and release format.','quiet'));
+    if(g.images.length){
+        const big=el('div',null,'viewer'),caption=el('small'),buttons=el('div',null,'stack');
+        function change(i){
+            const [,path,label,w,h]=g.images[i],url=source.cache+'/'+path;
+            const a=link('',url);a.append(img(path,label));big.replaceChildren(a);
+            caption.textContent=label+' · '+w+' × '+h;
+            [...buttons.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+        }
+        g.images.forEach((v,i)=>{const b=el('button');b.append(img(v[1],v[2]));b.onclick=()=>change(i);buttons.append(b)});
+        change(0);media.append(big,caption,buttons)
+    }else media.append(el('p','No local artwork for this game.','quiet'));
+    fields.append(el('p',[g.year,g.publisher,g.genre].filter(Boolean).join(' · '),'quiet'));
+    if(g.description)fields.append(el('p',g.description));
+    musicPlayer(fields,g);
+    fields.append(el('h3','Releases by region'));
+    const table=el('table');for(const r of g.releases)line(table,r[0],[r[1],r[2],r[3]].filter(Boolean).join(' · '));
+    fields.append(g.releases.length?table:el('p','No documented market yet.','quiet'));
+    if(g.facts.length)fields.append(el('h3','Release details'));
+    for(const [id,f] of g.facts){
+        const info=el('details'),details=el('table');
+        info.open=g.facts.length===1;
+        for(const [k,v] of Object.entries(f))line(details,k,v.join(' · '));
+        info.append(el('summary',id),details);fields.append(info)
+    }
+    if(g.urls.length){
+        fields.append(el('h3','Catalogue records'));const links=el('div',null,'stack');
+        for(const [i,url] of g.urls.entries())links.append(link(platform==='Amiga'?'Hall of Light':'Atarimania #'+url.split('-').pop(),url));
+        fields.append(links)
+    }
+    $('#content').replaceChildren(media,fields);$('#detail').showModal();$('#detail').scrollTop=0
+}
+$('.close').onclick=()=>$('#detail').close();
+$('#detail').onclose=()=>{if(typeof pauseAudio==='function')pauseAudio($('#detail'))};
+$('#detail').onclick=e=>{if(e.target===$('#detail'))$('#detail').close()};
+$('#query').oninput=refresh;$('#market').onchange=refresh;$('#filter').onchange=refresh;$('#next').onclick=more;
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>select(b.textContent);
+const params=new URLSearchParams(location.search);
+select(params.get('platform')==='atarist'?'Atari ST':'Amiga');
+if(params.has('game')){
+    const game=source.games.find(g=>g.key===params.get('game')||g.title===params.get('game'));
+    if(game)openGame(game)
+}
+</script></body></html>

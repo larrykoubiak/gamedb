@@ -20,3 +20,6 @@ data/arcade/
 
 # LaunchBox snapshots and candidate reports
 data/launchbox/
+
+# Private computer coverage snapshots packaged on the deployment host
+gamedb/explorer/assets/reports/

@@ -169,6 +169,57 @@ https://reaganray.com/2019/11/12/video-game-console-logos.html
 Yamaha Copera wordmark displayed from the Melody Land packaging scan at LaunchBox.
 https://gamesdb.launchbox-app.com/games/images/97166-melody-land
 
+Computer catalog wordmarks
+
+Acorn Archimedes, Acorn Electron, Apple II, Apple IIGS, Macintosh, Atari 800,
+Atari ST, Amiga, Commodore 64, Commodore 16, Plus/4, FM-7, FM Towns, MSX,
+PC-88, PC-98, Oric, X1, X68000, TRS-80 Color Computer, ZX81, ZX Spectrum
+and TI-99/4A wordmarks from Fabrice Caruso's ES-theme-Carbon fork.
+BBC Micro, Amstrad CPC and VIC-20 use an earlier revision of the same theme.
+Carbon was created by Rookervik and based on Simple by Nils Bonenberger.
+GameDB rendered the vectors as PNG, isolated the BBC Micro owl and adapted
+the Commodore 64, Commodore 16 and Plus/4 badges for compact display.
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+https://github.com/fabricecaruso/ES-theme-Carbon/tree/248ca99f15f8e023eae7fb6d220d165de327596b/art/logos
+https://github.com/fabricecaruso/ES-theme-Carbon/tree/c4876264bbacad363a6f1717bf9c1feeaefafd38/art/logos
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Commodore PET logo by Commodore Business Machines, vectorized by Dan Patrick
+and rendered as PNG.
+https://commons.wikimedia.org/wiki/File:Commodore_PET_logo-01.svg
+
+IBM lettering extracted from the Personal Computer badge vectorized by DigitalIceAge.
+https://commons.wikimedia.org/wiki/File:IBM_Personal_Computer_badge_recreation.svg
+
+NEC PC-6001 case badge cropped from Darklanlan's photograph.
+https://commons.wikimedia.org/wiki/File:NEC_PC-6001.jpg
+https://creativecommons.org/licenses/by/4.0/
+
+NEC PC-8001 case badge extracted and straightened from a Wikimedia Commons photo.
+https://commons.wikimedia.org/wiki/File:NEC_PC-8001.png
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Thomson MO5 case wordmark extracted from a photograph by Rama and Musée Bolo,
+Wikimedia Commons. GameDB isolated the yellow lettering on transparency.
+https://commons.wikimedia.org/wiki/File:Thomson_MO5-IMG_1732.jpg
+https://creativecommons.org/licenses/by-sa/2.0/fr/
+
+Thomson TO7 case badge extracted from Thomas Conté's photograph, cropped by
+4throck on Wikimedia Commons. GameDB isolated the ink on transparency.
+https://commons.wikimedia.org/wiki/File:Thomson_TO7_(Thomas_Conté)_(cropped).jpg
+https://creativecommons.org/licenses/by-sa/2.0/
+
+Sinclair ZX80 wordmark recreated by TankedThomas (Gare Ltd.) and rendered as PNG.
+The source repository allows non-commercial use with attribution.
+https://github.com/TankedThomas/ZX80/tree/b7e2215558bff4f2959991166cbc01dcd506c6c0
+
+Sinclair QL wordmark extracted from Sinclair Research's QL User Guide cover.
+https://worldofspectrum.net/pub/sinclair/hardware-info/q/QL_UsersGuide.pdf
+
+TRS-80 Model I lettering extracted and straightened from Binarysequence's photograph.
+https://commons.wikimedia.org/wiki/File:Radio_Shack_Tandy_TRS-80_Model_I_Microcomputer.JPG
+https://creativecommons.org/licenses/by-sa/4.0/
+
 Platform icons from RetroArch assets (Libretro contributors), pixel and monochrome themes.
 Source: https://github.com/libretro/retroarch-assets/tree/d9f969054dc7fbb6fa89519036d2b971e0855b51
 License: Creative Commons Attribution 4.0 International.

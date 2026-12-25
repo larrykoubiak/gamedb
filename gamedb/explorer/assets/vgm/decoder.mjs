@@ -184,32 +184,111 @@ async function openZXTune({url, format, libraries, sampleRate, subsong, defaultS
   };
 }
 
-async function openSndh({url, subsong}) {
+// Some large SNDH drivers need longer than ym2149-wasm's initialization limit.
+// Each worker owns a fresh instance, including its private emulated ST memory.
+async function openSlowSndh(bytes, subsong, durations) {
+  const wasm = await readAudioFile(new URL("./atariaudio-c05942f/sndh.wasm", import.meta.url));
+  const {instance} = await WebAssembly.instantiate(wasm);
+  const api = instance.exports;
+  api._initialize();
+  const ptr = api.malloc(bytes.length);
+  if (!ptr) throw new Error("The SNDH file is too large.");
+  new Uint8Array(api.memory.buffer, ptr, bytes.length).set(bytes);
+  const subsongs = api.load(ptr, bytes.length);
+  api.free(ptr);
+  if (!subsongs) throw new Error("The SNDH file could not be opened.");
+  const defaultSubsong = api.first();
+  const tune = subsong || defaultSubsong;
+  const length = api.select_tune(tune);
+  if (length < 0) throw new Error("This song is unavailable.");
+  const sampleRate = 44100;
+  const limit = length || Math.round((durations?.[tune - 1] || 0) * sampleRate / 1000) || Infinity;
+  let position = 0;
+  return {
+    duration: Number.isFinite(limit) ? limit / sampleRate : 0,
+    subsongs, defaultSubsong,
+    seek(seconds) {
+      const target = Math.min(limit, Math.round(seconds * sampleRate));
+      if (target < position) {
+        if (api.select_tune(tune) < 0) throw new Error("Could not rewind this song.");
+        position = 0;
+      }
+      api.skip(target - position);
+      position = target;
+    },
+    render() {
+      const count = Math.min(sampleRate / 4, limit - position);
+      const mono = new Int16Array(api.memory.buffer, api.render(count), count);
+      const samples = new Int16Array(count * 2);
+      for (let i = 0; i < count; i++) samples[2 * i] = samples[2 * i + 1] = mono[i];
+      position += count;
+      return {samples, done: position >= limit, sampleRate};
+    },
+  };
+}
+
+async function openSndh({url, subsong, subsongDurationsMs}) {
   const [module, bytes] = await Promise.all([
     import("./ym2149-0.8.1/ym2149_wasm.js"), readAudioFile(url),
   ]);
   await module.default();
-  const player = new module.Ym2149Player(bytes);
+  let player;
+  try {
+    player = new module.Ym2149Player(bytes);
+  } catch (error) {
+    if (/initialization timed out/i.test(String(error))) {
+      return openSlowSndh(bytes, subsong, subsongDurationsMs);
+    }
+    throw error;
+  }
   const firstSong = player.currentSubsong();
   if (subsong && !player.setSubsong(subsong)) throw new Error("This song is unavailable.");
   player.play();
   const metadata = player.metadata;
-  const duration = metadata.duration_seconds;
+  const nativeDuration = metadata.duration_seconds;
   metadata.free();
   const sampleRate = 44100; // The WASM player outputs mono PCM at 44.1 kHz.
+  // The decoder does not expose a frame count for FRMS-tagged SNDH files.
+  // Bound these by the selected tune's own timer and interrupt count.
+  const taggedMs = subsongDurationsMs?.[(subsong || firstSong) - 1];
+  const duration = nativeDuration || (taggedMs || 0) / 1000;
+  const limit = duration ? Math.round(duration * sampleRate) : Infinity;
+  let position = 0;
   return {
     duration,
     subsongs: player.subsongCount(),
     defaultSubsong: firstSong,
-    seek(position) { player.seek_to_percentage(position / duration); },
+    seek(seconds) {
+      const target = Math.min(limit, Math.round(seconds * sampleRate));
+      if (nativeDuration) {
+        player.seek_to_percentage(seconds / duration);
+        position = target;
+        return;
+      }
+      if (target < position) {
+        // restart() preserves the SNDH machine state. Reload the selected
+        // song to rewind the emulation to its actual first frame.
+        if (!player.setSubsong(subsong || firstSong)) throw new Error("Could not rewind this song.");
+        player.play();
+        position = 0;
+      }
+      // Percentage seeking needs a native duration. Advance this emulation
+      // without queuing the skipped samples for playback.
+      while (position < target) {
+        const skipped = player.generateSamples(Math.min(sampleRate, target - position)).length;
+        if (!skipped) break;
+        position += skipped;
+      }
+    },
     render() {
-      const mono = player.generateSamples(sampleRate / 4);
+      const mono = player.generateSamples(Math.min(sampleRate / 4, limit - position));
+      position += mono.length;
       const samples = new Int16Array(mono.length * 2);
       for (let frame = 0; frame < mono.length; frame++) {
         const value = Math.max(-32768, Math.min(32767, Math.round(mono[frame] * 32768)));
         samples[2 * frame] = samples[2 * frame + 1] = value;
       }
-      return {samples, done: !player.is_playing(), sampleRate};
+      return {samples, done: position >= limit || !player.is_playing(), sampleRate};
     },
   };
 }

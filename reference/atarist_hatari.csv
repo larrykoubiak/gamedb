@@ -1,0 +1,25 @@
+set_key,title,hatari,machine,tos,program,observed
+311b584aee9ae6c5e44687e7d5d072da865b52882c9aad560b6843e62eb94fe3,A Prehistoric Tale,2.6.1,ST,1.02,,Title screen
+467466c042ea82d50e8552e96d36eeca2af4c37210dc30caf55c6f9b8126f76e,Deuteros,2.6.1,ST,1.02,,Title screen
+d06fca4a66808802ca1bf1b668813fb7e8efa1b0446d1d7073e7896809a13326,Captain Blood (Europe),2.6.1,STE,1.06,BLOOD.PRG,Intro
+b8df247658c21003d578d7bd66571d56019b2e713823f1f1e788c50c11da7b75,Captain Blood (United States),2.6.1,ST,1.02,,Gameplay after swapping to disk 2
+1c0625fd7fb0be1385740499a2bb7aa0235560979e685a776246125cf166c465,Amberstar (Europe),2.6.1,STE,1.06,AMBRSTAR.PRG,Intro
+09f20dd217980679a9e7e08b111b6f2f4298bb5f024644ff670791055b133255,Amberstar (Germany),2.6.1,STE,1.06,AMBRSTAR.PRG,Intro
+0ff323117acd51d88e21ab68a5d0a970bcdeac0ae8f70da846924c429bdd499b,1943 - The Battle of Midway (Europe),2.6.1,ST,1.02,,Title screen
+38fecbeec0ad0b0250414e2f11e333ee4b9b45e061fdc2a578fd2c3b18f3e80a,"20,000 Leagues under the Sea (Europe)",2.6.1,STE,1.06,20000.PRG,Title screen
+46fd36f52e9f3fd6684a2228aa056cbdd749f36025465c608a01722dc2ec3737,Bobo (Europe),2.6.1,ST,1.02,,English credits and high-score screen
+6cfd5ce7ccd3788717e2d23cd5708603e48f07a3e4a3f896e060fdde0a1a4b6f,Bobo (France),2.6.1,ST,1.02,,French credits and high-score screen
+7ef9addea2761625cc5498248c84a73535845f5f5e1bed30f58b49a875e1b3de,Zak McKracken (Europe),2.6.1,STE,1.06,ZAK.PRG,Gameplay with disk 2 in drive B and Return at the prompt
+982efeb467e6068fa9b081379924322152b6f14719845ed7855db332b70759a7,Zak McKracken (Europe),2.6.1,STE,1.06,ZAK.PRG,Gameplay with disk 2 in drive B and Return at the prompt
+dab517542a1142347d58490e26ad298f6365d3d7c7585ce2b8c7d555ef62eb64,Zak McKracken (France),2.6.1,STE,1.06,ZAK.PRG,Gameplay with disk 2 in drive B and Return at the prompt
+0eefb35974c7e40ffa38e56582a0238c119e4a0b1d776243caf5a9d6a6bb4013,Gods (Europe),2.6.1,ST,1.02,,Title screen
+e66272a822e21e6b80c45f1440dd7c1ad2a022bb55c15ee844b06228b507201d,Xenon II (Europe),2.6.1,ST,1.02,,Title screen and disk swap prompt
+9cd9e21b35b0eb1e1793e0322e4f43251f99ae4ccae2abf9625ebf5cb7489782,Zork I (Europe),2.6.1,STE,1.06,ZORK.PRG,English opening prompt · revision 88
+1c117e2732589266b21ad76ac994563fd47ca9af350e7f16cfc3b70292ec2530,Zork II (Europe),2.6.1,STE,1.06,ZORK2.PRG,English opening prompt · revision 48
+f3cf70f89641edbe7deb75cb68138a579e7a9b0086da0bdacd5fb23b8ef8a38b,Zork III (Europe),2.6.1,STE,1.06,ZORK3.PRG,English opening scene · release 17
+7d4a83a5f2aee13c673c44d25da90dfa33da2f6475030c205292ff956b773b6b,Dungeon Master (Europe),2.6.1,ST,1.02,,English entrance screen
+f64e36b854807b89045a6bad4f655e6b1bf6fd65f62d84ceea21c018d9fa08ee,Dungeon Master (Germany),2.6.1,ST,1.02,,German entrance screen
+9c1e754903a74832f6c8e73a1a772285ce4a8b63f945a6cb56907a1ffb0ed5a8,Dungeon Master (France),2.6.1,ST,1.02,,French entrance screen
+3798ed22993c7d83b198d307bd56bf254d65a46758702b8a782d3dc38467ecfa,Encyclopedia of War - Ancient Battles,2.6.1,ST,1.02,,Main menu
+20c9d11df5683bcb06cf9047b541308c93365d8980350e0b37ccc571c6d23465,Code Facile,2.6.1,STE,1.06,CODE.PRG,Colour question after pressing Space
+2ee9a61a7356626c35c067aa221fcdf8dcc29adf80c971643a9bf2f8fb333e6e,Énigme à Oxford,2.6.1,STE,1.06,LOADER.TOS,First page of each of the four episodes after pressing Space
