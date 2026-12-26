@@ -10,7 +10,6 @@ from pathlib import Path, PurePosixPath
 import re
 import shutil
 import stat
-import subprocess
 from tempfile import TemporaryDirectory
 from threading import Lock
 from time import monotonic
@@ -18,6 +17,7 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 from gamedb.arcade.resolver import safe_path
 from gamedb.catalog.disc_catalog import DISC_SYSTEMS
+from gamedb.catalog.disc_chd import CD_CODECS, create_cd_chd, rewrite_cue
 
 
 _LOG = logging.getLogger(__name__)
@@ -29,10 +29,7 @@ _SYSTEMS = {
 _DREAMCAST = DISC_SYSTEMS["dreamcast"]
 _HASH = re.compile(r"[0-9a-f]{40}")
 _CACHE_KEY = re.compile(r"[0-9a-f]{64}")
-_CUE_LINE = re.compile(r"([A-Za-z]+)(?:[ \t]+(.*))?")
-_CUE_FILE = re.compile(r'(?:"([^"]+)"|([^"\s]+))[ \t]+(BINARY|MOTOROLA|WAVE)', re.I)
 _GDI_TRACK = re.compile(r'(\d+)[ \t]+(\d+)[ \t]+([04])[ \t]+(2048|2352)[ \t]+(?:"([^"]+)"|([^"\s]+))[ \t]+(\d+)')
-_CD_CODECS = "cdlz,cdzl,cdfl"
 _DESCRIPTOR_LIMIT = 256 * 1024
 _CHUNK_SIZE = 1024 * 1024
 _CACHE_LIMIT = 32 * 1024 ** 3
@@ -96,23 +93,6 @@ def _extract(archive, member, spec, destination):
         raise ValueError(f"Checksum changed for disc archive member {member}")
 
 
-def _cue(lines, track_file):
-    output = []
-    for line in lines:
-        command = _CUE_LINE.fullmatch(line)
-        if not command:
-            raise ValueError("Invalid CUE directive")
-        kind = command[1].upper()
-        if kind == "FILE":
-            reference = _CUE_FILE.fullmatch(command[2] or "")
-            if not reference:
-                raise ValueError("Unsupported CUE track file")
-            output.append(f'FILE "{track_file(reference[1] or reference[2])}" {reference[3].upper()}')
-        else:
-            output.append(kind + (f" {command[2]}" if command[2] else ""))
-    return output
-
-
 def _gdi(lines, track_file):
     if not lines or not re.fullmatch(r"[1-9][0-9]?", lines[0]) or int(lines[0]) != len(lines) - 1:
         raise ValueError("Invalid GDI track count")
@@ -153,7 +133,7 @@ def _extract_disc(source, work):
                 raise ValueError("Invalid disc descriptor")
             text = contents.decode("utf-8-sig", errors="surrogateescape")
             lines = [line.strip() for line in text.splitlines() if line.strip()]
-            rewritten = (_cue if suffix == ".cue" else _gdi)(lines, track_file)
+            rewritten = (rewrite_cue if suffix == ".cue" else _gdi)(lines, track_file)
             if len(extracted) == 1:
                 raise ValueError("Disc descriptor references no tracks")
             input_path.write_text("\n".join(rewritten) + "\n", encoding="utf-8", errors="surrogateescape")
@@ -214,7 +194,7 @@ class ChdCache:
             [str(disc.descriptor), sorted((str(path), file["sha1"], file["size"]) for path, file in disc.files.items())]
             for disc in sources
         ]
-        return hashlib.sha256(json.dumps([1, _CD_CODECS, self._tool_hash, discs]).encode()).hexdigest()
+        return hashlib.sha256(json.dumps([1, CD_CODECS, self._tool_hash, discs]).encode()).hexdigest()
 
     def prepare(self, manifest):
         sources = _disc_sources(manifest) if self.executable else ()
@@ -287,10 +267,7 @@ class ChdCache:
                     self._make_room(sum(record["archiveSize"] for record in records))
                     os.replace(ready, destination)
         except Exception as error:
-            detail = str(error)
-            if isinstance(error, subprocess.CalledProcessError) and error.stderr:
-                detail = error.stderr[-512:].decode(errors="replace").strip()
-            _LOG.warning("CHD preparation failed for %s: %s", key, detail)
+            _LOG.warning("CHD preparation failed for %s: %s", key, error)
             with self._lock:
                 self._failed[key] = monotonic() + _FAILURE_RETRY_SECONDS
         finally:
@@ -299,11 +276,7 @@ class ChdCache:
 
     def _convert(self, image, chd):
         assert self.executable is not None
-        subprocess.run(
-            [self.executable, "createcd", "-i", str(image), "-o", str(chd), "-c", _CD_CODECS, "-np", "2"],
-            check=True, capture_output=True, timeout=600,
-        )
-        subprocess.run([self.executable, "verify", "-i", str(chd)], check=True, capture_output=True, timeout=600)
+        create_cd_chd(image, chd, executable=self.executable)
 
     def _make_room(self, needed):
         if needed > self.max_bytes:

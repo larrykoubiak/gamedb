@@ -2,7 +2,8 @@ from hashlib import sha1, sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from zipfile import ZipFile
+from unittest.mock import patch
+from zipfile import ZIP_STORED, ZipFile
 
 from gamedb.catalog.disc_patching import RAW_CD_SECTOR_SIZE, patch_disc_image, repair_xa_form1_checksums
 from gamedb.catalog.disc_translations import _publish_project
@@ -90,6 +91,24 @@ class DiscTranslationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Patched disc checksum differs"):
                 _publish_project(root, patch_path, review, "Example", signature, files, root, metadata)
             self.assertEqual(list(archive.parent.iterdir()), [archive])
+
+            discs[0]["outputSha1"] = sha1(translated).hexdigest()
+            review["discFormat"] = "chd"
+
+            def convert(image, output, *, codecs):
+                self.assertEqual(codecs, "cdzl,cdfl")
+                self.assertEqual(image.with_suffix(".bin").read_bytes(), translated)
+                self.assertEqual(image.with_suffix(".audio.bin").read_bytes(), audio)
+                output.write_bytes(image.stem.encode())
+
+            with patch("gamedb.catalog.disc_translations.create_cd_chd", side_effect=convert) as conversion:
+                build = _publish_project(root, patch_path, review, "Example", signature, files, root, metadata)
+            self.assertEqual(conversion.call_count, 2)
+            self.assertTrue(build["discSet"]["filename"].endswith(".chd.zip"))
+            with ZipFile(root / "discs" / f"{build['discSet']['sha256']}.zip") as bundle:
+                self.assertEqual(bundle.namelist(), ["disc 1.chd", "disc 2.chd", "Play.m3u"])
+                self.assertEqual(bundle.getinfo("disc 1.chd").compress_type, ZIP_STORED)
+                self.assertEqual(bundle.read("Play.m3u"), b"disc 1.chd\ndisc 2.chd\n")
 
     def test_ppf_records_cannot_extend_the_disc(self):
         with TemporaryDirectory() as directory:

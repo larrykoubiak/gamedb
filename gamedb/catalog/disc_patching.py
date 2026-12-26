@@ -12,7 +12,7 @@ from .patching import PatchError, _delta_header, _ips_edits, _ips_reader, apply_
 
 RAW_CD_SECTOR_SIZE = 2352
 MODE1_USER_DATA_SIZE = 2048
-XDELTA_EXTENSIONS = {".xdelta", ".xdelta3", ".vcdiff"}
+XDELTA_EXTENSIONS = {".xdelta", ".xdelta3", ".xdt", ".vcdiff"}
 DISC_PATCH_EXTENSIONS = XDELTA_EXTENSIONS | {".ppf", ".ips", ".ups"}
 CD_SYNC = bytes.fromhex("00 ff ff ff ff ff ff ff ff ff ff 00")
 XA_CHECKSUM_OFFSET = 2072

@@ -59,7 +59,7 @@ output.chmod(0o755)'; \
 FROM catalog-runtime AS catalog-builder
 
 RUN apt-get update \
-    && apt-get install --yes --no-install-recommends xdelta3 7zip \
+    && apt-get install --yes --no-install-recommends xdelta3 7zip mame-tools \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements-catalog.txt /app/requirements-catalog.txt

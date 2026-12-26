@@ -635,7 +635,7 @@ def _import_translations(source, root, bases, *, platform="snes", report=None):
     return summary
 
 
-def sync_translations(source, root, *, platform="snes", report=None):
+def sync_translations(source, root, *, platform="snes", report=None, workers=1):
     if source.name in (RHDN_CONSOLES[platform], ADDON_CONSOLES.get(platform)) and source.parent.name == "translations":
         source = source.parent.parent
     if platform in DISC_PLATFORMS:
@@ -643,7 +643,7 @@ def sync_translations(source, root, *, platform="snes", report=None):
 
         ProjectEnvironment().load()
         rom_root = Path(os.environ.get("GAMEDB_ROM_ROOT") or "/mnt/synology")
-        return sync_disc_translations(source, root, rom_root, platform=platform, report=report)
+        return sync_disc_translations(source, root, rom_root, platform=platform, report=report, workers=workers)
     database = create_database_engine()
     try:
         with database.begin() as connection:

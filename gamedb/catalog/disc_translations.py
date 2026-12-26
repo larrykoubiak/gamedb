@@ -1,6 +1,7 @@
 """Build reviewed translation sets from published Redump releases."""
 
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from hashlib import file_digest, sha1, sha256
 from html import unescape
@@ -9,7 +10,7 @@ from pathlib import Path
 import re
 from shutil import copyfile, copyfileobj
 from tempfile import TemporaryDirectory
-from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile
+from zipfile import BadZipFile, ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 from libarchive.exception import ArchiveError
 
@@ -19,6 +20,7 @@ from gamedb.exo.media import location_path
 from gamedb.vgm.archives import safe_member
 
 from .disc_catalog import DISC_ADDON_PARENTS, REDUMP_FILES
+from .disc_chd import create_cd_chd, rewrite_cue
 from .disc_patching import (
     DISC_PATCH_EXTENSIONS, MODE1_USER_DATA_SIZE, RAW_CD_SECTOR_SIZE, extract_mode1_iso,
     patch_disc_image, repair_xa_form1_checksums,
@@ -275,6 +277,52 @@ def _build_disc(bundle, members, disc, patches, work, rom_root):
     return cue["name"]
 
 
+def _build_chd_disc(bundle, members, disc, patches, work, rom_root):
+    with TemporaryDirectory(dir=work) as directory:
+        root = Path(directory)
+        verified = root / "verified.zip"
+        with ZipFile(verified, "w") as archive:
+            name = _build_disc(archive, members, disc, patches, root, rom_root)
+        source = root / "image"
+        source.mkdir()
+        with ZipFile(verified) as archive:
+            names = set(archive.namelist())
+            for member in names:
+                # The verified intermediate ZIP contains only flat disc files.
+                if Path(member).name != member or not safe_member(member):
+                    raise ValueError(f"Invalid patched disc member: {member}")
+                with archive.open(member) as stream, (source / member).open("xb") as output:
+                    copyfileobj(stream, output, CHUNK_SIZE)
+        verified.unlink()
+
+        descriptor = source / name
+        referenced = {name}
+        if descriptor.suffix.lower() == ".cue":
+            def track_file(reference):
+                if reference not in names or Path(reference).suffix.lower() not in {".bin", ".iso"}:
+                    raise ValueError(f"Patched CUE references an unavailable track: {reference}")
+                referenced.add(reference)
+                return reference
+
+            lines = descriptor.read_text(encoding="cp1252").splitlines()
+            cue = rewrite_cue([line.strip() for line in lines if line.strip()], track_file)
+            if len(referenced) == 1:
+                raise ValueError("The patched CUE references no tracks")
+            descriptor.write_text("\n".join(cue) + "\n", encoding="utf-8")
+
+        chd = root / descriptor.with_suffix(".chd").name
+        sidecars = sorted(names - referenced)
+        if any(Path(member).suffix.lower() not in {".sbi", ".txt", ".nfo"} for member in sidecars):
+            raise ValueError("The patched disc contains an unreferenced track")
+        if not {chd.name, *sidecars}.isdisjoint(bundle.namelist()):
+            raise ValueError("Conflicting CHD disc member names")
+        create_cd_chd(descriptor, chd, codecs="cdzl,cdfl")
+        for path in (chd, *(source / member for member in sidecars)):
+            with path.open("rb") as stream, bundle.open(path.name, "w", force_zip64=True) as output:
+                copyfileobj(stream, output, CHUNK_SIZE)
+    return chd.name
+
+
 def _store_artifact(directory, temporary, digest):
     directory.mkdir(parents=True, exist_ok=True)
     target = directory / f"{digest}{temporary.suffix.lower()}"
@@ -307,6 +355,9 @@ def _project_archive(source, root, platform, review):
 def _publish_project(root, archive, review, title, signature, files, rom_root, metadata):
     plan = review["discs"]
     build = not review.get("patchOnly")
+    disc_format = review.get("discFormat")
+    if disc_format not in {None, "chd"}:
+        raise ValueError(f"Unsupported patched disc format: {disc_format}")
     for disc in plan:
         _verified_data(files[signature, disc["archiveName"]], disc)
     with TemporaryDirectory(dir=root, prefix=".build-") as directory:
@@ -324,16 +375,19 @@ def _publish_project(root, archive, review, title, signature, files, rom_root, m
         elif build:
             patches = _extract_patches(local_patch, plan, work)
             translated = work / "translated.zip"
-            with ZipFile(translated, "w", compression=ZIP_DEFLATED, compresslevel=1) as bundle:
-                cues = [_build_disc(bundle, files[signature, disc["archiveName"]], disc, patches, work, rom_root)
-                        for disc in plan]
-                if len(cues) > 1:
+            build_disc = _build_chd_disc if disc_format == "chd" else _build_disc
+            compression = ZIP_STORED if disc_format == "chd" else ZIP_DEFLATED
+            with ZipFile(translated, "w", compression=compression, compresslevel=1) as bundle:
+                launches = [build_disc(bundle, files[signature, disc["archiveName"]], disc, patches, work, rom_root)
+                            for disc in plan]
+                if len(launches) > 1:
                     with bundle.open("Play.m3u", "w") as playlist:
-                        playlist.write(("\n".join(cues) + "\n").encode("utf-8"))
+                        playlist.write(("\n".join(launches) + "\n").encode("utf-8"))
             disc_set = _store_artifact(root / "discs", translated, _digest(translated, "sha256"))
         patch = _store_artifact(root / "patches", local_patch, review["archiveSha256"])
     tag = " ".join(item for item in (metadata["language"], metadata["version"]) if item)
-    filename = re.sub(r'[/\\\x00-\x1f\x7f]', "_", f"{title} [{tag}].zip")
+    extension = ".chd.zip" if disc_format == "chd" else ".zip"
+    filename = re.sub(r'[/\\\x00-\x1f\x7f]', "_", f"{title} [{tag}]{extension}")
     fingerprint = f"disc-set\0{signature}\0{patch['sha256']}\0" + (disc_set["sha256"] if build else "")
     return {
         **metadata, **patch, "key": sha256(fingerprint.encode()).hexdigest(), "signatures": [signature],
@@ -345,7 +399,7 @@ def _publish_project(root, archive, review, title, signature, files, rom_root, m
     }
 
 
-def sync_disc_translations(source, root, rom_root, *, platform, report=None):
+def sync_disc_translations(source, root, rom_root, *, platform, report=None, workers=1):
     review_path = PROJECT_ROOT / "reference" / f"{platform}_translation_reviews.json"
     reviews = json.loads(review_path.read_text(encoding="utf-8"))["projects"]
     console_keys = {row["consolekey"]: row["consoleid"] for row in _dump_rows(source, "console")}
@@ -366,8 +420,9 @@ def sync_disc_translations(source, root, rom_root, *, platform, report=None):
     if platform == "playstation":
         reviews = {key: project for key, project in reviews.items() if project.get("market", "NA") in markets}
     root.mkdir(parents=True, exist_ok=True)
-    records, failures = [], {}
-    for project, review in reviews.items():
+
+    def build_project(item):
+        project, review = item
         try:
             row = rows.get(str(review.get("rhdnId", project)))
             names = tuple(disc["archiveName"] for disc in review["discs"])
@@ -384,9 +439,17 @@ def sync_disc_translations(source, root, rom_root, *, platform, report=None):
             } if row else {**review["projectMetadata"], "title": title}
             if source_url := review.get("sourceUrl"):
                 metadata["sourceUrl"] = source_url
-            records.append(_publish_project(root, archive, review, title, signature, files, rom_root, metadata))
+            return project, _publish_project(root, archive, review, title, signature, files, rom_root, metadata), None
         except (ArchiveError, BadZipFile, KeyError, NotImplementedError, OSError, RuntimeError, ValueError) as error:
-            failures[project] = str(error)
+            return project, None, str(error)
+
+    records, failures = [], {}
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        for project, record, error in executor.map(build_project, reviews.items()):
+            if record is None:
+                failures[project] = error
+            else:
+                records.append(record)
 
     records.sort(key=translation_order)
     builds = [record for record in records if record.get("discSet")]

@@ -217,6 +217,7 @@ def main(argv=None) -> int:
     ps_translations.add_argument("--source", required=True, type=Path, help="RHDN backup root or translations/psx directory")
     ps_translations.add_argument("--root", type=Path, help="Local patch and disc library (default: data/media/translations/playstation)")
     ps_translations.add_argument("--report", type=Path, help="Write the list of verified builds and failures")
+    ps_translations.add_argument("--workers", type=int, default=1, help="Number of disc sets to build concurrently")
     translation_commands = {"snes": translations, "megadrive": md_translations, "nes": nes_translations,
                             "playstation": ps_translations}
     from .translations import HANDHELD_PATCH_SOURCES
@@ -319,7 +320,8 @@ def main(argv=None) -> int:
         command = translation_commands[platform]
         try:
             result = sync_translations(args.source, args.root or translation_roots()[platform],
-                                       platform=platform, report=getattr(args, "report", None))
+                                       platform=platform, report=getattr(args, "report", None),
+                                       workers=getattr(args, "workers", 1))
         except (OSError, ValueError) as error:
             command.error(str(error))
         print(json.dumps(result, indent=2, ensure_ascii=False))

@@ -861,6 +861,7 @@ libarchive cannot read. [Reviewed disc builds](reference/playstation_translation
 ```sh
 python -m gamedb sync-playstation-translations \
   --source /mnt/synology/backup2/romhacking.net-20240801/translations/psx \
+  --workers 3 \
   --report data/logs/playstation-retail/translations.json
 ```
 
@@ -874,8 +875,10 @@ input track hashes and patch archive hashes pass verification. Projects marked
 **Download disc set** button that uses the GameDB API key. GameDB checks
 the original and patched tracks against pinned SHA-1
 values and recalculates XA sector checksums in the reviewed PPF builds.
-It keeps the original CUE sheets and audio tracks and includes
-`Play.m3u` in multi-disc ZIPs. The library lives in
+Reviews with `discFormat` set to `chd` convert the checked patched disc with
+`chdman` and verify the resulting CHD. The original CUE layout and unchanged
+audio tracks carry through the conversion. Multi-disc ZIPs include `Play.m3u`
+with the launch files in disc order. The library lives in
 `data/media/translations/playstation` and both Compose configurations mount it
 read-only in Explorer. Set `GAMEDB_PLAYSTATION_TRANSLATION_ROOT` when running
 Explorer with a library in another directory. [CD-ROM XA sector format](https://www.ecma-international.org/wp-content/uploads/ECMA-168_2nd_edition_december_1994.pdf)
