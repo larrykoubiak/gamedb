@@ -35,7 +35,8 @@ from gamedb.explorer.joshw_audio import JOSHW_AUDIO_PATH, JoshwAudioCache, cache
 from gamedb.explorer.manuals import manual_roots
 from gamedb.explorer.previews import ArtworkPreviewCache
 from gamedb.explorer.related_media import (
-    add_local_manuals, add_local_translations, add_translation_availability, serve as serve_related_media,
+    add_local_manuals, add_local_translations, add_translation_availability, scope_retail_soundtracks,
+    serve as serve_related_media,
     serve_retail_manual, serve_retail_manual_pages, serve_retail_translation, serve_retail_translation_rom, serve_vgm,
     translation_index_revision,
 )
@@ -59,6 +60,9 @@ USERNAME = re.compile(r"[A-Za-z0-9_.-]{1,64}")
 SYSTEM_TITLES = re.compile(r"/api/systems/([0-9]+)/titles")
 SOFTWARE_RELEASES = re.compile(r"/api/software/([0-9]+)/releases")
 SOFTWARE_VGM = re.compile(r"/api/(?:v1/)?software/([0-9]+)/soundtracks")
+VGM_ASSET = re.compile(
+    r"/related-media/vgm/(?:(" + "|".join((*RETAIL_PLATFORMS, *COMPUTER_CATALOGS)) + r")/)?([0-9a-f]{64})"
+)
 RETAIL_SYSTEM = "(" + "|".join(RETAIL_PLATFORMS) + ")"
 V2_COMPUTERS = COMPUTER_CATALOGS | exo_pc.LABELS
 V2_CATALOG_SYSTEM = "(" + "|".join((*V2_CATALOG_PLATFORMS, *V2_COMPUTERS)) + ")"
@@ -351,14 +355,15 @@ class ExplorerHandler(BaseHTTPRequestHandler):
                 if detail is None:
                     return self.send_error(HTTPStatus.NOT_FOUND)
                 return self._json_response(detail)
-            vgm_asset = re.fullmatch(r"/related-media/vgm/([0-9a-f]{64})", parsed.path)
-            if vgm_asset:
+            if vgm_asset := VGM_ASSET.fullmatch(parsed.path):
+                platform, key = vgm_asset.groups()
                 if "subsong" in query:
                     selection = query["subsong"][0]
                     if not re.fullmatch("[1-9][0-9]{0,3}", selection):
                         return self.send_error(HTTPStatus.NOT_FOUND)
-                    return serve_module_subsong(self, self.server.repository.vgm_asset(vgm_asset[1]), int(selection))
-                return serve_vgm(self, vgm_asset[1], flac=query.get("audio") == ["flac"])
+                    asset = self.server.repository.vgm_asset(key, platform=platform)
+                    return serve_module_subsong(self, asset, int(selection))
+                return serve_vgm(self, key, platform=platform, flac=query.get("audio") == ["flac"])
             if joshw := JOSHW_AUDIO_PATH.fullmatch(parsed.path):
                 return serve_joshw_audio(self, *joshw.groups(), flac=query.get("audio") == ["flac"])
             if disc_audio := DISC_AUDIO_PATH.fullmatch(parsed.path):
@@ -399,8 +404,7 @@ class ExplorerHandler(BaseHTTPRequestHandler):
                 if platform in V2_COMPUTERS:
                     if not self.server.vgm_root:
                         catalog.pop("soundtracks", None)
-                    return self._json_response(catalog)
-                if game_key is not None:
+                elif game_key is not None:
                     self._add_retail_install_urls(catalog["game"])
                     add_local_manuals(catalog["game"], self.server.retail_manual_roots[platform], platform)
                     for media_platform, root in self._translation_sources(platform):
@@ -411,6 +415,7 @@ class ExplorerHandler(BaseHTTPRequestHandler):
                         catalog["soundtracks"] = cached_joshw_albums(self.server.joshw_audio, platform, catalog["game"])
                     if albums := disc_soundtracks(self, platform, catalog["game"]):
                         catalog.setdefault("soundtracks", []).extend(albums)
+                scope_retail_soundtracks(catalog.get("soundtracks", ()), platform)
                 return self._json_response(catalog)
             if parsed.path == "/api/capabilities":
                 published = set(self.server.repository.published_retail_platforms(catalog_only=True))

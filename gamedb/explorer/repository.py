@@ -54,6 +54,12 @@ def quote_sql_text(value: str) -> str:
     return "'" + value.replace("'", "''") + "'"
 
 
+def _table_presence_sql(tables):
+    # Keep one flag per table in order, even beyond PostgreSQL's 100 function arguments.
+    flags = ", ".join(f"to_regclass({quote_sql_text(table)}) IS NOT NULL" for table in tables)
+    return f"to_jsonb(ARRAY[{flags}]::boolean[])"
+
+
 def with_source_facts(native, fields, source_list, revision, prefer_source=False):
     """Choose values from the preferred edition and retain the other provider's claims."""
     groups = {fact["key"]: dict(fact) for fact in native}
@@ -783,30 +789,33 @@ class CatalogRepository:
             for album in albums if album["assets"]
         ])
 
-    def vgm_asset(self, key):
+    def vgm_asset(self, key, *, platform=None):
         if not re.fullmatch(r"[a-f0-9]{64}", key):
             raise ValueError("Invalid VGM asset key")
-        tables = [retail_tables(platform)[2] for platform in (*RETAIL_PLATFORMS, *COMPUTER_CATALOGS)]
-        existence = ", ".join(f"to_regclass('{table}') IS NOT NULL" for table in tables)
+        # A retail page knows its catalog. Older links and archive pages have only the asset key.
+        platforms = (platform,) if platform is not None else (*RETAIL_PLATFORMS, *COMPUTER_CATALOGS)
+        tables = [retail_tables(p)[2] for p in platforms]
         present = self._read_listing(f"""
             SELECT CASE WHEN to_regclass('vgm.asset') IS NOT NULL
-                        THEN jsonb_build_array({existence}) END
+                        THEN {_table_presence_sql(tables)} END
         """)
         if present is None:
             return None
-        retail_link = "\n".join(
-            f"OR EXISTS (SELECT FROM {table} retail WHERE retail.soundtrack_key = soundtrack.key)"
+        visible = ["soundtrack.target_key IS NOT NULL"] if platform is None else []
+        visible.extend(
+            f"EXISTS (SELECT FROM {table} retail WHERE retail.soundtrack_key = soundtrack.key)"
             for table, exists in zip(tables, present, strict=True) if exists
         )
+        if not visible:
+            return None
         return self._read_listing(SqlTemplate(QUERY_DIRECTORY / "vgm_location.sql").render(
-            asset_key=quote_sql_text(key), retail_link=retail_link,
+            asset_key=quote_sql_text(key), visible="\n       OR ".join(visible),
         ))
 
     def launchbox_image(self, relative_path):
         path = quote_sql_text(relative_path)
         tables = [retail_tables(platform)[1] for platform in RETAIL_PLATFORMS]
-        existence = ", ".join(f"to_regclass('{table}') IS NOT NULL" for table in tables)
-        present = self._read_listing(f"SELECT jsonb_build_array({existence})")
+        present = self._read_listing(f"SELECT {_table_presence_sql(tables)}")
         choices = [f"SELECT jsonb_build_object('fileName',filename,'crc32',crc32) FROM {table} WHERE path = {path}"
                    for table, exists in zip(tables, present, strict=True) if exists]
         if choices:

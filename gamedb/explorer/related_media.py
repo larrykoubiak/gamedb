@@ -56,11 +56,25 @@ def serve(handler, key, *, revision=None, preview_size=None):
     return _serve_file(handler, key, handler.server.exo_root, asset, revision, preview_size)
 
 
-def serve_vgm(handler, key, *, flac=False):
+def scope_retail_soundtracks(albums, platform):
+    """Include the publishing catalog on VGM links, including converted tracks and subtunes."""
+    def scoped(url):
+        return re.sub(r"^/related-media/vgm/(?=[a-f0-9]{64}(?:\?|$))", f"/related-media/vgm/{platform}/", url)
+
+    for album in albums:
+        for asset in album.get("assets", ()):
+            for field in ("url", "playbackUrl"):
+                if asset.get(field):
+                    asset[field] = scoped(asset[field])
+            if asset.get("subsongUrls"):
+                asset["subsongUrls"] = [scoped(url) for url in asset["subsongUrls"]]
+
+
+def serve_vgm(handler, key, *, platform=None, flac=False):
     root = handler.server.vgm_root
     if root is None:
         return handler.send_error(HTTPStatus.NOT_FOUND)
-    location = handler.server.repository.vgm_asset(key)
+    location = handler.server.repository.vgm_asset(key, platform=platform)
     if not location:
         return handler.send_error(HTTPStatus.NOT_FOUND)
     return serve_vgm_file(handler, root, key, location, flac=flac)
