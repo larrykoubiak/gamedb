@@ -20,13 +20,15 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from gamedb.arcade.bundle import prepare_manifest, public_manifest, write_bundle
 from gamedb.arcade.flycast import flycast_disc, flycast_manifest
+from gamedb.catalog.arcade_artwork import KINDS as ARCADE_IMAGE_KINDS
 from gamedb.catalog.disc_catalog import DISC_ADDON_PARENTS
 from gamedb.catalog.computer_publication import COMPUTER_IMAGE
-from gamedb.catalog.retail import COMPUTER_CATALOGS, RETAIL_PLATFORMS, V2_CATALOG_PLATFORMS
+from gamedb.catalog.retail import ARCADE_CATALOGS, COMPUTER_CATALOGS, RETAIL_PLATFORMS, V2_CATALOG_PLATFORMS
 from gamedb.catalog.translations import TRANSLATION_PLATFORMS, translation_roots
 from gamedb.config import ProjectEnvironment
 from gamedb.database import create_database_engine
 from gamedb.explorer import computer_disks
+from gamedb.explorer.arcade_home import arcade_home, arcade_wordmarks
 from gamedb.explorer.cache import JsonResponseCache
 from gamedb.explorer.chd import ChdCache
 from gamedb.explorer.computer_music import serve_module_subsong
@@ -65,7 +67,8 @@ VGM_ASSET = re.compile(
 )
 RETAIL_SYSTEM = "(" + "|".join(RETAIL_PLATFORMS) + ")"
 V2_COMPUTERS = COMPUTER_CATALOGS | exo_pc.LABELS
-V2_CATALOG_SYSTEM = "(" + "|".join((*V2_CATALOG_PLATFORMS, *V2_COMPUTERS)) + ")"
+V2_EDITIONS = V2_COMPUTERS | ARCADE_CATALOGS
+V2_CATALOG_SYSTEM = "(" + "|".join((*V2_CATALOG_PLATFORMS, *V2_EDITIONS)) + ")"
 RETAIL_API = re.compile(rf"/api/{V2_CATALOG_SYSTEM}-retail")
 RETAIL_PAGE = re.compile(rf"/catalog/{V2_CATALOG_SYSTEM}")
 RETAIL_MANUAL_PATH = rf"{RETAIL_SYSTEM}-manual/([0-9a-f]{{64}})"
@@ -122,7 +125,7 @@ VGM_STATIC_TYPES = {
 def _library_home(body, repository):
     published = set(repository.published_retail_platforms(catalog_only=True))
     computers = published.intersection(V2_COMPUTERS)
-    backed = set(repository.locally_backed_retail_platforms(published - computers)) | computers
+    backed = set(repository.locally_backed_retail_platforms(published - V2_EDITIONS.keys())) | computers
     archive_keys = None
     page = BeautifulSoup(body, "html.parser")
     # A single computer catalogue can replace multiple V1 system links.
@@ -164,6 +167,7 @@ def _library_home(body, repository):
         computers.decompose()
         if jump := page.select_one('.home-jump[href="#computers"]'):
             jump.decompose()
+    arcade_home(page, repository.arcade_summary() if "arcade" in published else None)
     return page.encode("utf-8")
 
 
@@ -396,12 +400,12 @@ class ExplorerHandler(BaseHTTPRequestHandler):
                     return self._retail_browse_response(platform)
                 catalog = self.server.repository.retail_catalog(platform, game_key=game_key)
                 if catalog is None:
-                    label = (V2_COMPUTERS | RETAIL_PLATFORMS)[platform]
+                    label = (V2_EDITIONS | RETAIL_PLATFORMS)[platform]
                     error = f"This {label} catalog entry could not be found." if game_key is not None else (
                         f"The {label} retail catalog has not been published."
                     )
                     return self._json_response({"error": error}, HTTPStatus.NOT_FOUND)
-                if platform in V2_COMPUTERS:
+                if platform in V2_EDITIONS:
                     if not self.server.vgm_root:
                         catalog.pop("soundtracks", None)
                 elif game_key is not None:
@@ -422,7 +426,7 @@ class ExplorerHandler(BaseHTTPRequestHandler):
                 return self._json_response({
                     "softwareCorrections": self.server.corrections_enabled,
                     "vgm": bool(self.server.vgm_root),
-                    **{f"{platform}Retail": platform in published for platform in (*RETAIL_PLATFORMS, *V2_COMPUTERS)},
+                    **{f"{platform}Retail": platform in published for platform in (*RETAIL_PLATFORMS, *V2_EDITIONS)},
                 })
             if parsed.path == "/api/metadata-options":
                 system_id = query.get("system_id", [""])[0]
@@ -707,7 +711,7 @@ class ExplorerHandler(BaseHTTPRequestHandler):
         revision = current_revision()
         if revision[0] is None:
             return self._json_response(
-                {"error": f"The {(V2_COMPUTERS | RETAIL_PLATFORMS)[platform]} catalog has not been published."},
+                {"error": f"The {(V2_EDITIONS | RETAIL_PLATFORMS)[platform]} catalog has not been published."},
                 HTTPStatus.NOT_FOUND,
             )
 
@@ -715,6 +719,8 @@ class ExplorerHandler(BaseHTTPRequestHandler):
             catalog = repository.retail_browse(platform)
             if catalog is None:
                 raise CatalogChanged()
+            if platform == "arcade":
+                catalog["summary"]["wordmarks"] = arcade_wordmarks(catalog["summary"])
             if roots:
                 add_translation_availability(catalog["games"], roots[0], roots[1:])
             if current_revision() != revision:
@@ -807,7 +813,7 @@ class ExplorerHandler(BaseHTTPRequestHandler):
                     return self.send_error(HTTPStatus.NOT_FOUND)
             elif decoded.startswith("launchbox/"):
                 parts = decoded.split("/")
-                if len(parts) != 3 or parts[1] not in {"boxart", "snap", "title", "logo"} or not valid_filename(parts[2]):
+                if len(parts) != 3 or parts[1] not in ARCADE_IMAGE_KINDS.values() or not valid_filename(parts[2]):
                     raise ValueError("Invalid LaunchBox media path")
                 asset = self.server.repository.launchbox_image(decoded)
                 if not asset:

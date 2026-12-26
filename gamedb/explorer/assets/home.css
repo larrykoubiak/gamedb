@@ -113,7 +113,8 @@
 }
 
 .handheld-section,
-.computer-section {
+.computer-section,
+.arcade-section {
   margin-top: clamp(1.2rem, 2.5vw, 1.7rem);
 }
 
@@ -159,6 +160,7 @@
 }
 
 [data-era="2nd"],
+[data-era="8bit"],
 [data-era="1970s"] {
   --era-accent: #e7bf7f;
   --era-band: #362e22;
@@ -166,6 +168,7 @@
 }
 
 [data-era="3rd"],
+[data-era="16bit"],
 [data-era="1980s-8-bit"] {
   --era-accent: #efa992;
   --era-band: #392924;
@@ -173,19 +176,22 @@
 }
 
 [data-era="4th"],
+[data-era="advanced"],
 [data-era="16-32-bit-computers"] {
   --era-accent: #a8cfb3;
   --era-band: #26362d;
   --era-wash: #212b25;
 }
 
-[data-era="5th"] {
+[data-era="5th"],
+[data-era="3d"] {
   --era-accent: #a9c5ec;
   --era-band: #27333e;
   --era-wash: #222831;
 }
 
-[data-era="6th"] {
+[data-era="6th"],
+[data-era="modern"] {
   --era-accent: #d6b7e7;
   --era-band: #342b38;
   --era-wash: #28242d;
@@ -380,6 +386,47 @@
   color: var(--era-accent);
 }
 
+.arcade-section .catalog-count { margin-inline-start: auto; }
+.arcade-matrix th a { color: inherit; text-decoration: none; }
+.arcade-matrix th a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.arcade-matrix tbody th { vertical-align: middle; }
+.arcade-group {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .4rem;
+}
+.arcade-group .arcade-art {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: .25rem;
+}
+.arcade-group .arcade-art:has(sup) { padding-inline-end: 1.4rem; }
+.arcade-group sup {
+  position: absolute;
+  top: .22rem;
+  right: .22rem;
+  font: 600 .65rem/1 var(--font-mono);
+}
+.arcade-group small {
+  padding-inline-end: .18rem;
+  color: var(--era-accent);
+  font: 600 .82rem/1 var(--font-mono);
+}
+.arcade-machines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.2rem;
+  margin-block-start: .9rem;
+}
+.arcade-machines a {
+  color: var(--home-muted);
+  text-decoration: none;
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+}
+.arcade-machines a:hover { color: var(--home-highlight); }
+
 #no-retail-catalogs {
   color: var(--home-muted);
 }
@@ -389,11 +436,13 @@
 }
 
 @media (width > 71rem) {
-  .handheld-matrix {
+  .handheld-matrix,
+  .arcade-matrix {
     overflow: clip;
   }
 
-  .handheld-matrix thead th {
+  .handheld-matrix thead th,
+  .arcade-matrix thead th {
     position: sticky;
     top: 0;
     z-index: 3;
@@ -460,6 +509,13 @@
     font: 600 .67rem/1.2 var(--font-mono);
     content: var(--era-label, attr(data-era) " gen");
   }
+  .arcade-matrix .arcade-group { row-gap: .3rem; padding-top: .4rem; }
+  .arcade-matrix .arcade-group::before {
+    content: attr(data-generation);
+    margin: 0 .16rem;
+  }
+  .arcade-group small { grid-column: 2; grid-row: 1; }
+  .arcade-group span { grid-column: 1 / -1; }
 }
 
 @media (max-width: 42rem) {

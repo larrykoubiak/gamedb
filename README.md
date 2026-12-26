@@ -154,6 +154,88 @@ The catalog uses the indexed VGM library for cartridge and DS music. PSP
 game pages also offer matching JoshW archives and load their supported tracks
 on demand.
 
+## Arcade catalog
+
+The [Arcade section](http://larry-tower:8000/#arcade) has one link per
+manufacturer and technology group. The manufacturer name opens the whole
+row. A column heading opens all the groups in that column.
+Pinball, mechanical games, fruit machines and slots have separate links below.
+
+Each cell shows a [platform wordmark](gamedb/explorer/assets/system-icon-credits.txt)
+and the total number of titles in the group. A small `+2` means the board
+menu has two more choices. For example,
+[Sega’s scaling and late 2D group](http://larry-tower:8000/catalog/arcade?maker=sega&generation=advanced)
+includes Super Scaler, System 32 and System H1. Use **All boards** to narrow
+the selection to [Super Scaler](http://larry-tower:8000/catalog/arcade?maker=sega&generation=advanced&hardware=superscaler).
+
+Build the snapshot from the current arcade inventory after
+[arcade import and catalog rebuild](#arcade-import-and-installation).
+Omit `--publish` to preview the JSON report. Changes to
+[board assignments](reference/arcade_boards.csv) only need this command.
+
+```sh
+python -m gamedb seed-arcade --report data/logs/arcade-retail.json --publish
+```
+
+The five generations roughly follow improvements in graphics and storage.
+Early and 8-bit boards give way to 16-bit 2D, sprite scaling and later 2D,
+polygon hardware, then the disc and PC era. Board capabilities take priority
+over dates and CPU width. For example, CPS-3 stays with late 2D while
+[Hard Drivin’](https://github.com/mamedev/mame/blob/mame0285/src/mame/atari/harddriv.cpp)
+joins the polygon group.
+
+The seeder checks dedicated systems, BIOS names and the MAME parent driver
+in that order. Where those give no match it looks for storage such as CD-ROM,
+hard drives or CompactFlash, then uses the main CPU, release year or decade.
+
+Each game lists its regional releases, revisions and clones. Search by
+alternate title or set name, then filter the table by region. A search for
+[`outrundxj`](http://larry-tower:8000/catalog/arcade?q=outrundxj) opens
+Out Run with the Japanese deluxe set first when you select the result.
+Unspecified regions stay blank. A shared set has one row with separate
+MAME and FBNeo links. Complete sets also offer their own bundle downloads.
+
+MAME supplies the parent, set title and clone status when both sources
+describe a set. Matching FBNeo families use the same parent shortname,
+board, title and year, with [reviewed exceptions](reference/arcade_fbneo.csv)
+for different spellings or dates. Dedicated arcade releases join a family
+when the title identifies one game on the same board. The
+[family list](reference/arcade_families.csv) covers additional regional
+parents, hardware editions and local names. Earlier links still open the
+grouped entry.
+
+Cards prefer arcade flyers. The gallery can also show the cabinet, marquee,
+control panel, gameplay, title screen, box art and logo. The archive and the
+latest [LaunchBox image import](#launchbox-artwork-fallback) supply the initial
+selection. [Reviewed LaunchBox matches](reference/arcade_launchbox.csv)
+distinguish pinball tables from video games with the same name. The Explorer
+checks each download against the imported CRC32 or a
+[reviewed checksum](reference/launchbox_retail_image_checksums.json) for that
+exact file and previous CRC32.
+
+[Supplemental artwork](reference/arcade_artwork.csv) fills empty gallery slots.
+Each row names the MAME set, the original filename and the SHA-1 of the image.
+A regional screenshot can stand in for a blank parent screen only when that
+set still belongs to the game. The selection excludes MAME placeholders,
+boot errors and generic manufacturer logos.
+
+On a new Explorer host, copy the existing `catalog/arcade` directory under the
+Libretro thumbnail root, or install the selection from unpacked packs. Use
+`snap`, `titles` and `cabinets` from AntoPISA’s [progetto-SNAPS screenshots](https://www.progettosnaps.net/snapshots/)
+and [cabinet photos](https://www.progettosnaps.net/cabinets/) through 0.289,
+plus `flyers`, `marquees` and `cpanel` from [MAME EXTRAs 0.279](https://archive.org/download/mame_extras-0.279/mame_extras-0.279.tar/).
+Only the selected PNG files are needed. The command without a source directory
+verifies the installed images. Both commands accept `--root` for a different
+thumbnail mount.
+
+```sh
+python -m scripts.install_arcade_artwork data/media/cache/arcade-artwork
+python -m scripts.install_arcade_artwork
+```
+
+Publishing leaves the software identities, installation manifests and dedicated
+[Neo Geo catalog](#neo-geo-retail-catalog) unchanged.
+
 ## Computer software rosters
 
 The [computer library](#computer-metadata-artwork-and-local-soundtracks)
@@ -402,6 +484,32 @@ The builder looks for a complete edition in TOSEC first, then in
 must have a good dump status and match the listed size, format and SHA-1.
 Multi-disk sets follow the software list order. The library records modified
 dumps and keeps WAV cassette captures separate from floppy formats.
+
+### ZX Spectrum and Amstrad CPC soundtracks
+
+The [reviewed soundtrack list](reference/computer_ay_music.csv) maps each
+local file to a game title on its own platform. The Spectrum uses
+`ProjectAY/Spectrum/Games`. The CPC uses `ProjectAY/CPC/Games` and
+`CPC-ym`. Keep the original file names, including case, so the inventory
+keys agree with the installed VGM index. The optional track and composer
+columns supply labels and credit corrections.
+
+```sh
+for platform in spectrum cpc; do
+  python -m gamedb prepare-computer-media "$platform" --vgm-root "/mnt/synology/music/VGM/By Format"
+done
+python -m gamedb.catalog.computer_publication data/logs/computer-retail \
+  --platform spectrum --platform cpc --disk-library /mnt/synology
+```
+
+Add `--publish` to the last command to update both catalogs together.
+The [Spectrum music filter](http://larry-tower:8000/catalog/spectrum?media=music)
+and [CPC music filter](http://larry-tower:8000/catalog/cpc?media=music)
+show games with a linked score. ZXTune plays the original files in the
+browser, including LHA-compressed YM files. AY song names, durations and
+the default song come from the file header. The CPC player groups separate
+YM tracks into one playlist. Selecting **AY files** or **YM files** opens
+that version first when a game has both.
 
 ### Filling computer descriptions and artwork gaps
 

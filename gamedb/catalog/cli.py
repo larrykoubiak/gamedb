@@ -136,6 +136,7 @@ def main(argv=None) -> int:
                   platforms=CLASSIC_CARTRIDGE_PLATFORMS, aliases=("seed-second-generation",))
     _seed_command(commands, "handheld", ("handhelds", "seed_handheld"), "Build a handheld retail catalog",
                   platforms=HANDHELD_PLATFORMS)
+    _seed_command(commands, "arcade", ("arcade", "seed_arcade"), "Group arcade games by board and generation", sources=False)
     computer = commands.add_parser("prepare-computer", help="Prepare a regional computer software roster")
     computer.add_argument("platform", choices=COMPUTER_PLATFORMS)
     computer.add_argument("--report", type=Path, required=True, help="Write the regional roster as JSON")

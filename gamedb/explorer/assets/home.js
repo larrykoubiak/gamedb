@@ -4,6 +4,11 @@ const visibleCard = ".catalog-card:not([hidden])";
 function showCatalogs(capabilities = {}) {
   let totalRetail = 0;
   for (const section of catalogSections) {
+    // The arcade cards are filters on one published catalog.
+    if (section.classList.contains("arcade-section")) {
+      totalRetail++;
+      continue;
+    }
     const matrix = section.querySelector(".system-matrix");
     const computers = section.classList.contains("computer-section");
     let retail = 0;

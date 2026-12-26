@@ -1,0 +1,665 @@
+board,family,year,title,platform,database_id,launchbox_title
+pinball-advanced,24_150,2009,24 v1.50,Pinball,137087,24
+others-16bit,aafb,1989,All American Football,Arcade,7838,All American Football
+pinball-16bit,aar_101,1992,Aaron Spelling (1.01),Pinball,181299,Aaron Spelling
+pinball-8bit,aavenger,1977,Airborne Avenger,Pinball,162058,Airborne Avenger
+pinball-16bit,abv106,1996,Airborne (1.6),Pinball,177188,Airborne (Capcom)
+pinball-8bit,afm_113,1995,"Attack From Mars (1.13, Free play)",Pinball,127486,Attack from Mars
+pinball-8bit,aftor,1984,Af-Tor,Pinball,195143,Af-Tor
+pinball-8bit,agent777,1984,Agents 777,Pinball,195714,Agents 777
+pinball-8bit,agsoccer,1991,"A.G. Soccer Ball (R18u, 2.5L sound)",Pinball,202052,A.G. Soccer-Ball
+pinball-8bit,alcapone,1981,Al Capone,Pinball,461840,Al Capone
+pinball-8bit,algar_l1,1980,Algar (L-1),Pinball,183986,Algar
+pinball-8bit,ali,1980,Ali,Pinball,192435,Ali
+pinball-8bit,alienstr,1984,Alien Star,Pinball,195036,Alien Star
+pinball-8bit,alpok_l6,1980,Alien Poker (L-6),Pinball,194797,Alien Poker
+pinball-8bit,amazonh,1983,Amazon Hunt,Pinball,195805,Amazon Hunt
+pinball-8bit,america,1986,America 1492,Pinball,197693,America 1492
+pinball-8bit,andretti,1995,Mario Andretti (rev.T4),Pinball,195502,Mario Andretti
+pinball-8bit,andromep,1985,Andromeda (set 1),Pinball,194903,Andromeda
+pinball-8bit,antar,1979,"Antar (Playmatic, set 1)",Pinball,195848,Antar
+pinball-8bit,apollo13,1995,"Apollo 13 (CPU 5.01, display A5.00)",Pinball,177758,Apollo 13
+pinball-8bit,aqualand,1986,Aqualand (set 1),Pinball,194904,Aqualand
+pinball-8bit,arena,1987,Arena,Pinball,194905,Arena
+pinball-8bit,arizona,1981,Arizona,Pinball,461847,Arizona
+pinball-8bit,astannie,1980,Asteroid Annie and the Aliens,Pinball,195040,Asteroid Annie and the Aliens
+pinball-8bit,atarians,1976,The Atarians,Pinball,194870,The Atarians
+pinball-8bit,atla_ltd,1981,Atlantis (LTD),Pinball,472513,Atlantis (LTD do Brasil)
+pinball-8bit,atlantip,1989,Atlantis (rev. 3),Pinball,194798,Atlantis (Bally)
+pinball-8bit,atleta,1991,Atleta,Pinball,195841,Atleta
+pinball-8bit,attack,1980,Attack,Pinball,177298,Attack
+others-8bit,attckexd,1977,Attack,Arcade,161927,Attack (Exidy)
+pinball-8bit,attila,1984,Attila The Hun,Pinball,195850,Attila the Hun
+pinball-8bit,austin,2001,"Austin Powers (CPU 3.02, display A3.00)",Pinball,177958,Austin Powers
+triforce,avalnc13,2004,"The Key Of Avalon 1.3 - Chaotic Sabbat (client, Rev C) (GDT-0010C)",Arcade,40065,The Key Of Avalon 1.3: Chaotic Sabbat
+triforce,avalnc25,2005,"The Key Of Avalon 2.5 - War of the Key (client, Rev B) (GDT-0019B)",Arcade,423205,The Key Of Avalon 2.5: War of the Key
+triforce,avalns13,2004,"The Key Of Avalon 1.3 - Chaotic Sabbat (server, Rev C) (GDT-0009C)",Arcade,40065,The Key Of Avalon 1.3: Chaotic Sabbat
+triforce,avalns25,2005,"The Key Of Avalon 2.5 - War of the Key (server, Rev B) (GDT-0018B)",Arcade,423205,The Key Of Avalon 2.5: War of the Key
+pinball-8bit,babypac,1982,Baby Pac-Man (set 1),Pinball,178425,Baby Pac-Man
+pinball-8bit,badgirls,1988,Bad Girls,Pinball,193769,Bad Girls
+pinball-8bit,barbwire,1996,Barb Wire,Pinball,177964,Barb Wire
+pinball-8bit,barra_l1,1981,Barracora (L-1),Pinball,194873,Barracora
+pinball-advanced,batmanf,1995,Batman Forever (4.0),Pinball,177968,Batman Forever
+pinball-advanced,baywatch,1995,Baywatch,Pinball,177969,Baywatch
+pinball-16bit,bbb109,1996,Big Bang Bar (Beta 1.9 US),Pinball,149966,Big Bang Bar
+pinball-8bit,bbeltzac,1986,Black Belt (Zaccaria),Pinball,195470,Blackbelt (Zaccaria)
+pinball-advanced,bbh_160,2010,Big Buck Hunter Pro v1.60,Pinball,177970,Big Buck Hunter Pro
+pinball-8bit,bbnny_l2,1990,Bugs Bunny Birthday Ball (L-2),Pinball,177973,Bugs Bunny's Birthday Ball
+pinball-8bit,bcats_l5,1989,Bad Cats (L-5),Pinball,177962,Bad Cats
+pinball-advanced,bdk_294,2008,Batman - The Dark Knight v2.94,Pinball,177966,Batman (Stern)
+pinball-8bit,beatclck,1985,Beat the Clock,Pinball,194906,Beat the Clock
+pinball-8bit,bellring,1990,Bell Ringer,Pinball,196004,Bell Ringer
+pinball-8bit,bguns_l8,1987,Big Guns (L-8),Pinball,194874,Big Guns
+pinball-8bit,bhol_ltd,1981,Black Hole (LTD),Pinball,462193,Black Hole (LTD do Brasil)
+pinball-8bit,biggame,1980,Big Game,Pinball,195042,Big Game
+pinball-8bit,bighouse,1989,Big House,Pinball,177971,Big House
+pinball-8bit,bighurt,1995,Frank Thomas' Big Hurt (rev.3),Pinball,195404,Frank Thomas' Big Hurt: The Pinball Game
+pinball-8bit,bigtown,1978,Big Town,Pinball,195041,Big Town
+pinball-8bit,bk2k_l4,1989,Black Knight 2000 (L-4),Pinball,127488,Black Knight 2000
+pinball-8bit,bk_l4,1980,Black Knight (L-4),Pinball,193770,Black Knight
+pinball-8bit,black100,1988,Blackwater 100,Pinball,195388,Blackwater 100
+pinball-8bit,blackblt,1986,Black Belt,Pinball,195462,Black Belt (Bally)
+pinball-8bit,blackjck,1978,Black Jack (Pinball),Pinball,195909,Black Jack
+pinball-8bit,blakpyra,1984,Black Pyramid,Pinball,195385,Black Pyramid
+pinball-8bit,blckhole,1981,Black Hole (Rev. 4),Pinball,177972,Black Hole (Gottlieb)
+pinball-8bit,blckhols,1981,Black Hole (Sound Only),Pinball,177972,Black Hole (Gottlieb)
+pinball-8bit,blkfever,1980,Black Fever,Pinball,191794,Black Fever
+pinball-8bit,blkou_l1,1979,Blackout (L-1),Pinball,195389,Blackout
+pinball-8bit,blkshpsq,1978,Black Sheep Squadron,Pinball,195908,Black Sheep Squadron
+pinball-8bit,blvelvet,1978,Black Velvet,Pinball,195034,Black Velvet
+pinball-8bit,bmx,1983,BMX,Pinball,196015,BMX
+pinball-8bit,bnzai_l3,1988,Banzai Run (L-3),Pinball,177963,Banzai Run
+pinball-8bit,bonebstr,1989,Bone Busters Inc.,Pinball,194668,BoneBusters Inc.
+pinball-8bit,bop_l7,1992,The Machine: Bride of Pinbot (L-7),Pinball,149964,The Machine: Bride of Pin•Bot
+pinball-8bit,bountyh,1985,Bounty Hunter,Pinball,194393,Bounty Hunter
+pinball-8bit,bowarrow,1976,"Bow & Arrow (Prototype, rev. 23)",Pinball,196020,Bow and Arrow
+pinball-8bit,br_l4,1993,Black Rose (L-4),Pinball,163557,Black Rose
+pinball-8bit,break86,1986,Break '86,Pinball,195463,Break
+pinball-8bit,brvteam,1985,Brave Team,Pinball,195724,Brave Team
+pinball-8bit,bsktbllp,1987,Basket Ball,Pinball,195035,Basketball (IDSA)
+pinball-16bit,bsv103,1996,Breakshot (1.3),Pinball,127489,Breakshot
+pinball-16bit,btmn_106,1991,"Batman (USA 1.06, display A1.02)",Pinball,177965,Batman (Data East)
+pinball-16bit,bttf_a28,1990,Back to the Future - The Pinball (2.8),Pinball,132335,Back to the Future: The Pinball
+pinball-8bit,buckrgrs,1980,Buck Rogers,Pinball,193772,Buck Rogers
+pinball-8bit,bullseye,1986,301/Bullseye (301 Darts Scoring),Pinball,195454,301/Bulls Eye
+pinball-8bit,bushido,1993,Bushido (set 1),Pinball,195792,Bushido
+pinball-8bit,cactjack,1991,Cactus Jack's,Pinball,178379,Cactus Jack's
+pinball-8bit,camlight,1978,Camel Lights,Pinball,471648,Camel Lights
+pinball-8bit,canasta,1986,Canasta '86',Pinball,182384,Canasta '86'
+vicdual,carhntds,1979,Car Hunt / Deep Scan,Arcade,35874,Car Hunt
+pinball-8bit,carhop,1991,Car Hop,Pinball,194855,Car Hop
+pinball-8bit,catacomp,1981,Catacomb (Pinball),Pinball,178011,Catacomb
+pinball-8bit,caveman,1981,"Caveman (Pinball/Video Combo, set 1)",Pinball,194781,Caveman
+pinball-8bit,cc_13,1998,Cactus Canyon (1.3),Pinball,178010,Cactus Canyon
+pinball-8bit,ccruise,1989,Caribbean Cruise,Pinball,196043,Caribbean Cruise
+pinball-8bit,centaur,1981,Centaur,Pinball,178015,Centaur
+pinball-8bit,cerberup,1982,Cerberus (Pinball),Pinball,204960,Cerberus
+pinball-8bit,cftbl_l4,1993,Creature from the Black Lagoon (L-4),Pinball,127413,Creature from the Black Lagoon (Bally)
+pinball-8bit,chance,1978,Chance,Pinball,192066,Chance (1978)
+pinball-8bit,charlies,1978,Charlie's Angels,Pinball,194395,Charlie's Angels
+pinball-8bit,cheetah,1980,Cheetah (Black Cabinet),Pinball,196143,Cheetah
+pinball-8bit,chucklck,1978,Chuck-A-Luck,Pinball,471255,Chuck-A-Luck
+pinball-8bit,circa33,1979,Circa 1933,Pinball,196164,Circa 1933
+pinball-8bit,circusp,1980,Circus,Pinball,194803,Circus (Gottlieb)
+pinball-8bit,cityslck,1987,City Slicker,Pinball,196144,City Slicker
+igs-advanced,cjddz,2004,Chaoji Dou Dizhu (V219CN),Arcade,456357,Chaoji Dou Dizhu
+igs-advanced,cjddzp,2004,Chaoji Dou Dizhu Jiaqiang Ban (S300CN),Arcade,462789,Chaoji Dou Dizhu Jiaqiang Ban
+pinball-16bit,ckpt_a17,1991,Checkpoint (1.7),Pinball,178427,Checkpoint
+pinball-8bit,clas1812,1991,Class of 1812,Pinball,178017,Class of 1812
+pinball-8bit,cleoptra,1977,Cleopatra,Pinball,195390,Cleopatra
+pinball-8bit,closeenc,1978,Close Encounters of the Third Kind,Pinball,193777,Close Encounters of the Third Kind
+pinball-8bit,clown,1985,Clown,Pinball,196146,Clown (Zaccaria)
+naomi2,clubkpzb,2004,Club Kart Prize Version B,Arcade,423127,Club Kart Prize
+atari-8bit,cmmb103,2001,Centipede / Millipede / Missile Command,Arcade,449154,Centipede / Millipede / Missile Command
+atari-8bit,cmmb162,2002,Centipede / Millipede / Missile Command / Let's Go Bowling,Arcade,35955,Centipede / Millipede / Missile Command / Let's Go Bowling
+pinball-8bit,cntct_l1,1978,Contact (L-1),Pinball,194876,Contact
+pinball-8bit,cntforce,1980,Counterforce,Pinball,193555,Counterforce
+pinball-8bit,cobrap,1987,Cobra,Pinball,463957,Cobra
+pinball-8bit,comet_l5,1985,Comet (L-5),Pinball,178018,Comet
+pinball-8bit,coneyis,1979,Old Coney Island!,Pinball,196316,Old Coney Island!
+pinball-8bit,congo_21,1995,Congo (2.1),Pinball,178019,Congo
+pinball-8bit,corsario,1989,Corsario,Pinball,196166,Corsario
+pinball-8bit,corv_21,1994,Corvette (2.1),Pinball,178023,Corvette
+pinball-8bit,cosmic,1981,Cosmic,Pinball,460229,Cosmic
+pinball-8bit,countdwn,1979,Count-Down,Pinball,194852,Count-Down
+pinball-8bit,cowboy,1981,Cowboy Eight Ball (set 1),Pinball,460236,Cowboy Eight Ball
+pinball-8bit,cowboy2,1982,Cowboy Eight Ball 2,Pinball,460231,Cowboy Eight Ball 2
+pinball-8bit,cp_16,1998,The Champion Pub (1.6),Pinball,178016,The Champion Pub
+pinball-8bit,cpthook,1985,Captain Hook,Pinball,194853,Captain Hook
+pinball-advanced,csi_240,2008,C.S.I. v2.40,Pinball,178024,CSI: Crime Scene Investigation
+pinball-8bit,csmic_l1,1980,Cosmic Gunfight (L-1),Pinball,194323,Cosmic Gunfight
+pinball-8bit,cue,1982,Cue (Prototype),Pinball,461863,Cue
+pinball-8bit,cueball,1992,Cue Ball Wizard,Pinball,178025,Cue Ball Wizard
+pinball-8bit,cv_14,1997,Cirqus Voltaire (1.4),Pinball,169323,Cirqus Voltaire
+pinball-8bit,cybrnaut,1985,Cybernaut,Pinball,194324,Cybernaut
+pinball-8bit,cycln_l5,1988,Cyclone (L-5),Pinball,169338,Cyclone
+pinball-8bit,cyclopes,1985,Cyclopes (12/85),Pinball,196159,Cyclopes
+pinball-16bit,dakar,1988,Dakar,Pinball,194993,Dakar
+pinball-8bit,darkshad,1986,Dark Shadow,Pinball,196161,Dark Shadow
+pinball-8bit,dd_l2,1990,Dr. Dude (LA-2),Pinball,178033,Dr. Dude and His Excellent Ray
+konami573,ddrmax,2001,DDRMAX - Dance Dance Revolution 6th Mix,Arcade,36303,DDRMAX Dance Dance Revolution 6thMix
+konami573,ddrmax2,2002,DDRMAX2 - Dance Dance Revolution 7th Mix,Arcade,36304,DDR Max 2: Dance Dance Revolution 7th Mix
+pinball-8bit,deadweap,1990,Deadly Weapon,Pinball,195727,Deadly Weapon
+naomi,derbyo2k,2000,Derby Owners Club 2000 Ver.2,Arcade,449418,Derby Owners Club 2000
+naomi,derbyoc2,2001,Derby Owners Club II Ver.2.1,Arcade,449420,Derby Owners Club II
+pinball-8bit,dfndr_l4,1982,Defender (L-4),Pinball,194800,Defender
+pinball-8bit,dh_lx2,1995,Dirty Harry (LX-2),Pinball,178032,Dirty Harry
+pinball-8bit,diamondp,1988,Diamond Lady,Pinball,194804,Diamond Lady
+pinball-8bit,diner_l4,1990,Diner (LA-4),Pinball,178031,Diner
+pinball-8bit,dinoeggs,1993,Dinosaur Eggs (R02),Pinball,201996,Dinosaur Eggs
+pinball-8bit,disco79,1979,Disco '79,Pinball,202024,Disco '79
+pinball-8bit,disco_l1,1978,Disco Fever (L-1),Pinball,195477,Disco Fever
+pinball-8bit,discodan,1981,Disco Dancing,Pinball,460237,Disco Dancing
+taito-16bit,dkbattle,2005,Dinoking Battle,Arcade,454459,Dino King Battle
+pinball-8bit,dm_lx4,1994,Demolition Man (LX-4),Pinball,178030,Demolition Man
+pinball-8bit,dollyptn,1979,Dolly Parton,Pinball,195913,Dolly Parton
+pinball-8bit,drac_l1,1993,Bram Stoker's Dracula (L-1),Pinball,169322,Bram Stoker's Dracula
+pinball-8bit,dracula,1979,Dracula (Pinball),Pinball,177187,Dracula
+namco2x6,dragchrn,2002,Dragon Chronicles,Arcade,36471,Dragon Chronicle
+pinball-8bit,dragfist,1982,Dragonfist,Pinball,195730,Dragonfist
+naomi,dragntr2,2004,Dragon Treasure 2,Arcade,449609,Dragon Treasure II
+naomi,dragntr3,2005,Dragon Treasure 3,Arcade,449610,Dragon Treasure III
+pinball-8bit,dragon,1978,Dragon,Pinball,194008,Dragon (Gottlieb)
+pinball-8bit,drakor,1980,Drakor,Pinball,460238,Drakor
+pinball-8bit,dungdrag,1987,Dungeons & Dragons,Pinball,193773,Dungeons & Dragons
+pinball-8bit,dvlrider,1984,Devil Riders,Pinball,196221,Devil Riders
+pinball-8bit,dvlsdre,1981,Devil's Dare,Pinball,196177,Devil's Dare
+pinball-8bit,dvlsdre2,1981,Devil's Dare (Sound Only),Pinball,196177,Devil's Dare
+pinball-8bit,dw_l2,1992,Doctor Who (L-2),Pinball,128100,Doctor Who
+pinball-8bit,eatpm_l4,1989,Elvira and the Party Monsters (LA-4),Pinball,169324,Elvira and the Party Monsters
+pinball-8bit,eballchp,1985,Eight Ball Champ,Pinball,194805,Eight Ball Champ
+pinball-8bit,eballdlx,1981,Eight Ball Deluxe (rev. 15),Pinball,178034,Eight Ball Deluxe
+pinball-8bit,eclipse,1981,Eclipse,Pinball,196187,Eclipse
+pinball-8bit,eightbll,1977,Eight Ball (rev. 20),Pinball,178661,Eight Ball
+pinball-8bit,eldorado,1984,El Dorado City of Gold,Pinball,178035,El Dorado City of Gold
+pinball-8bit,elektra,1981,Elektra,Pinball,195391,Elektra
+pinball-8bit,elvisp,2004,"Elvis (CPU 5.00, display A5.00)",Pinball,139846,Elvis
+pinball-8bit,embryon,1981,Embryon,Pinball,194379,Embryon
+pinball-8bit,empsback,1981,The Empire Strikes Back (Hankin Pinball),Pinball,193768,Star Wars: The Empire Strikes Back
+pinball-8bit,erosone,1979,Eros One,Pinball,472190,Eros One
+pinball-8bit,esclwrld,1987,Escape from the Lost World,Pinball,180993,Escape from the Lost World
+pinball-8bit,esha_la3,1988,Earthshaker (LA-3),Pinball,178378,Earthshaker!
+pinball-8bit,evelknie,1977,Evel Knievel,Pinball,178845,Evel Knievel
+pinball-8bit,evlfight,1980,Evil Fight,Pinball,454273,Evil Fight
+pinball-8bit,ewf,1981,Earth Wind Fire,Pinball,196186,Earth Wind Fire
+pinball-8bit,excalibr,1988,Excalibur (Gottlieb),Pinball,194912,Excalibur (Gottlieb)
+pinball-8bit,f14_l1,1987,F-14 Tomcat (L-1),Pinball,178038,F-14 Tomcat
+pinball-8bit,faeton,1985,Faeton (7 digits),Pinball,195774,Faeton
+pinball-8bit,famlyfun,1979,Family Fun!,Pinball,471680,Family Fun!
+pinball-8bit,farfalla,1983,Farfalla,Pinball,194877,Farfalla
+pinball-8bit,fathom,1981,Fathom,Pinball,178040,Fathom
+pinball-8bit,fball_ii,1981,Fireball II,Pinball,196192,Fireball II
+pinball-8bit,fbclass,1984,Fireball Classic,Pinball,196191,Fireball Classic
+pinball-16bit,ffv104,1996,Flipper Football (v1.04),Pinball,178041,Flipper Football
+pinball-advanced,fg_120af,2007,"Family Guy v12.0 (English,French)",Pinball,178039,Family Guy (Stern)
+pinball-8bit,fh_l9,1990,"Funhouse (L-9, SL-2m)",Pinball,125153,FunHouse
+pinball-8bit,fire_l3,1987,Fire! (L-3),Pinball,177189,Fire!
+pinball-8bit,fireactd,198?,Fire Action Deluxe,Pinball,460232,Fire Action De Luxe
+pinball-8bit,firemntn,1980,Fire Mountain,Pinball,469393,Fire Mountain
+pinball-8bit,flash_l2,1979,"Flash (Williams, L-2)",Pinball,193788,Flash
+pinball-8bit,flashgdn,1981,Flash Gordon,Pinball,193767,Flash Gordon
+pinball-8bit,flashman,1984,Flashman,Pinball,209361,Flashman
+pinball-8bit,fldragon,1986,Flash Dragon,Pinball,448329,Flash Dragon
+pinball-8bit,flicker,1974,Flicker (prototype),Pinball,195771,Flicker
+pinball-8bit,flight2k,1980,Flight 2000,Pinball,132336,Flight 2000
+pinball-8bit,foathens,1978,Flame of Athens,Pinball,472189,Flame of Athens
+pinball-8bit,football,1981,Football,Pinball,461904,Football
+pinball-8bit,forceii,1981,Force II,Pinball,196202,Force II
+pinball-8bit,fourx4,1982,4x4,Pinball,195449,4X4 (Atari)
+pinball-8bit,foxylady,1978,Foxy Lady,Pinball,196207,Foxy Lady
+pinball-8bit,fpwr2_l2,1983,Firepower II (L-2),Pinball,195773,Firepower II
+pinball-advanced,frankst,1994,Mary Shelley's Frankenstein,Pinball,178376,Mary Shelley's Frankenstein
+pinball-8bit,freddy,1994,Freddy: A Nightmare on Elm Street (rev.4),Pinball,177995,Freddy: A Nightmare on Elm Street
+pinball-8bit,freedom,1977,Freedom,Pinball,195721,Freedom
+pinball-8bit,freefall,1981,Freefall,Pinball,195465,Freefall (Stern)
+pinball-8bit,frontier,1980,Frontier,Pinball,195405,Frontier
+pinball-8bit,frpwr_l6,1980,Firepower (L-6),Pinball,169310,Firepower
+pinball-8bit,fs_lx5,1994,The Flintstones (LX-5),Pinball,174097,The Flintstones
+pinball-8bit,ft_l5,1992,Fish Tales (L-5),Pinball,169311,Fish Tales
+pinball-8bit,futrquen,1987,Future Queen,Pinball,195466,Future Queen
+pinball-8bit,futurspa,1979,Future Spa,Pinball,194380,Future Spa
+pinball-8bit,futurwld,1978,Future World,Pinball,195733,Future World
+pinball-8bit,galaxypi,1980,Galaxy,Pinball,187786,Galaxy (Stern)
+pinball-8bit,gamatros,1986,Gamatron (Sonic),Pinball,460233,Gamatron (Sonic)
+pinball-8bit,gemini2k,1982,Gemini 2000 (set 1),Pinball,195769,Gemini 2000
+pinball-8bit,genesisp,1986,Genesis,Pinball,178042,Genesis
+pinball-8bit,geniep,1979,Genie (Pinball),Pinball,194382,Genie
+pinball-8bit,gi_l9,1991,Gilligan's Island (L-9),Pinball,178045,Gilligan's Island
+pinball-8bit,gladiatp,1993,Gladiators (pinball),Pinball,194383,Gladiators
+pinball-8bit,gldneye,1996,"Goldeneye (CPU 4.04, display A4.00)",Pinball,178048,GoldenEye
+pinball-8bit,glxplay,1985,Galaxy Play,Pinball,195770,Galaxy Play
+pinball-8bit,gmine_l2,1987,Gold Mine (Shuffle) (L-2),Pinball,454666,Goldmine
+pinball-advanced,gnr_300,1994,"Guns N Roses (USA 3.00, display A3.00)",Pinball,143464,Guns N' Roses (Data East)
+pinball-8bit,godzillp,1998,"Godzilla (pinball, CPU 2.05, display A2.00)",Pinball,178046,Godzilla (Sega)
+pinball-8bit,goinnuts,1983,Goin' Nuts,Pinball,195406,Goin' Nuts
+pinball-8bit,goldball,1983,Gold Ball (set 1),Pinball,195794,Gold Ball
+pinball-8bit,goldcue,1998,"Golden Cue (CPU 0.04, display 0.10",Pinball,202050,Kelly Packard's Golden Cue: Tournament Edition
+pinball-8bit,goldwing,1986,Gold Wings,Pinball,178047,Gold Wings
+pinball-8bit,gork,1982,Gork,Pinball,196223,Gork
+pinball-8bit,grand_l4,1986,Grand Lizard (L-4),Pinball,196256,Grand Lizard
+pinball-8bit,granny,1984,Granny and the Gators,Pinball,178384,Granny and the Gators
+pinball-8bit,granslam,1983,Grand Slam,Pinball,193822,Grand Slam (Bally)
+pinball-8bit,grgar_l1,1979,Gorgar (L-1),Pinball,132415,Gorgar
+pinball-8bit,gs_lu4,1990,The Bally Game Show (LU-4) Europe,Pinball,178383,The Bally Game Show
+pinball-8bit,gw_l5,1992,The Getaway: High Speed II (L-5),Pinball,169312,The Getaway: High Speed II
+pinball-8bit,halley,1986,Halley Comet (set 1),Pinball,196260,Halley Comet
+pinball-8bit,hangonp,1988,Hang-On (Sonic),Pinball,201989,Hang-On
+pinball-8bit,hardbody,1987,Hardbody (rev. D),Pinball,195030,Hardbody
+pinball-8bit,harl_a13,1999,"Harley Davidson (Sega, CPU 1.03, display A1.04)",Pinball,186452,Harley-Davidson (Stern)
+pinball-8bit,harl_a40,2004,"Harley Davidson (Stern, CPU 4.00, display A4.00)",Pinball,186452,Harley-Davidson (Stern)
+pinball-8bit,hawkman,1982,Hawkman (set 1),Pinball,196262,Hawkman
+pinball-8bit,hd_l3,1991,Harley Davidson (L-3),Pinball,178053,Harley-Davidson (Bally)
+pinball-8bit,heavymtl,198?,Heavy Metal,Pinball,195719,Heavy Metal (Rowamet)
+pinball-8bit,hercules,1979,Hercules,Pinball,194879,Hercules
+pinball-8bit,hexagone,1986,L'Hexagone (France),Pinball,195735,L'Hexagone
+pinball-8bit,hglbtrtr,1979,Harlem Globetrotters On Tour,Pinball,193791,Harlem Globetrotters on Tour
+pinball-8bit,hh,1982,Haunted House (Rev. 2),Pinball,178054,Haunted House
+pinball-8bit,hhotel,1981,Haunted Hotel,Pinball,460255,Haunted Hotel
+pinball-8bit,hirolcas,2001,"High Roller Casino (CPU 3.00, display A3.00)",Pinball,194397,High Roller Casino
+pinball-8bit,hlywoodh,1986,Hollywood Heat,Pinball,194325,Hollywood Heat
+pinball-8bit,hoedown,1978,Hoe Down,Pinball,196269,Hoe Down
+pinball-16bit,hook_408,1992,"Hook (USA 4.08, display A4.01)",Pinball,178056,Hook
+pinball-8bit,hoops,1991,Hoops,Pinball,194398,Hoops
+pinball-8bit,hotdoggn,1980,Hotdoggin',Pinball,194326,Hotdoggin'
+pinball-8bit,hothand,1979,Hot Hand,Pinball,195499,Hot Hand
+pinball-8bit,hotshots,1989,Hot Shots,Pinball,195498,Hot Shots
+pinball-8bit,hotwheel,1979,Hot Wheels,Pinball,196271,Hot Wheels (Zaccaria)
+pinball-8bit,howzat,1980,Howzat!,Pinball,196175,Dennis Lillee's Howzat!
+pinball-8bit,hs_l4,1986,High Speed (L-4),Pinball,178055,High Speed
+pinball-8bit,httip_l1,1977,Hot Tip (L-1),Pinball,187622,Hot Tip
+pinball-8bit,hulk,1979,The Incredible Hulk,Pinball,194997,The Incredible Hulk
+pinball-8bit,hurr_l2,1991,Hurricane (L-2),Pinball,178057,Hurricane
+pinball-8bit,hustlerp,1981,Hustler,Pinball,461920,Hustler
+pinball-8bit,hvymetap,1987,Heavy Metal Meltdown,Pinball,195720,Heavy Metal Meltdown
+pinball-8bit,hypbl_l4,1981,HyperBall (L-4),Pinball,194881,Hyperball
+pinball-8bit,i500_11r,1995,Indianapolis 500 (1.1R),Pinball,178059,Indianapolis 500
+pinball-8bit,icecold,1983,Ice Cold Beer (set 1),Arcade,37296,Ice Cold Beer
+pinball-8bit,icefever,1985,Ice Fever,Pinball,195467,Ice Fever
+pinball-8bit,id4,1996,"Independence Day (CPU 2.02, display A2.00)",Pinball,178058,Independence Day
+pinball-8bit,ij_l7,1993,Indiana Jones (L-7),Pinball,169313,Indiana Jones: The Pinball Adventure
+pinball-advanced,im2_140,2010,Iron Man 2 v1.40,Pinball,141374,Iron Man (Stern)
+pinball-8bit,ind250cc,1992,250 CC,Pinball,195452,250cc
+pinball-advanced,indy_210,2008,Indiana Jones v2.10,Pinball,177190,Indiana Jones
+pinball-8bit,ironball,1987,Iron Balls,Pinball,195790,Iron Balls
+pinball-8bit,ironmaid,1981,Iron Maiden,Pinball,194884,Iron Maiden
+others-8bit,istellar,1983,Inter Stellar,Arcade,37350,Interstellar Laser Fantasy
+pinball-8bit,jack2opn,1984,Jacks to Open,Pinball,194910,Jacks to Open
+pinball-8bit,jamesb,1980,James Bond (Timed Play),Pinball,193774,James Bond 007 (Gottlieb)
+pinball-8bit,jb_10r,1995,Jack*Bot (1.0R),Pinball,194438,Jack•Bot
+pinball-8bit,jd_l7,1993,Judge Dredd (L-7),Pinball,178061,Judge Dredd
+pinball-8bit,jm_12r,1995,Johnny Mnemonic (1.2R),Pinball,178060,Johnny Mnemonic
+pinball-8bit,jngld_l2,1981,Jungle Lord (L-2),Pinball,195008,Jungle Lord
+pinball-8bit,jokrpokr,1978,Joker Poker (Gottlieb),Pinball,194886,Joker Poker
+pinball-8bit,jokrz_l6,1989,Jokerz! (L-6),Pinball,194384,Jokerz!
+pinball-8bit,jolypark,1996,Jolly Park,Pinball,195734,Jolly Park
+pinball-8bit,jplstw22,1997,"The Lost World: Jurassic Park (pinball, CPU 2.02, display A2.01)",Pinball,178448,The Lost World: Jurassic Park
+pinball-8bit,jst_l2,1983,Joust (L-2),Pinball,456867,Joust (Williams)
+pinball-advanced,jupk_513,1993,"Jurassic Park (USA 5.13, display A5.10)",Pinball,178063,Jurassic Park (Data East)
+pinball-8bit,jy_12,1996,Junk Yard (1.2),Pinball,178222,Junk Yard
+pinball-8bit,kidnap,1986,Kidnap,Pinball,461932,Kidnap
+pinball-16bit,kiko_a10,1990,King Kong (1.0),Pinball,186474,King Kong (Data East)
+pinball-8bit,kiss,1979,Kiss,Pinball,178992,KISS (Bally)
+pinball-8bit,kkongltd,1981,King Kong,Pinball,462197,King Kong (LTD do Brasil)
+pinball-8bit,kosteel,1984,Kings of Steel,Pinball,194911,Kings of Steel
+pinball-16bit,kpv106,1996,Kingpin (Pinball),Pinball,188260,Kingpin
+pinball-8bit,krullp,1983,Krull (Pinball),Pinball,194887,Krull
+pinball-8bit,kz26,1984,KZ-26,Pinball,196289,KZ-26
+pinball-8bit,ladyluck,1986,Lady Luck,Pinball,195038,Lady Luck (Bally)
+pinball-8bit,ladylukt,1981,Lady Luck (Taito),Pinball,460267,Lady Luck (Taito do Brasil)
+pinball-8bit,ladyshot,1985,Lady Sharpshooter (set 1),Pinball,481996,Lady Sharpshooter
+pinball-advanced,lah_112,1993,"Last Action Hero (USA 1.12, display A1.06)",Pinball,178062,Last Action Hero
+pinball-8bit,lancelot,1994,Sir Lancelot,Pinball,455970,Sir Lancelot
+pinball-8bit,lapbylap,1986,Lap By Lap,Pinball,212393,Lap by Lap
+pinball-8bit,lca,1989,Lights...Camera...Action!,Pinball,178450,Lights... Camera... Action!
+pinball-8bit,lectrono,1978,Lectronamo,Pinball,195384,Lectronamo
+pinball-8bit,leking,1983,Le King,Pinball,456796,Le King
+pinball-8bit,lightnin,1981,Lightning,Pinball,195386,Lightning
+pinball-8bit,lizard,1980,Pinball Lizard,Pinball,196329,Pinball Lizard
+pinball-8bit,locomotp,1981,Locomotion,Pinball,193819,Locomotion
+pinball-8bit,lortium,1987,Lortium,Pinball,203876,Lortium
+pinball-8bit,lostspc,1998,"Lost in Space (CPU 1.01, display A1.02)",Pinball,178065,Lost in Space
+pinball-8bit,lostwrlp,1978,Lost World,Pinball,178665,Lost World
+pinball-8bit,lotr,2003,"The Lord Of The Rings (CPU 10.00, display A10.00)",Pinball,131740,The Lord of the Rings
+pinball-8bit,lsrcu_l2,1983,Laser Cue (L-2),Pinball,195408,Laser Cue
+pinball-8bit,lucky_l1,1977,Lucky Seven (L-1),Pinball,195010,Lucky Seven
+pinball-8bit,lunelle,1982,Lunelle,Pinball,196224,Lunelle
+pinball-16bit,lw3_208,1992,"Lethal Weapon 3 (USA 2.08, display A2.06)",Pinball,178064,Lethal Weapon 3
+pinball-16bit,lwar_a83,1987,Laser War (8.3),Pinball,178457,Laser War
+pinball-8bit,lzbal_l2,1979,Laser Ball (L-2),Pinball,195472,Laser Ball
+pinball-8bit,m_mpac,1982,Mr. and Mrs. PacMan (set 1),Pinball,178076,Mr. & Mrs. Pac-Man Pinball
+pinball-8bit,macgalxy,1986,"MAC's Galaxy (yellow version, M.6)",Pinball,196294,Mac's Galaxy
+pinball-8bit,mach2,1995,Mach 2 (set 1),Pinball,460272,Mach 2.0 Two
+pinball-8bit,macjungl,1987,MAC Jungle,Pinball,462069,Mac Jungle
+pinball-8bit,madrace,1985,Mad Race,Pinball,196295,Mad Race
+pinball-8bit,magic,1979,Magic,Pinball,177180,Magic
+pinball-8bit,marqueen,1981,Martian Queen,Pinball,196225,Martian Queen
+pinball-8bit,marsp,1981,Mars - God of War,Pinball,196299,Mars: God of War
+others-8bit,mastboy,1991,"Master Boy (Spain, set 1, checksum E49B)",Arcade,38008,Master Boy
+pinball-8bit,matahari,1978,Mata Hari,Pinball,194385,Mata Hari
+pinball-advanced,mav_402,1994,"Maverick, The Movie (4.04, Display Rev. 4.02)",Pinball,178449,Maverick: The Movie
+pinball-8bit,mb_10,1998,Monster Bash (1.0),Pinball,127416,Monster Bash
+pinball-8bit,mcastle,1984,Magic Castle,Pinball,196296,Magic Castle
+pinball-8bit,medusa,1981,Medusa,Pinball,169314,Medusa
+others-8bit,megat3,1996,Megatouch III,Arcade,38059,Megatouch III
+others-8bit,megat5,1997,Megatouch 5,Arcade,38055,Megatouch 5
+pinball-8bit,memlane,1978,Memory Lane,Pinball,195504,Memory Lane
+pinball-16bit,mephistp,1987,Mephisto (Stargame) (rev. 1.2),Pinball,196301,Mephisto
+pinball-8bit,metalman,1992,Metal Man,Pinball,454236,Metal Man
+pinball-8bit,meteorp,1979,Meteor (Bug fix release),Pinball,194888,Meteor (Stern)
+pinball-8bit,meteort,1980,Meteor (Taito),Pinball,460274,Meteor (Taito do Brasil)
+pinball-8bit,mexico,1986,Mexico 86 (German speech),Pinball,196302,Mexico 86
+nichibutsu,mgion,1989,"Gionbana (Japan 890207, medal)",Arcade,36906,Gionbana
+pinball-8bit,midearth,1978,Middle Earth,Pinball,194889,Middle Earth
+pinball-8bit,milln_l3,1987,Millionaire (L-3),Pinball,194858,Millionaire (Williams)
+others-8bit,mirderby,1988,Miracle Derby,Arcade,38117,Miracle Derby - Ascot
+pinball-16bit,mj_130,1992,"Michael Jordan (1.30, display A1.03)",Pinball,185576,Michael Jordan
+pinball-8bit,mm_10,1999,Medieval Madness (1.0),Pinball,149965,Medieval Madness
+pinball-16bit,mnfb_c29,1989,"Monday Night Football (2.9, 50cts)",Pinball,194761,Monday Night Football
+pinball-8bit,mntecrlo,1987,Monte Carlo (Pinball),Pinball,194806,Monte Carlo (Gottlieb)
+pinball-8bit,monopolp,2001,"Monopoly (CPU 3.20, display A3.01)",Pinball,178073,Monopoly
+pinball-8bit,motrdome,1986,MotorDome (rev. D),Pinball,195506,Motordome
+pinball-16bit,motrshow,1989,Motor Show (set 1),Pinball,178074,Motor Show
+pinball-8bit,mousn_l4,1989,Mousin' Around! (LA-4),Pinball,178382,Mousin' Around!
+pinball-8bit,mrblack,1984,Mr. Black (set 1),Pinball,460287,Mr Black
+others-8bit,msupstar,1989,Superstar,Arcade,39833,Super Star
+megatech,mt_gfoot,1987,Great Football,Arcade,37034,Great Football
+megatech,mt_gsocr,198?,Great Soccer,Arcade,37041,Great Soccer
+megatech,mt_parlg,1987,Parlour Games,Arcade,38528,Parlour Games
+megatech,mt_wcsoc,1989,World Championship Soccer,Arcade,40667,World Championship Soccer
+pinball-8bit,mundial,1990,Mundial 90,Pinball,196304,Mundial 90
+midway-modern,mwskins,2000,Skins Game,Arcade,39379,Skins Game
+pinball-8bit,mystcast,1993,Mystery Castle (R02),Pinball,195767,Mystery Castle
+pinball-8bit,mystic,1980,Mystic,Pinball,194327,Mystic
+pinball-8bit,myststar,1984,Mystic Star,Pinball,196305,Mystic Star
+pinball-8bit,nascar,2005,"Nascar (CPU 4.50, display A4.00)",Pinball,178078,NASCAR
+pinball-8bit,nautilus,1984,Nautilus,Pinball,195766,Nautilus (Playmatic)
+pinball-advanced,nba_802,2009,NBA v8.02,Pinball,186522,NBA
+pinball-8bit,nbaf_31,1997,NBA Fastbreak (3.1 - S3.0),Pinball,178079,NBA Fastbreak
+pinball-8bit,nemesisp,1986,Nemesis,Pinball,196234,Nemesis
+pinball-8bit,nf_23x,1995,No Fear: Dangerous Sports (2.3X),Pinball,178080,No Fear: Dangerous Sports
+pinball-8bit,nfl,2001,"NFL (CPU 1.01, display A1.02)",Pinball,194345,NFL
+pinball-8bit,ngg_13,1997,No Good Gofers (1.3),Pinball,169315,No Good Gofers
+pinball-8bit,ngndshkr,1980,Nitro Ground Shaker,Pinball,195013,Nitro Ground Shaker
+pinball-8bit,nightrdr,1977,Night Rider (rev. 21),Pinball,195814,Night Rider
+pinball-8bit,nineball,1980,Nine Ball,Pinball,194808,Nine Ball
+pinball-8bit,nmoves,1989,Night Moves,Pinball,195854,Night Moves
+pinball-8bit,nstrphnx,1987,New Star's Phoenix (Italian speech),Pinball,196306,New Star's Phoenix
+pinball-8bit,nudgeit,1990,Nudge-It,Pinball,196312,Nudge-It
+pinball-8bit,nugent,1978,Nugent,Pinball,196313,Nugent
+pinball-8bit,obaoba,1980,Oba-Oba (set 1),Pinball,196227,Oba Oba
+pinball-8bit,odin_dlx,1985,Odin De Luxe,Pinball,196314,Odin De Luxe
+pinball-8bit,odisea,1987,Odisea Paris-Dakar,Pinball,196315,Odisea Paris-Dakar
+pinball-8bit,olympus,1986,Olympus (Juegos Populares),Pinball,460284,Olympus
+pinball-8bit,opthund,1992,Operation: Thunder,Pinball,178081,Operation Thunder
+pinball-8bit,orbit1,1978,Orbit 1,Pinball,194934,Orbit 1
+pinball-8bit,orbitor1,1982,Orbitor 1,Pinball,194890,Orbitor 1
+pinball-8bit,panthera,1980,Panthera,Pinball,194809,Panthera
+pinball-8bit,paragon,1979,Paragon,Pinball,194892,Paragon
+pinball-8bit,pb_l5,1986,Pin-Bot (L-5),Pinball,38585,Pin•Bot
+playchoice,pc_ebike,1984,Excitebike,Arcade,36589,Excite Bike
+systemc,pclubj,1995,Print Club (Japan Vol.1),Arcade,38742,Print Club
+pinball-8bit,pecmen,1981,Mr. & Mrs. Pec-Men,Pinball,460277,Mr. & Mrs. Pec-Men
+pinball-8bit,petaco,1984,Petaco,Pinball,196325,Petaco
+pinball-8bit,petaco2,1985,Petaco 2,Pinball,462332,Petaco 2
+pinball-8bit,petacon,1985,"Petaco (new hardware, set 1)",Pinball,196325,Petaco
+pinball-8bit,petacona,1985,"Petaco (new hardware, set 2)",Pinball,196325,Petaco
+pinball-8bit,pfevr_l2,1984,Pennant Fever (L-2),Pinball,196324,Pennant Fever
+pinball-8bit,pharo_l2,1981,Pharaoh (L-2),Pinball,195382,Pharaoh
+pinball-8bit,phnix_l1,1978,Phoenix (L-1),Pinball,196326,Phoenix
+pinball-8bit,pinball,1977,Pinball,Pinball,177235,Pinball
+pinball-8bit,pinchamp,1983,Pinball Champ,Pinball,195508,Pinball Champ
+pinball-8bit,pinclown,1988,Clown (Inder),Pinball,453629,Clown (Inder)
+pinball-8bit,pinmoonl,1987,Moon Light (Inder),Pinball,194807,Moon Light
+pinball-8bit,pinpool,1979,Pinball Pool,Pinball,195016,Pinball Pool
+pinball-8bit,pkrno_l1,1978,Pokerino (L-1),Pinball,196330,Pokerino
+pinball-16bit,play_a24,1989,Playboy 35th Anniversary (2.4),Pinball,237509,Playboy 35th Anniversary
+pinball-8bit,playboy,1978,Playboy,Pinball,178111,Playboy (Bally)
+pinball-8bit,playboys,2002,"Playboy (CPU 5.00, display A5.00)",Pinball,178099,Playboy (Stern)
+pinball-16bit,pmv112,1995,Pinball Magic,Pinball,178096,Pinball Magic
+pinball-8bit,pnkpnthr,1981,Pink Panther,Pinball,178097,Pink Panther
+pinball-8bit,polar,198?,Polar Explorer,Pinball,460368,Polar Explorer
+pinball-8bit,poleposn,1987,Pole Position (Sonic),Pinball,194329,Pole Position
+pinball-8bit,polic_l4,1989,Police Force (LA-4),Pinball,194893,Police Force
+pinball-8bit,pool_l7,1990,Pool Sharks (LA-7),Pinball,178386,Pool Sharks
+pinball-8bit,poolcham,1985,Pool Champion,Pinball,196332,Pool Champion
+pinball-8bit,pop_lx5,1994,Popeye Saves The Earth (LX-5),Pinball,178100,Popeye Saves the Earth
+pinball-advanced,potc_600,2007,"Pirates of the Caribbean v6.00 (English,French)",Pinball,178098,Pirates of the Caribbean (Stern)
+pinball-16bit,poto_a32,1990,The Phantom of the Opera (3.2),Pinball,178082,The Phantom of the Opera
+pinball-8bit,princess,1979,Cosmic Princess,Pinball,195793,Cosmic Princess
+pinball-8bit,prtyanim,1987,Party Animal,Pinball,178380,Party Animal
+pinball-8bit,pstlpkr,1993,Pistol Poker (R02),Pinball,201992,Pistol Poker
+pinball-8bit,punchy,1993,Punchy The Clown (R02),Pinball,196338,Punchy the Clown
+pinball-8bit,punk,1982,Punk!,Pinball,196339,Punk!
+pinball-8bit,punkywil,1986,Punky Willy,Pinball,204959,Punky Willy
+pinball-8bit,pwerplay,1978,Power Play (Pinball),Pinball,195017,Power Play
+pinball-8bit,pz_f4,1991,The Party Zone (F-4),Pinball,178580,The Party Zone
+pinball-8bit,qbquest,1983,Q*Bert's Quest,Pinball,194780,Q*Bert's Quest
+pinball-8bit,quicksil,1980,Quicksilver,Pinball,195019,Quicksilver
+pinball-8bit,r_alaska,1978,Alaska,Pinball,195843,Alaska
+pinball-8bit,r_blackmag,1980,Black Magic,Pinball,461848,Black Magic
+pinball-8bit,r_cavalier,1979,Cavalier,Pinball,219144,Cavalier
+pinball-8bit,r_fairfght,1978,Fair Fight,Pinball,420009,Fair Fight
+pinball-8bit,r_mrdoom,1979,Mr. Doom,Pinball,199984,Mr. Doom
+pinball-8bit,r_mrevil,1978,Mr. Evil,Pinball,454269,Mr. Evil
+pinball-8bit,r_swash,1979,SwashBuckler,Pinball,196414,Swashbuckler
+pinball-advanced,rab_320,1993,"Adventures of Rocky and Bullwinkle and Friends (USA 3.20, display A3.00)",Pinball,177757,The Adventures of Rocky and Bullwinkle and Friends
+pinball-8bit,rackempp,1983,Rack 'em Up! (Pinball),Pinball,195510,Rack 'Em Up!
+pinball-8bit,radcl_l1,1990,Radical! (L-1),Pinball,178101,Radical!
+pinball-8bit,raimfire,1983,Ready...Aim...Fire!,Pinball,196345,...Ready ...Aim ...Fire!
+pinball-8bit,rally,1980,Rally,Pinball,196344,Rally
+pinball-8bit,rapidfip,1982,Rapid Fire,Pinball,195511,Rapid Fire
+pinball-8bit,ratrc_l1,1983,Rat Race (L-1),Pinball,213934,Rat Race
+pinball-8bit,raven,1986,Raven,Pinball,178102,Raven
+pinball-8bit,rctycn,2002,"RollerCoaster Tycoon (CPU 7.02, display A7.01)",Pinball,178107,Rollercoaster Tycoon
+pinball-8bit,rdkng_l4,1986,Road Kings (L-4),Pinball,195409,Road Kings
+pinball-8bit,real,1978,Real,Pinball,470899,Real
+pinball-8bit,rescu911,1994,Rescue 911 (rev.1),Pinball,178103,Rescue 911
+pinball-8bit,rflshdlx,1983,Royal Flush Deluxe,Pinball,195512,Royal Flush Deluxe
+pinball-8bit,ridersrf,1986,Rider's Surf,Pinball,462419,Rider's Surf
+pinball-8bit,ripleys,2004,"Ripley's Believe It or Not! (CPU 3.20, display A3.20)",Pinball,178105,Ripley's Believe It or Not!
+pinball-8bit,roadrunr,1979,Road Runner,Pinball,194782,Road Runner (Atari)
+pinball-16bit,robo_a34,1989,Robocop (3.4),Pinball,178106,RoboCop
+pinball-8bit,robot,1985,Robot (Zaccaria),Pinball,194842,Robot
+pinball-8bit,robowars,1988,Robo-War,Pinball,194843,Robo-War
+pinball-8bit,rock,1985,Rock,Pinball,194440,Rock
+pinball-8bit,rock2500,1985,Rock 2500,Pinball,446533,Rock 2500
+pinball-8bit,rocky,1982,Rocky,Pinball,194441,Rocky
+pinball-8bit,roldisco,1980,Roller Disco,Pinball,194437,Roller Disco
+pinball-8bit,rollr_l2,1990,Rollergames (LA-2),Pinball,178108,Rollergames
+pinball-8bit,rollston,1980,Rolling Stones (V21),Pinball,194410,Rolling Stones
+pinball-8bit,rotation,1978,Rotation VIII (v. 1.17),Pinball,196351,Rotation VIII
+pinball-8bit,royclark,1977,Roy Clark - The Entertainer,Pinball,196212,The Entertainer
+pinball-8bit,rs_l6,1994,Red and Ted's Road Show (L-6),Pinball,169316,Red & Ted's Road Show
+pinball-8bit,rvrbt_l3,1990,Riverboat Gambler (L-3),Pinball,194330,Riverboat Gambler
+pinball-8bit,sc_18,1998,Safe Cracker (1.8),Pinball,178124,Safe Cracker
+pinball-8bit,scram_tp,1987,Scramble (Pinball),Pinball,455711,Scramble
+pinball-8bit,scrpn_l1,1980,Scorpion (L-1),Pinball,196354,Scorpion
+pinball-8bit,scrzy_l1,1984,Still Crazy,Pinball,196401,Still Crazy
+pinball-8bit,seawitch,1980,Seawitch,Pinball,189808,Seawitch
+pinball-8bit,sfightii,1993,"Street Fighter II (pinball, set 1)",Pinball,178144,Street Fighter II
+pinball-advanced,sh_141,2008,Shrek v1.41,Pinball,178127,Shrek
+pinball-8bit,shaqattq,1995,Shaq Attaq (rev.5),Pinball,195375,Shaq Attaq
+pinball-8bit,shark,1980,Shark,Pinball,178993,Shark (Hankin)
+pinball-8bit,sharkt,1982,Shark (Taito),Pinball,178664,Shark (Taito Do Brasil)
+pinball-8bit,shfin_l1,1987,Shuffle Inn (Shuffle) (L-1),Pinball,196361,Shuffle Inn
+pinball-8bit,shock,1979,Shock,Pinball,460377,Shock
+pinball-8bit,shrkysht,2000,"Sharkey's Shootout (CPU 2.11, display A2.01)",Pinball,194844,Sharkey's Shootout
+pinball-8bit,silvslug,1990,Silver Slugger,Pinball,194868,Silver Slugger
+pinball-16bit,simp_a27,1990,The Simpsons (2.7),Pinball,177181,The Simpsons
+pinball-8bit,simpprty,2003,"The Simpsons Pinball Party (CPU 5.00, display A5.00)",Pinball,143683,The Simpsons Pinball Party
+pinball-8bit,sinbad,1978,Sinbad,Pinball,194895,Sinbad
+pinball-8bit,skatebll,1980,Skateball,Pinball,194436,Skateball
+pinball-8bit,skatebrd,1980,Skate Board (Inder),Pinball,195855,Skateboard
+pinball-advanced,skc_105,2006,Simpsons Kooky Carnival (Redemption) v1.05,Pinball,470385,The Simpsons Kooky Carnival
+pinball-8bit,skflight,1986,Skill Flight,Pinball,455800,Skill Flight
+pinball-8bit,skijump,1978,Ski Jump,Pinball,196389,Ski Jump
+pinball-8bit,slbmania,1980,Silverball Mania,Pinball,194894,SilverBall Mania
+pinball-16bit,sleicpin,1993,Sleic Pin Ball,Pinball,205030,Sleic Pin-BALL
+pinball-advanced,sman_240,2007,Spider-Man v2.40,Pinball,169583,Spider-Man (Stern)
+pinball-8bit,smbmush,1992,Super Mario Brothers Mushroom World,Pinball,134506,Super Mario Bros. Mushroom World
+pinball-8bit,smbp,1992,"Super Mario Brothers (pinball, set 1)",Pinball,134505,Super Mario Bros.
+pinball-8bit,smman,1978,Six Million Dollar Man,Pinball,194435,The Six Million Dollar Man
+pinball-8bit,snake,1982,Snake Machine,Pinball,460380,Snake Machine
+pinball-8bit,snspares,1995,Strikes n' Spares (rev.6),Pinball,178146,Strikes N' Spares
+pinball-8bit,socrking,1982,Soccer Kings,Pinball,198885,Soccer Kings
+pinball-8bit,solar_l2,1981,Solar Fire (L-2),Pinball,195350,Solar Fire
+pinball-8bit,solaride,1979,Solar Ride,Pinball,194434,Solar Ride (Gottlieb): Solid State Version
+pinball-8bit,solarwap,1986,Solar Wars (Sonic),Pinball,212861,Solar Wars
+pinball-8bit,sonstwar,1987,"Star Wars (Sonic, set 1)",Pinball,178987,Star Wars (Sonic)
+pinball-8bit,sopranos,2005,"The Sopranos (CPU 5.00, display A5.00)",Pinball,178175,The Sopranos
+pinball-8bit,sorbit,1983,Super Orbit,Pinball,442168,Super Orbit
+pinball-8bit,sorcr_l2,1985,Sorcerer (L-2),Pinball,194896,Sorcerer
+namco2x6,soulclb2,2002,Soul Calibur II,Arcade,39459,SoulCalibur II
+namco2x6,soulclb3,2006,Soul Calibur III: Arcade Edition,Arcade,39460,SoulCalibur III: Arcade Edition
+pinball-8bit,spaceinv,1980,Space Invaders,Pinball,194386,Space Invaders ...the pinball
+pinball-8bit,spacejam,1997,"Space Jam (CPU 3.00, display A3.00)",Pinball,180144,Space Jam
+pinball-8bit,spcgambl,1978,Space Gambler,Pinball,195351,Space Gambler
+pinball-8bit,spcpnthr,1988,Space Panther,Pinball,204962,Space Panther
+pinball-8bit,spcpoker,1981,Space Poker,Pinball,460379,Space Poker
+pinball-8bit,spcrider,1978,Space Riders,Pinball,194433,Space Riders
+pinball-8bit,spcship,1986,Space Ship (Pinball),Pinball,472893,Space Ship (Cirsa-Unidesa)
+pinball-16bit,spcteam,1988,Space Team,Pinball,455842,Space Team
+pinball-8bit,spctrain,1987,Space Train (Pinball),Pinball,39513,Space Train
+pinball-8bit,speakesy,1982,Speakeasy,Pinball,195763,Speakeasy (Bally)
+pinball-8bit,specforc,1986,Special Force,Pinball,195387,Special Force
+pinball-8bit,spectra,1979,Spectra IV,Pinball,472667,Spectra IV
+pinball-8bit,spectrm,1982,Spectrum,Pinball,194897,Spectrum
+pinball-8bit,spidermn,1980,The Amazing Spider-Man,Pinball,193818,The Amazing Spider-Man
+pinball-8bit,spirit,1982,Spirit,Pinball,178132,Spirit
+pinball-8bit,spirit76,1975,Spirit of 76,Pinball,478726,The Spirit of '76
+pinball-8bit,spltsecp,1981,Split Second (Pinball),Pinball,201982,Split Second
+pinball-8bit,spookyp,1987,Spooky,Pinball,196398,Spooky
+pinball-16bit,sport2k,1988,Sport 2000,Pinball,204963,Cirsa Sport 2000
+pinball-8bit,sprbreak,1987,Spring Break,Pinball,194432,Spring Break
+pinball-8bit,sprk_103,1999,"South Park (CPU 1.03, display A1.01)",Pinball,178385,South Park (Sega)
+pinball-8bit,spstn_l5,1988,Space Station (L-5),Pinball,178128,Space Station
+pinball-8bit,spyhuntr,1984,Spy Hunter (Pinball),Pinball,178134,Spy Hunter
+pinball-8bit,ss_15,1996,Scared Stiff (1.5),Pinball,169317,Scared Stiff
+pinball-8bit,sshootep,1979,Sharpshooter (Game Plan),Pinball,194811,Sharpshooter
+pinball-8bit,sshootr2,1983,Sharp Shooter II,Pinball,194812,Sharp Shooter II
+pinball-8bit,sshtl_l7,1984,Space Shuttle (L-7),Pinball,193793,Space Shuttle (Williams)
+pinball-8bit,sshtlzac,1980,Space Shuttle (Zaccaria),Pinball,469284,Space Shuttle (Zaccaria)
+pinball-8bit,sshuttle,1985,Space Shuttle (Taito) (set 1),Pinball,460394,Space Shuttle (Taito do Brasil)
+pinball-8bit,sst,1979,Supersonic,Pinball,169318,Supersonic (Bally)
+pinball-16bit,ssvc_a26,1988,Secret Service (2.6),Pinball,178428,Secret Service
+pinball-8bit,starfirp,1985,Star Fire,Pinball,195762,Star Fire
+pinball-8bit,stargatp,1995,"Stargate (pinball, rev.5)",Pinball,178140,Stargate
+pinball-8bit,stargod,1980,Star God,Pinball,196399,Star God
+pinball-8bit,stargzr,1980,Stargazer,Pinball,195817,Star Gazer
+pinball-8bit,starrace,1980,Star Race,Pinball,194813,Star Race
+pinball-8bit,stars,1978,Stars,Pinball,178663,Stars
+pinball-8bit,starshot,1979,Star Shooter,Pinball,195761,Star Shooter
+pinball-8bit,startrep,1979,Star Trek (Pinball),Pinball,177182,Star Trek (Bally)
+pinball-8bit,startrip,1979,Star Trip,Pinball,196400,Star Trip
+pinball-8bit,startrp,1997,"Starship Troopers (CPU 2.01, display A2.00)",Pinball,178141,Starship Troopers
+pinball-8bit,stest,1982,Speed Test,Pinball,196395,Speed Test
+pinball-8bit,stingray,1977,Stingray,Pinball,195760,Stingray
+pinball-8bit,stk_sprs,1978,Strikes and Spares,Pinball,195020,Strikes and Spares
+pinball-8bit,stlwr_l2,1979,Stellar Wars (L-2),Pinball,194841,Stellar Wars
+pinball-8bit,strapids,1979,Shooting the Rapids,Pinball,446589,Shooting the Rapids
+pinball-8bit,strike,1978,Strike,Pinball,455336,Strike
+pinball-8bit,striker,1982,Striker (Pinball),Pinball,178988,Striker
+pinball-8bit,strikext,2000,"Striker Xtreme (CPU 1.02, display A1.03)",Pinball,178145,Striker Xtreme
+pinball-8bit,strlt_l1,1984,Star Light (L-1),Pinball,195856,Star Light
+pinball-8bit,strngsci,1986,Strange Science (Rev C),Pinball,178377,Strange Science
+pinball-8bit,strsphnx,1987,Star's Phoenix (Italian speech),Pinball,469389,Star's Phoenix
+pinball-8bit,sttng_l7,1994,Star Trek: The Next Generation (LX-7),Pinball,139887,Star Trek: The Next Generation
+pinball-16bit,stwr_106,1992,"Star Wars (Unofficial 1.06, display A1.05)",Pinball,178136,Star Wars (Data East)
+pinball-8bit,supermap,1979,Superman (Pinball),Pinball,193775,Superman
+others-8bit,supertr,1985,Super Triv Quiz I,Arcade,39853,Super Triv-Quiz
+pinball-8bit,suprnova,1982,Super Nova (Game Plan),Pinball,196409,Super Nova
+pinball-8bit,sureshop,1981,Sure Shot (Pinball),Pinball,460479,Sure Shot (Taito do Brasil)
+pinball-8bit,surfnsaf,1991,Surf'n Safari,Pinball,178148,Surf 'N Safari
+pinball-8bit,swrds_l2,1988,Swords of Fury (L-2),Pinball,178149,Swords of Fury
+pinball-8bit,swtril43,1997,"Star Wars Trilogy (CPU 4.03, display A4.00)",Pinball,178139,Star Wars Trilogy
+pinball-8bit,t2_l8,1991,Terminator 2: Judgment Day (L-8),Pinball,149967,"Terminator 2: Judgment Day "
+pinball-8bit,taf_l5,1992,The Addams Family (L-5),Pinball,93118,The Addams Family
+pinball-8bit,tagteamp,1985,Tag-Team Wrestling,Pinball,194430,Tag Team Pinball
+pinball-8bit,takefive,1978,Take Five,Pinball,196416,Take Five
+pinball-8bit,taxi_l4,1988,Taxi (Lola) (L-4),Pinball,178177,Taxi
+pinball-8bit,tdawg_l1,1987,Top Dawg (Shuffle) (L-1),Pinball,196421,Top Dawg
+pinball-8bit,teedoffp,1993,"Tee'd Off (pinball, rev.3)",Pinball,178179,Tee'd Off
+pinball-8bit,term3,2003,"Terminator 3: Rise of the Machines (CPU 4.00, display A4.00)",Pinball,178181,Terminator 3: Rise of the Machines
+pinball-8bit,terrlake,1987,Terrific Lake,Pinball,211189,Terrific Lake
+pinball-8bit,tfight,1990,Title Fight,Pinball,201995,Title Fight
+pinball-advanced,tftc_303,1993,"Tales From the Crypt (USA 3.03, display A3.01)",Pinball,173141,Tales from the Crypt
+pinball-8bit,thegames,1984,The Games,Pinball,446063,The Games
+pinball-8bit,theraid,1984,The Raid,Pinball,196342,The Raid
+pinball-8bit,thndbolt,1977,Thunderbolt,Pinball,201984,Thunderbolt
+pinball-8bit,thndrman,1987,Thunder Man,Pinball,460481,Thunder Man
+pinball-8bit,time2000,1977,Time 2000,Pinball,196420,Time 2000
+pinball-8bit,timeline,1980,Time Line,Pinball,195024,Time Line
+dataeast-8bit,tisland,1981,Treasure Island,Arcade,40261,Treasure Island
+pinball-8bit,titan,1982,Titan (set 1),Pinball,195022,Titan
+pinball-16bit,tmac_a24,1988,Time Machine (2.4),Pinball,178182,Time Machine (Data East)
+pinball-8bit,tmachzac,1983,Time Machine (Zaccaria),Pinball,200596,Time Machine (Zaccaria)
+pinball-8bit,tmacltd4,1981,"Time Machine (LTD, 4 players)",Pinball,460482,Time Machine (LTD do Brasil)
+pinball-8bit,tmfnt_l5,1982,Time Fantasy (L-5),Pinball,194898,Time Fantasy
+pinball-16bit,tmnt_104,1991,"Teenage Mutant Ninja Turtles (USA 1.04, display A1.04)",Pinball,178180,Teenage Mutant Ninja Turtles (Data East)
+pinball-8bit,tmwrp_l3,1979,"Time Warp (Williams, L-3)",Pinball,195378,Time Warp
+pinball-8bit,tom_13,1995,Theatre Of Magic (1.3X),Pinball,169319,Theatre of Magic
+pinball-advanced,tomy_400,1994,"The Who's Tommy Pinball Wizard (USA 4.00, display A4.00)",Pinball,127415,The Who's Tommy Pinball Wizard
+pinball-8bit,topaz,1979,Topaz (Inder),Pinball,205032,Topaz
+pinball-8bit,torch,1980,Torch,Pinball,201980,Torch
+pinball-16bit,torp_e21,1988,"Torpedo Alley (2.1, Europe)",Pinball,178183,Torpedo Alley
+pinball-8bit,totan_14,1996,Tales Of The Arabian Nights (1.4),Pinball,149968,Tales of the Arabian Nights
+pinball-8bit,totem,1979,Totem,Pinball,195377,Totem
+pinball-8bit,touchdn,1984,Touchdown,Pinball,194387,Touchdown (Gottlieb)
+pinball-8bit,trailer,1985,Trailer,Pinball,196424,Trailer
+pinball-16bit,trek_201,1992,"Star Trek 25th Anniversary (USA 2.01, display A1.09)",Pinball,177183,Star Trek (Data East)
+pinball-8bit,tricksht,1982,Trick Shooter,Pinball,460485,Trick Shooter
+pinball-8bit,trident,1979,Trident,Pinball,196426,Trident
+pinball-8bit,triplay,1985,Chicago Cubs' Triple Play,Pinball,194909,"Chicago Cubs ""Triple Play"""
+pinball-8bit,trizn_l1,1978,Tri Zone (L-1),Pinball,194867,Tri Zone
+pinball-8bit,trucksp3,1988,Truck Stop (P-3),Pinball,178846,Truck Stop
+pinball-8bit,ts_lx5,1995,The Shadow (LX-5),Pinball,178173,The Shadow
+pinball-8bit,tsptr_l3,1989,Transporter the Rescue (L-3),Pinball,194429,Transporter: The Rescue
+pinball-8bit,twst_405,1996,"Twister (CPU 4.05, display A4.00)",Pinball,139843,Twister
+pinball-8bit,txsector,1988,TX-Sector,Pinball,194431,TX-Sector
+pinball-8bit,tz_92,1998,Twilight Zone (9.2),Pinball,127414,Twilight Zone
+pinball-8bit,uboat65,1988,U-boat 65,Pinball,200025,U-Boat 65
+pinball-8bit,usafootb,1993,U.S.A. Football (R06u),Pinball,202051,U.S.A. Football
+pinball-8bit,v1,1985,V.1,Pinball,195789,V.1
+pinball-8bit,vector,1982,Vector,Pinball,178154,Vector
+pinball-8bit,vegas,1990,Vegas,Pinball,198339,Vegas (Gottlieb)
+pinball-8bit,vegasgp,1979,Vegas (Game Plan),Pinball,472401,Vegas (Game Plan)
+pinball-8bit,victoryp,1987,Victory (Pinball),Pinball,178156,Victory
+pinball-8bit,viking,1980,Viking,Pinball,201981,Viking (Bally)
+pinball-8bit,vikngkng,198?,Viking King,Pinball,463374,Viking King
+pinball-8bit,viperp,1981,Viper (Pinball),Pinball,194389,Viper
+pinball-8bit,viprsega,1998,"Viper Night Drivin' (CPU 2.01, display A2.01)",Pinball,194391,Viper Night Drivin'
+pinball-8bit,vlcno_1c,1981,Volcano (Sound Only set 1),Pinball,195376,Volcano
+pinball-8bit,vlcno_ax,1981,Volcano,Pinball,195376,Volcano
+pinball-8bit,voltan,1978,Voltan Escapes Cosmic Doom,Pinball,195473,Voltan Escapes Cosmic Doom
+hikaru,von4,2001,Cyber Troopers Virtual-On 4: Force,Arcade,464320,Cyber Troopers Virtual-On Force
+pinball-8bit,vortexp,1982,Vortex (Pinball),Pinball,196428,Vortex
+pinball-8bit,vrnwrld,1996,Verne's World,Pinball,202027,"Verne's World "
+pinball-8bit,walkyria,1986,Walkyria,Pinball,195788,Walkyria
+pinball-8bit,waterwld,1995,Waterworld (rev.3),Pinball,178158,Waterworld
+naomi,wccf116,2003,World Club Champion Football Serie A 2001-2002 Ver.2,Arcade,423107,World Club Champion Football Serie A 2001-2002
+naomi,wccf341j,2006,World Club Champion Football European Clubs 2004-2005 Ver.1.2,Arcade,40670,World Club Champion Football: European Clubs 2004-2005
+pinball-8bit,wcs_l2,1994,World Cup Soccer (Lx-2),Pinball,178166,World Cup Soccer
+pinball-8bit,wcsoccer,1994,"World Challenge Soccer (rev.1, set 1)",Pinball,194869,World Challenge Soccer
+pinball-8bit,wd_12,1995,Who Dunnit (1.2),Pinball,40585,Who Dunnit
+pinball-8bit,whirl_l3,1990,Whirlwind (LA-3),Pinball,133823,Whirlwind
+pinball-8bit,whtforce,1987,White Force,Pinball,204961,White Force
+pinball-8bit,wildfyre,1978,Wildfyre,Pinball,196430,Wild Fyre
+others-8bit,wipeormt,1974,Wipeout,Arcade,40634,Wipe Out
+pinball-8bit,wipeout,1993,"Wipeout (rev.2, set 1)",Pinball,178165,Wipe Out
+pinball-8bit,wldcp_l1,1978,World Cup (L-1),Pinball,204415,World Cup
+pinball-advanced,wof_500a,2007,Wheel of Fortune v5.0,Pinball,178164,Wheel of Fortune
+pinball-8bit,wolfman,1987,Wolf Man,Pinball,194865,Wolf Man
+pinball-advanced,wpt_1400,2006,World Poker Tour v14.00,Pinball,178167,World Poker Tour
+pinball-8bit,wrldtour,1992,Al's Garage Band Goes On A World Tour (R01c),Pinball,127490,Al's Garage Band Goes On a World Tour
+pinball-8bit,wrlok_l3,1982,Warlok (L-3),Pinball,172117,Warlok
+pinball-8bit,wsports,1978,Winter Sports,Pinball,148862,Winter Sports
+pinball-8bit,ww_l5,2000,White Water (L-5),Pinball,169582,White Water
+pinball-advanced,wwfr_106,1994,"WWF Royal Rumble (USA 1.06, display A1.02)",Pinball,178169,WWF Royal Rumble
+pinball-8bit,xenon,1980,Xenon,Pinball,169320,Xenon
+pinball-8bit,xfilesp,1997,"X-Files (CPU 3.03, display A3.00)",Pinball,178170,The X Files
+pinball-16bit,xforce,1987,X Force,Pinball,481925,X Force
+pinball-8bit,xsandos,1983,X's & O's,Pinball,178112,X's & O's
+igs-16bit,xymg,1996,Xingyun Manguan,Arcade,40713,Xing Yun Man Guan
+pinball-8bit,zankor,1986,Zankor (TMS5200 Italian speech),Pinball,469424,Zankor
+pinball-8bit,zarza,1982,Zarza (set 1),Pinball,460472,Zarza
+pinball-8bit,zira,1980,Zira,Pinball,195023,Zira

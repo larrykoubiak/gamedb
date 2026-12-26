@@ -92,6 +92,7 @@ COMPUTER_CATALOGS = {
     "x1": "Sharp X1", "x68000": "Sharp X68000",
     "atari8": "Atari 8-bit", "c64": "Commodore 64",
 }
+ARCADE_CATALOGS = {"arcade": "Arcade"}
 RETAIL_PLATFORMS = {"snes": "SNES", "megadrive": "Mega Drive", "nes": "NES / Famicom",
                     "playstation": "PlayStation", "neogeo": "Neo Geo", "mastersystem": "Master System",
                     "pcengine": "PC Engine / TurboGrafx-16", "n64": "Nintendo 64", "saturn": "Sega Saturn",
@@ -223,7 +224,7 @@ PUBLICATION_SCHEMA = """
 
 
 def retail_tables(platform):
-    if platform not in RETAIL_PLATFORMS and platform not in COMPUTER_CATALOGS:
+    if platform not in RETAIL_PLATFORMS and platform not in COMPUTER_CATALOGS and platform not in ARCADE_CATALOGS:
         raise ValueError(f"Unknown retail platform {platform!r}")
     prefix = {"3do": "threedo", "3ds": "threeds"}.get(platform, platform)
     return tuple(f"app.{prefix}_retail_{part}" for part in ("catalog", "image", "soundtrack"))
@@ -447,6 +448,15 @@ def cartridge_group_matches(catalog, archives, fingerprints, records, *, markets
             yield {"edition": edition, "market": market, "signature": signature, "evidence": evidence}
 
 
+def _published_artwork(catalog, platform):
+    for game in catalog["games"]:
+        if platform == "arcade":
+            yield from game["gallery"]
+        else:
+            for release in game["releases"]:
+                yield from release.get("artwork", {}).values()
+
+
 def publish(connection, catalog, platform):
     catalog_table, image_table, soundtrack_table = retail_tables(platform)
     connection.exec_driver_sql(PUBLICATION_SCHEMA.format(
@@ -454,8 +464,7 @@ def publish(connection, catalog, platform):
     ))
     images = {
         asset["path"]: {field: asset[field] for field in ("path", "filename", "crc32")}
-        for game in catalog["games"] for release in game["releases"]
-        for asset in release.get("artwork", {}).values() if "path" in asset
+        for asset in _published_artwork(catalog, platform) if "path" in asset
     }
     connection.exec_driver_sql(f"DELETE FROM {image_table}")
     connection.execute(text(f"""

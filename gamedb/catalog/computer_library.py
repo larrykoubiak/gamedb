@@ -215,6 +215,9 @@ def assemble_collection(roster, cache, vgm_root=None):
     if platform == "c64" and vgm_root:
         from .c64 import add_sid
         add_sid(roster, cache.parent / "sid.jsonl.gz", Path(vgm_root))
+    if platform in {"cpc", "spectrum"} and vgm_root:
+        from .computer_ay import add_ay_music
+        add_ay_music(roster, Path(vgm_root))
     gallery = {a["local"]["sha256"]: a["local"] for p in pages.values() for a in p["artwork"] if "local" in a}
     summary.update(
         gamesWithArtwork=sum(bool(tags) for tags in group.values()),

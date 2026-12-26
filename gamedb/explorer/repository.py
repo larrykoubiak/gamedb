@@ -11,7 +11,7 @@ from gamedb.catalog.cartridges import verified_roms_sql
 from gamedb.catalog.neogeo import PLATFORM as NEOGEO, SET_NAME as NEOGEO_SET, add_arcade_sets, arcade_sets_sql
 from gamedb.catalog.disc_catalog import DISC_ADDON_PARENTS, DISC_SYSTEMS
 from gamedb.catalog.retail import (
-    COMPUTER_CATALOGS, HANDHELD_CATALOG_PLATFORMS, RETAIL_PLATFORMS, V2_CATALOG_PLATFORMS,
+    ARCADE_CATALOGS, COMPUTER_CATALOGS, HANDHELD_CATALOG_PLATFORMS, RETAIL_PLATFORMS, V2_CATALOG_PLATFORMS,
     published_platforms_sql, retail_tables,
 )
 from gamedb.catalog.software_identity import SOFTWARE_KEY_SQL
@@ -395,11 +395,15 @@ class CatalogRepository:
         return self._read_listing(f"SELECT to_jsonb(to_regclass('{table}') IS NOT NULL)")
 
     def published_retail_platforms(self, *, catalog_only=False):
-        platforms = (*V2_CATALOG_PLATFORMS, *COMPUTER_CATALOGS) if catalog_only else RETAIL_PLATFORMS
+        platforms = (*V2_CATALOG_PLATFORMS, *COMPUTER_CATALOGS, *ARCADE_CATALOGS) if catalog_only else RETAIL_PLATFORMS
         published = self._read_listing(published_platforms_sql(platforms))
         if catalog_only:
             published = [*published, *self._exo_revisions()]
         return published
+
+    def arcade_summary(self):
+        table, _, _ = retail_tables("arcade")
+        return self._read_listing(f"SELECT payload->'summary' FROM {table} WHERE singleton")
 
     def locally_backed_retail_platforms(self, published):
         """Find published catalogs with an original match or a reviewed local variant."""
@@ -479,7 +483,7 @@ class CatalogRepository:
                 CROSS JOIN LATERAL jsonb_array_elements(payload->'games') AS games(game)
                 WHERE singleton AND (game->>'key' = {key} OR (game->'formerKeys') ? {key})
             """)
-            if catalog and platform in COMPUTER_CATALOGS:
+            if catalog and (platform in COMPUTER_CATALOGS or platform in ARCADE_CATALOGS):
                 catalog["soundtracks"] = catalog["game"].pop("soundtrackLinks", [])
                 return catalog
             if catalog:
@@ -525,7 +529,7 @@ class CatalogRepository:
         if platform in exo_pc.ARCHIVES:
             return self._exo_pc_catalog(platform, browse=True)
         table, _, _ = retail_tables(platform)
-        if platform in COMPUTER_CATALOGS:
+        if platform in COMPUTER_CATALOGS or platform in ARCADE_CATALOGS:
             # Keep works with no documented market. Gallery and music details
             # are sent only when the user opens a game.
             fields = ("releases", "addonReleases") if platform in {"atarist", "amiga"} else ("releases",)
@@ -534,6 +538,10 @@ class CatalogRepository:
                     release - 'diskSets' - 'preferredDiskSet' - 'translations' ORDER BY n), '[]'::jsonb)
                     FROM jsonb_array_elements(game->'{field}') WITH ORDINALITY AS r(release, n)))
             """ for field in fields)
+            if platform in ARCADE_CATALOGS:
+                # Set names and alternate titles are searchable without transferring
+                # every clone's source records and installation signatures.
+                compact = "- 'releases' - 'formerKeys' || jsonb_build_object('releases', '[]'::jsonb)"
             return self._read_listing(f"""
                 SELECT jsonb_build_object('source', payload->'source', 'summary', payload->'summary',
                     'games', (SELECT jsonb_agg(game - 'editions' - 'gallery' - 'soundtrackLinks'
@@ -814,7 +822,7 @@ class CatalogRepository:
 
     def launchbox_image(self, relative_path):
         path = quote_sql_text(relative_path)
-        tables = [retail_tables(platform)[1] for platform in RETAIL_PLATFORMS]
+        tables = [retail_tables(platform)[1] for platform in (*RETAIL_PLATFORMS, *ARCADE_CATALOGS)]
         present = self._read_listing(f"SELECT {_table_presence_sql(tables)}")
         choices = [f"SELECT jsonb_build_object('fileName',filename,'crc32',crc32) FROM {table} WHERE path = {path}"
                    for table, exists in zip(tables, present, strict=True) if exists]

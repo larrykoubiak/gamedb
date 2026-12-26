@@ -2,6 +2,7 @@
 
 const params = new URLSearchParams(location.search);
 const platform = location.pathname.split("/").at(-1);
+const arcade = platform === "arcade";
 const exoCatalog = ["ibmpc", "exodos", "exowin9x", "exoscummvm"].includes(platform);
 const computerRoster = {
   bbc: {label: "BBC Micro", logo: "bbc-micro", archive: "09fc406daa5a9ae07010aa796237edb3"},
@@ -36,6 +37,7 @@ const computerLogo = computerRoster?.logo || (exoCatalog ? "ibm-pc" : {
   amiga: "amiga", atarist: "atari-st", atari8: "atari-8-bit", c64: "commodore-64", pc98: "nec-pc-98",
 }[platform]);
 const computerFormats = platform === "c64" || platform === "atari8";
+const editionCatalog = Boolean(computerLogo) || arcade;
 const includesTapes = Boolean(computerRoster) || computerFormats || platform === "x1";
 const cartridgeIcons = {
   astrocade: "monochrome-bally-astrocade-725396c9.png", arcadia: "monochrome-emerson-arcadia-2001-66429201.png",
@@ -93,6 +95,7 @@ const handheldLabels = {
 const handheld = Object.hasOwn(handheldLabels, platform);
 const catalogLabel = computerRoster?.label || {
   ...handheldLabels,
+  arcade: "Arcade",
   x1: "Sharp X1", x68000: "Sharp X68000",
   amiga: "Amiga", atarist: "Atari ST", atari8: "Atari 8-bit", c64: "Commodore 64", pc98: "NEC PC-98", ibmpc: "IBM PC · eXo",
   exodos: "eXo MS-DOS", exowin9x: "eXo Windows 9x", exoscummvm: "eXo ScummVM",
@@ -180,6 +183,9 @@ const view = document.querySelector("#snes-browse");
 const browseControls = document.querySelector(".snes-browse-controls");
 const search = document.querySelector("#snes-search");
 const hardwareSelect = document.querySelector("#snes-hardware");
+const makerSelect = document.querySelector("#arcade-maker");
+const generationSelect = document.querySelector("#arcade-generation");
+const visibleArcadeBoards = new Set();
 const regionSelect = document.querySelector("#retail-region");
 const originSelect = document.querySelector("#computer-origin");
 const mediaSelect = document.querySelector("#computer-media");
@@ -276,9 +282,11 @@ function discRelease(release) {
   return optical || cdAddons.has(release.hardware) || (handheld && release.channel === "optical-disc");
 }
 
-function browseParameters({query, hardware, region, genre, translated, media, origin}, pageNumber) {
+function browseParameters({query, hardware, maker, generation, region, genre, translated, media, origin}, pageNumber) {
   const result = new URLSearchParams();
   if (query?.trim()) result.set("q", query.trim());
+  if (maker) result.set("maker", maker);
+  if (generation) result.set("generation", generation);
   if (hardware) result.set("hardware", hardware);
   if (region) result.set("region", region);
   if (genre) result.set("genre", genre);
@@ -287,6 +295,93 @@ function browseParameters({query, hardware, region, genre, translated, media, or
   if (translated) result.set("translated", "1");
   if (pageNumber > 1) result.set("page", String(pageNumber));
   return result;
+}
+
+function arcadeFilters({makers, generations, boards, wordmarks, otherMachines = []}) {
+  const groups = new Map(boards.map(board => [board.id, board]));
+  // Keep old board bookmarks usable when a family moves to a different generation.
+  const legacy = {early: "8bit", "32bit": "advanced"};
+  const requested = params.get("hardware")?.replace(/-(early|32bit)$/, (_, era) => "-" + legacy[era]);
+  for (const [select, name, labels] of [[makerSelect, "maker", makers], [generationSelect, "generation", generations]]) {
+    const available = new Set(boards.map(board => board[name]));
+    for (const key of available) select.add(new Option(labels[key], key));
+    let value = params.get(name);
+    if (name === "generation" && value) value = groups.get(requested)?.generation || legacy[value] || value;
+    select.value = available.has(value) ? value : "";
+    select.hidden = false;
+  }
+  function showBoards(selected) {
+    hardwareSelect.replaceChildren(new Option("All boards", ""));
+    visibleArcadeBoards.clear();
+    const maker = makerSelect.value;
+    for (const option of generationSelect.options) {
+      option.disabled = Boolean(maker && option.value)
+        && !boards.some(board => board.maker === maker && board.generation === option.value);
+      if (option.disabled && option.selected) generationSelect.value = "";
+    }
+    const era = generationSelect.value;
+    let parent = hardwareSelect;
+    for (const board of boards) {
+      if (maker && maker !== board.maker) continue;
+      if (era && era !== board.generation) continue;
+      // A column includes the visible rows. Other machines have separate links.
+      if (!maker && era && era !== "unknown" && otherMachines.includes(board.maker)) continue;
+      visibleArcadeBoards.add(board.id);
+      if (!maker && parent.label !== makers[board.maker]) {
+        parent = element("optgroup");
+        parent.label = makers[board.maker];
+        hardwareSelect.append(parent);
+      }
+      const generic = board.id === board.maker + "-" + board.generation;
+      const label = generic && era && maker ? "Other boards" : board.label;
+      parent.append(new Option(label, board.id));
+    }
+    hardwareSelect.value = selected || "";
+    if (hardwareSelect.selectedIndex < 0) hardwareSelect.value = "";
+    hardwareSelect.hidden = !hardwareSelect.value && hardwareSelect.options.length <= 2;
+  }
+  function showWordmark() {
+    const onlyBoard = visibleArcadeBoards.size === 1 ? visibleArcadeBoards.values().next().value : "";
+    const board = groups.get(hardwareSelect.value || onlyBoard);
+    const maker = board?.maker || makerSelect.value;
+    const label = [makers[maker], board?.label || generations[generationSelect.value]].filter(Boolean).join(" · ");
+    const key = board?.id || maker + ":" + generationSelect.value;
+    const mark = wordmarks[key] || wordmarks[maker] || {logos: ["arcade"]};
+    const heading = document.querySelector("#snes-title");
+    heading.setAttribute("aria-label", label || "Arcade");
+    const plate = element("span", "", "snes-platform-logo arcade-art");
+    plate.dataset.board = mark.board || board?.id || maker;
+    for (const logo of mark.logos) {
+      const img = element("img");
+      img.alt = "";
+      img.src = `/system-icons/arcade-logo-${logo}.png`;
+      plate.append(img);
+    }
+    if (mark.caption) {
+      plate.append(element("strong", mark.caption));
+    }
+    heading.replaceChildren(plate);
+    document.title = [label, "Arcade catalog", "GameDB"].filter(Boolean).join(" | ");
+  }
+  showBoards(requested);
+  showWordmark();
+  hardwareSelect.addEventListener("change", showWordmark);
+  for (const select of [makerSelect, generationSelect]) {
+    select.addEventListener("change", () => {
+      showBoards("");
+      showWordmark();
+      pageAnchor = 0;
+      renderBrowse();
+    });
+  }
+  for (const game of games) {
+    const board = groups.get(game.board);
+    game.searchText += " " + searchKey([game.family, ...(game.setNames || []), game.manufacturer,
+      makers[board.maker], board.label].join(" "));
+  }
+  search.placeholder = "Search title or set";
+  search.setAttribute("aria-label", "Search by title, set, manufacturer or board");
+  hardwareSelect.setAttribute("aria-label", "Arcade board");
 }
 
 function sizeBrowsePage() {
@@ -339,12 +434,19 @@ function renderBrowse() {
   const filters = {
     query: search.value, hardware: hardwareSelect.value, genre: genreSelect.value, translated: translationFilter.checked,
     region: regionSelect.value, media: mediaSelect.value, origin: originSelect.value,
+    maker: makerSelect.value, generation: generationSelect.value,
   };
   genreSelect.title = filters.genre;
   const term = searchKey(filters.query);
   const matches = [];
   for (const game of games) {
     if (!game.searchText.includes(term) || !matchesGenre(game, filters.genre)) continue;
+    if (arcade) {
+      if (!visibleArcadeBoards.has(game.board)) continue;
+      if (filters.hardware && game.board !== filters.hardware) continue;
+      matches.push({game, releases: game.releases});
+      continue;
+    }
     if (computerLogo) {
       if (filters.origin === "arcade" && !game.arcadePort) continue;
       if (exoCatalog && filters.hardware.startsWith("exo-")) {
@@ -366,10 +468,10 @@ function renderBrowse() {
         menu: regional.some(r => r.diskMenu),
         partial: regional.some(r => r.diskStatus === "partial"),
         nodisks: !hasDisk(),
-        mod: game.musicFormats.includes("mod"), dw: game.musicFormats.includes("dw"),
         artwork: game.cover, missing: !game.cover,
         scans: game.cover && game.cover.kind !== "screen"};
-      if (!filters.media || (available[filters.media] ?? hasDisk(filters.media.toUpperCase()))) {
+      if (!filters.media || (available[filters.media] ??
+          (game.musicFormats.includes(filters.media) || hasDisk(filters.media.toUpperCase())))) {
         matches.push({game, releases: game.releases});
       }
       continue;
@@ -399,7 +501,7 @@ function renderBrowse() {
     const searchedRelease = playStation && term && releases.find(release =>
       [...release.titles, ...(release.productCodes || [])].some(name => searchKey(name) === term));
     const coverRelease = searchedRelease || preferredCover(releases, game.title);
-    const detailRelease = !computerLogo && (coverRelease || ((filters.translated || filters.hardware || filters.region) ? releases[0] : null));
+    const detailRelease = !editionCatalog && (coverRelease || ((filters.translated || filters.hardware || filters.region) ? releases[0] : null));
     if (detailRelease) {
       detailQuery.set("market", detailRelease.market);
       if (filters.hardware || filters.translated || game.releases.some(
@@ -409,7 +511,7 @@ function renderBrowse() {
     const cover = game.cover || coverRelease?.boxart || coverRelease?.cover
       || (filters.translated && !filters.hardware && preferredCover(game.releases, game.title)?.boxart);
     const stage = element("span", "", "snes-game-cover");
-    const placeholderIcon = computerLogo ? `computer-logo-${computerLogo}.png`
+    const placeholderIcon = arcade ? "pixel-mame-fc601a6e.png" : computerLogo ? `computer-logo-${computerLogo}.png`
       : platform === "cdtv" ? "retail-logo-cdtv.png" : cartridgeIcons[platform];
     if (placeholderIcon) {
       stage.style.setProperty("--cover-placeholder", `url("/system-icons/${placeholderIcon}")`);
@@ -417,7 +519,7 @@ function renderBrowse() {
     if (platform === "nuon") stage.dataset.hardware = "nuon";
     if (detailRelease?.hardware === "satellaview") stage.dataset.hardware = "satellaview";
     if (cover) {
-      const alternatives = handheld || platform === "virtualboy"
+      const alternatives = arcade ? [game.coverAlternative] : handheld || platform === "virtualboy"
         ? [coverRelease?.coverAlternative, ...releases.flatMap(release =>
           [release.boxart, release.cover, release.coverAlternative])]
         : [];
@@ -436,7 +538,14 @@ function renderBrowse() {
     else if (alias) label.append(element("span", alias.title, "snes-aliases"));
     else if (english) label.append(element("span", english, "snes-aliases"));
     else if (addon) label.append(element("span", addon.titles[0], "snes-aliases"));
-    if (computerLogo) {
+    if (arcade) {
+      const info = element("span", "", "snes-markets snes-aliases");
+      info.append([game.year, game.manufacturer].filter(Boolean).join(" · "));
+      const unit = game.releaseCount === game.setNames?.length ? "sets" : "releases";
+      const source = game.releaseCount > 1 ? `${game.releaseCount} ${unit}` : game.family;
+      info.append(element("span", [game.hardware[0], source].filter(Boolean).join(" · "), "snes-aliases"));
+      label.append(info);
+    } else if (computerLogo) {
       const info = element("span", "", "snes-markets snes-aliases");
       info.append([game.year, game.publisher || game.genres[0]].filter(Boolean).join(" · "));
       if (exoCatalog) {
@@ -474,13 +583,13 @@ function renderBrowse() {
     fragment.append(item);
   }
   list.replaceChildren(fragment);
-  const noun = computerLogo ? "titles" : "games";
-  const emptyText = filters.hardware || filters.region || filters.genre || filters.translated || filters.media
+  const noun = editionCatalog ? "titles" : "games";
+  const emptyText = filters.maker || filters.generation || filters.hardware || filters.region || filters.genre || filters.translated || filters.media
     ? `No ${noun} match these filters.` : `No ${noun} match your search.`;
   resultCount.textContent = matches.length
     ? `${number.format(start + 1)}–${number.format(start + visible.length)} of ${number.format(matches.length)} ${noun}`
     : emptyText;
-  resultCount.classList.toggle("sr-only", !computerLogo && matches.length > 0);
+  resultCount.classList.toggle("sr-only", !editionCatalog && matches.length > 0);
   for (const pager of pagers) {
     const [previous, next] = pager.querySelectorAll("button");
     pager.hidden = pageCount === 1;
@@ -597,16 +706,24 @@ function renderArt(release) {
 
 function renderGallery(items, skipLogo = false) {
   const art = element("div", "", "snes-art");
+  const limit = arcade ? 4 : computerLogo ? 3 : Infinity;
   for (const [index, {kind, label, asset, caption}] of items.entries()) {
     if (kind === "logo" && skipLogo) continue;
-    if (computerLogo && index >= 3) break;
+    if (index >= limit) break;
     const image = loadArtworkImage([asset], caption, () => {
+      if (arcade && art.isConnected) {
+        const remaining = items.filter(item => item.asset !== asset);
+        if (remaining.length) art.replaceWith(renderGallery(remaining));
+        else art.parentElement.hidden = true;
+        return;
+      }
       zoom.textContent = `View ${label.toLowerCase()}`;
     });
     image.loading = "eager";
     const zoom = artworkButton(image, items, () => index);
-    if (computerLogo && index === 2 && items.length > 3) {
-      zoom.append(element("span", `+${items.length - 3} images`, "computer-more-images"));
+    if (index === limit - 1 && items.length > limit) {
+      const more = items.length - limit;
+      zoom.append(element("span", `+${more} ${more === 1 ? "image" : "images"}`, "computer-more-images"));
     }
     const figure = element("figure");
     figure.dataset.kind = kind;
@@ -1373,15 +1490,94 @@ function computerTranslations(release) {
   return table;
 }
 
-function computerDetails(game, soundtracks, gallery, soundtrack, player, profile) {
+function arcadeReleases(game) {
+  const columns = ["Region", "Title and version", "Set", "Archive"];
+  const table = releaseTable(`Regional releases and clones (${game.releases.length})`, columns);
+  table.classList.add("arcade-releases");
+  const query = searchKey(params.get("q") || "");
+  const baseTitle = title => searchKey(title.split(" (")[0]).replace(/[^\p{L}\p{N}]/gu, "");
+  const markets = new Set();
+  for (const release of game.releases) {
+    const row = table.tBodies[0].insertRow();
+    row.setAttribute("role", "row");
+    row.dataset.market = release.market;
+    markets.add(release.market);
+    const market = element("th", release.market || "—");
+    market.scope = "row";
+    market.setAttribute("role", "rowheader");
+    if (release.year) market.append(element("small", release.year));
+    row.append(market);
+    const title = element("td", release.titles[0]);
+    for (const alias of release.titles.slice(1)) {
+      if (baseTitle(alias) !== baseTitle(release.titles[0])) title.append(element("small", alias));
+    }
+    const set = element("td");
+    if (release.setName) {
+      set.append(element("code", release.setName), element("small", release.parent ? "Parent" : "Clone"));
+    } else {
+      set.textContent = "—";
+    }
+    const archives = element("td");
+    for (const source of release.sources) {
+      const label = source.label.replace(":", " ");
+      const entry = element("div");
+      const link = newTabLink(label, source.url + "#releases");
+      link.title = source.title || release.titles[0];
+      entry.append(link);
+      if (source.installSignature) {
+        const button = element("button", "Download bundle", "snes-text-button");
+        button.type = "button";
+        button.setAttribute("aria-haspopup", "dialog");
+        button.setAttribute("aria-label", `Download ${release.setName} for ${label}`);
+        const manifestUrl = `/api/v1/releases/${source.installSignature}/install-manifest`;
+        button.addEventListener("click", () => openRomDownload({manifestUrl}));
+        entry.append(button);
+      }
+      archives.append(entry);
+    }
+    const cells = [title, set, archives];
+    labelReleaseCells(cells, columns);
+    row.append(...cells);
+    // Keep an exact set search in view even in a family with dozens of clones.
+    if (query && query === release.setName) {
+      row.classList.add("arcade-set-match");
+      table.tBodies[0].prepend(row);
+    }
+  }
+  if (markets.size > 1) {
+    const filter = element("select");
+    filter.setAttribute("aria-label", "Filter releases by region");
+    filter.add(new Option("All regions", ""));
+    for (const market of [...markets].sort()) {
+      if (market) filter.add(new Option(market, market));
+    }
+    if (markets.has("")) filter.add(new Option("Unspecified", "unknown"));
+    filter.addEventListener("change", () => {
+      for (const row of table.tBodies[0].rows) {
+        row.hidden = Boolean(filter.value && filter.value !== (row.dataset.market || "unknown"));
+      }
+    });
+    table.caption.append(filter);
+  }
+  return table;
+}
+
+function editionDetails(game, soundtracks, gallery, soundtrack, player, profile) {
   const items = game.gallery.map(asset => ({
     asset, source: asset.url, label: asset.label, caption: `${game.title} — ${asset.label}`,
-    kind: asset.kind === "screen" ? "snap" : "boxart", pixelArt: asset.kind === "screen",
+    kind: asset.kind === "screen" ? "snap" : arcade ? asset.kind : "boxart",
+    pixelArt: asset.kind === "screen" || (arcade && ["snap", "title"].includes(asset.kind)),
   }));
   gallery.hidden = !items.length;
   if (items.length) gallery.append(renderGallery(items));
   const media = params.get("media");
   const preferred = track => media === "multi" ? track.subsongs > 1 : track.format === media;
+  // The CPC archive indexes each YM file separately, including numbered parts of one score.
+  const ym = soundtracks.filter(album => album.collection === "CPC-ym");
+  if (ym.length > 1) {
+    soundtracks = soundtracks.filter(album => album.collection !== "CPC-ym");
+    soundtracks.push({...ym[0], assets: ym.flatMap(album => album.assets)});
+  }
   const albums = soundtracks.filter(album => album.assets.length).map(album => {
     const formats = Object.keys(album.formats).join(" / ").toUpperCase();
     const artist = album.assets[0].artist;
@@ -1396,13 +1592,15 @@ function computerDetails(game, soundtracks, gallery, soundtrack, player, profile
   }
   const summary = factList([
     ["Year", game.year], ["Genre", game.genres.join(" · ")],
+    ["Manufacturer", arcade ? game.manufacturer : ""],
     ["Origin", game.arcadePort ? "Arcade conversion" : ""],
     [exoCatalog ? "Environment" : computerFormats ? "Medium" : "Hardware", game.hardware.join(" / ")],
-    ["Music", game.musicFormats.map(fmt => fmt.toUpperCase()).join(", ")],
+    ["Music", game.musicFormats?.map(fmt => fmt.toUpperCase()).join(", ")],
   ], {inline: true});
   if (summary.childElementCount) profile.append(summary);
   const releases = element("section", "", "computer-releases");
-  for (const [heading, rows] of [["Regional releases", game.releases], ["Add-ons", game.addonReleases]]) {
+  if (arcade && game.releases.length) releases.append(arcadeReleases(game));
+  for (const [heading, rows] of [["Regional releases", arcade ? [] : game.releases], ["Add-ons", game.addonReleases]]) {
     if (!rows?.length) continue;
     const columns = ["Market", "Title", "Year", platform === "c64" ? "Companies" : "Publisher"];
     const disks = rows.some(r => r.diskStatus);
@@ -1443,6 +1641,13 @@ function computerDetails(game, soundtracks, gallery, soundtrack, player, profile
       }
       return [field, values.join(" · ")];
     });
+    if (arcade) {
+      if (edition.title !== game.title) fields.unshift(["Title", edition.title]);
+      fields.push(["Releases", newTabLink("View all releases in the V1 archive", edition.url)]);
+      panel.append(element("summary", edition.label), factList(fields));
+      releases.append(panel);
+      continue;
+    }
     // eXo points to a local /software/exo/ page. Other catalogs supply external URLs.
     const host = new URL(edition.url, document.baseURI).hostname;
     const source = exoCatalog ? "eXo" : host === "gacn.jp" ? "Game Preservation Society" : computerRoster ? {
@@ -1472,6 +1677,7 @@ function renderDetail(game, soundtracks) {
   }
   const browseParams = browseParameters({
     query: params.get("q"), hardware: params.get("hardware"), region: params.get("region"), genre: params.get("genre"),
+    maker: params.get("maker"), generation: params.get("generation"),
     translated: params.get("translated") === "1", media: params.get("media"), origin: params.get("origin"),
   }, page);
   const back = document.querySelector("#snes-back");
@@ -1482,7 +1688,7 @@ function renderDetail(game, soundtracks) {
   const title = document.querySelector("#snes-title");
   const pageHeading = title.parentElement;
   const switches = element("div", "", "snes-release-picker");
-  switches.hidden = Boolean(computerLogo) || game.releases.length < 2;
+  switches.hidden = editionCatalog || game.releases.length < 2;
   const hardwarePicker = element("div", "", "snes-release-buttons");
   hardwarePicker.setAttribute("role", "group");
   hardwarePicker.setAttribute("aria-label", "Release hardware");
@@ -1556,10 +1762,10 @@ function renderDetail(game, soundtracks) {
     }
   }
 
-  const releases = computerLogo
-    ? computerDetails(game, soundtracks, gallery, soundtrack, player, profile)
+  const releases = editionCatalog
+    ? editionDetails(game, soundtracks, gallery, soundtrack, player, profile)
     : renderReleaseTable(game, picker, hardwarePicker, `${gallery.id} ${soundtrack.id} ${translations.id}`, showRelease);
-  if (computerLogo) translations.hidden = true;
+  if (editionCatalog) translations.hidden = true;
   const detail = document.querySelector("#snes-detail");
   detail.append(masthead, media, profile, releases, translations);
   title.textContent = game.title;
@@ -1567,14 +1773,19 @@ function renderDetail(game, soundtracks) {
   masthead.prepend(title);
   pageHeading.hidden = true;
   detail.hidden = false;
-  document.title = `${game.title} | ${catalogLabel} retail catalog`;
+  document.title = `${game.title} | ${catalogLabel} ${arcade ? "catalog" : "retail catalog"}`;
 }
 
 async function start() {
-  document.title = `${catalogLabel} retail catalog | GameDB`;
+  document.title = `${catalogLabel} ${arcade ? "catalog" : "retail catalog"} | GameDB`;
   const key = params.get("game");
   const heading = document.querySelector("#snes-title");
-  if (computerLogo) {
+  if (arcade) {
+    document.body.classList.add("arcade-catalog");
+    const brand = document.querySelector(".snes-brand");
+    brand.href = "/#arcade";
+    brand.setAttribute("aria-label", "GameDB arcade catalogs");
+  } else if (computerLogo) {
     document.body.classList.add("computer-catalog");
     document.querySelector(".snes-brand").href = "/#computers";
     const archive = document.querySelector(".snes-archive");
@@ -1610,7 +1821,7 @@ async function start() {
     }
   }
   heading.textContent = catalogLabel;
-  if (!key) {
+  if (!key && !arcade) {
     const plate = element("span", "", "snes-platform-logo");
     plate.dataset.platform = platform;
     const logo = element("img");
@@ -1643,6 +1854,7 @@ async function start() {
     if (!response.ok) throw new Error(payload.error || `Could not load the ${catalogLabel} retail catalog.`);
     const source = document.querySelector("#snes-source-link");
     source.href = payload.source.url;
+    if (arcade) document.querySelector(".snes-archive").href = source.href;
     source.textContent = payload.source.name;
     const license = document.querySelector("#snes-source-license");
     license.hidden = !payload.source.license;
@@ -1680,11 +1892,19 @@ async function start() {
           ...(release.productCodes || [])])].join(" ")),
     }));
     search.value = params.get("q") || "";
+    if (arcade) arcadeFilters(payload.summary);
     if (computerLogo) {
       search.placeholder = platform === "atarist" ? "Search titles, credits or subgenres" : "Search titles or credits";
       for (const market of Object.keys(payload.summary.markets).sort()) regionSelect.add(new Option(market, market));
       regionSelect.hidden = regionSelect.options.length < 3;
       originSelect.hidden = !games.some(game => game.arcadePort);
+      if (platform === "cpc") {
+        for (const format of ["ay", "ym"]) {
+          if (games.some(game => game.musicFormats.includes(format))) {
+            mediaSelect.add(new Option(`${format.toUpperCase()} files`, format));
+          }
+        }
+      }
       if (platform === "amiga") {
         for (const chipset of ["OCS", "ECS", "AGA"]) hardwareSelect.add(new Option(chipset, chipset));
         hardwareSelect.hidden = false;

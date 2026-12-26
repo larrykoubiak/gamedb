@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Retail catalog | GameDB</title>
-  <link rel="stylesheet" href="/styles.css?v=21">
-  <link rel="stylesheet" href="/retail.css?v=11">
+  <link rel="stylesheet" href="/styles.css?v=22">
+  <link rel="stylesheet" href="/retail.css?v=14">
   <link rel="stylesheet" href="/manual-reader.css">
-  <script src="/vgm/player.js?v=9" defer></script>
+  <script src="/vgm/player.js?v=10" defer></script>
   <script src="/vgm/soundtracks.js?v=6" defer></script>
   <script src="/artwork-viewer.js" defer></script>
   <script src="/manual-reader.js" defer></script>
-  <script src="/retail.js?v=45" defer></script>
+  <script src="/retail.js?v=49" defer></script>
 </head>
 <body class="snes-page">
   <nav class="snes-topbar" aria-label="Catalog navigation">
@@ -27,6 +27,12 @@
           <span class="sr-only">Search games</span>
           <input id="snes-search" type="search" placeholder="Search by title" autocomplete="off">
         </label>
+        <select id="arcade-maker" class="snes-hardware" aria-label="Manufacturer" hidden>
+          <option value="">All makers</option>
+        </select>
+        <select id="arcade-generation" class="snes-hardware" aria-label="Hardware generation" hidden>
+          <option value="">All generations</option>
+        </select>
         <select id="snes-hardware" class="snes-hardware" aria-label="Hardware" hidden>
           <option value="">All hardware</option>
         </select>

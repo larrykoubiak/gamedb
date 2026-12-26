@@ -878,3 +878,52 @@ body:has(#artwork-dialog[open]) { overflow: hidden; }
   --crop-width: 437;
   --crop-height: 224;
 }
+
+/* Shared arcade platform marks on the library matrix and catalog header. */
+.arcade-art[data-board] { overflow: hidden; }
+.arcade-art:is([data-board="namco10"], [data-board="konami573"], [data-board="hikaru"],
+    [data-board="cinematronics"], [data-board="deco32"], [data-board="pgm"],
+    [data-board="konamigx"], [data-board="konami-8bit"], [data-board="atarivector"],
+    [data-board^="zn"], [data-board="sonyzn"]) {
+  background: #282632;
+  --mark-color: #ede5d7;
+}
+.arcade-art[data-board] sup { color: var(--mark-color, #665d4b); }
+/* Wheel art has a transparent 600 × 375 canvas. Fit the lettering inside the plate. */
+.arcade-art img[src*="arcade-logo-wheel-"] {
+  width: 100%;
+  height: auto;
+  max-width: 4.1rem;
+}
+.arcade-art:is([data-board="atarisy"], [data-board="capcom-8bit"], [data-board="konami-8bit"],
+    [data-board="konamigx"], [data-board^="mid"], [data-board="seattle"]) img { max-width: 5rem; }
+.arcade-art:is([data-board="atarivector"], [data-board="atari-advanced"], [data-board^="namcos"],
+    [data-board^="namcon"], [data-board="vs"], [data-board="m62"], [data-board="m72"],
+    [data-board="m92"]) img { max-width: 7.6rem; }
+.arcade-art:is([data-board^="taito"], [data-board="pgm"], [data-board="aleck64"]) img { max-width: 3.7rem; }
+.arcade-art[data-board="taitofx1"] img { max-width: 8rem; }
+.arcade-art strong {
+  color: var(--mark-color, #172f59);
+  font: italic 900 1.06rem/.94 var(--font-sans);
+  letter-spacing: -.045em;
+  text-align: center;
+  text-wrap: balance;
+}
+.arcade-art img + strong { font-size: .9rem; }
+.arcade-art:has(img + strong) img { max-width: 4.5rem; max-height: 1.4rem; }
+.arcade-art:is([data-board="decocass"], [data-board="nss"], [data-board="pgm2"],
+    [data-board="superscaler"], [data-board="twin16"]) strong { color: #a7190a; }
+.arcade-art[data-board="superscaler"] strong {
+  font: 900 italic 1.13rem/.85 var(--book-serif);
+  letter-spacing: -.065em;
+  transform: skew(-9deg);
+  text-shadow: 1px 1px #fff5df;
+}
+.arcade-art:is([data-board="cv1k"], [data-board="mcr"], [data-board="igs-modern"],
+    [data-board="irem-modern"]) strong {
+  padding: .08rem .4rem;
+  border: 2px solid currentColor;
+  border-radius: .2rem;
+  font-family: var(--font-mono);
+  letter-spacing: .01em;
+}

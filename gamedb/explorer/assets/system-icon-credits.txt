@@ -1,5 +1,16 @@
 Retail catalog logos
 
+Arcade board wordmarks (arcade-logo-wheel-*.png) from dmmarti's system wheels.
+Original logos and trademarks belong to their respective owners.
+https://github.com/dmmarti/system_wheels_transparent/tree/63befceb34d2d3e2f7cad825ad00ff82cdb6d873
+
+Other arcade manufacturer and board wordmarks (arcade-logo-*.png), rendered as PNG
+from the Carbon theme by Rookervik and the Batocera theme contributors.
+Original logos and trademarks belong to their respective owners.
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+https://github.com/fabricecaruso/es-theme-carbon/tree/248ca99f15f8e023eae7fb6d220d165de327596b/art/logos
+
 Amstrad GX4000 original logo, rendered as PNG
 https://commons.wikimedia.org/wiki/File:Amstrad_GX4000_logo.svg
 

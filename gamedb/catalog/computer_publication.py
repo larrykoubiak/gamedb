@@ -100,16 +100,18 @@ def _album(album):
             artist = f"{first} {last}"
     assets = []
     for track in album["tracks"]:
-        native = track["format"] in {"sndh", "sid", "mod", "med", "sfx", "okt"}
+        chip = track["format"] in {"sndh", "sid", "ay", "ym"}
+        native = chip or track["format"] in {"mod", "med", "sfx", "okt"}
         if not native and not (track.get("replay") == "uade" and track.get("subsongs") and uade.eligible(track)):
             continue
         if not re.fullmatch("[0-9a-f]{64}", track["key"]):
             raise ValueError("Invalid soundtrack key")
         url = "/related-media/vgm/" + track["key"]
-        asset = {k: track[k] for k in ("name", "format", "subsongs", "defaultSubsong", "subsongDurationsMs")
+        asset = {k: track[k] for k in ("name", "title", "format", "subsongs", "defaultSubsong",
+                                       "subsongTitles", "subsongDurationsMs")
                  if k in track}
         asset.update(kind="track", url=url, artist=artist)
-        if track["format"] not in {"sndh", "sid"} and (count := track.get("subsongs")):
+        if not chip and (count := track.get("subsongs")):
             if not 1 <= count <= 1024:
                 raise ValueError("Invalid subtune count")
             numbers = track.get("subsongNumbers", list(range(1, count + 1)))

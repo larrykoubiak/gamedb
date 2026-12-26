@@ -124,6 +124,9 @@ function readSubsongInfo(bytes, format) {
   if (format === "sid" && bytes.length >= 118 && /^(PSID|RSID)/.test(magic)) {
     subsongs = (bytes[14] << 8) | bytes[15];
     firstSong = (bytes[16] << 8) | bytes[17];
+  } else if (format === "ay" && bytes.length >= 20 && String.fromCharCode(...bytes.subarray(0, 8)) === "ZXAYEMUL") {
+    subsongs = bytes[16] + 1;
+    firstSong = bytes[17] + 1;
   } else if (format === "nsf" && bytes.length >= 0x80 && magic === "NESM\x1a") {
     subsongs = bytes[6];
     firstSong = bytes[7];
@@ -134,8 +137,13 @@ function readSubsongInfo(bytes, format) {
   return {subsongs, defaultSubsong: firstSong > 0 && firstSong <= subsongs ? firstSong : 1};
 }
 
-function loadTrack(bytes, format, subsong, firstSong) {
+function loadTrack(bytes, format, subsong, {subsongs, defaultSubsong}) {
   return withDecoderBytes(bytes, (pointer, size) => {
+    // ZXTune numbers AY subpaths from zero. Single-song files have no subpath.
+    if (format === "ay" && subsongs) {
+      const path = subsongs > 1 ? `#${(subsong || defaultSubsong) - 1}` : "";
+      return decoder.load(pointer, size, path);
+    }
     if (subsong) return decoder.load(pointer, size, `#${subsong}`);
     // HES stores the zero-based starting track at offset five.
     if (format === "hes" && size >= 6) return decoder.load(pointer, size, `#${bytes[5] + 1}`);
@@ -145,7 +153,7 @@ function loadTrack(bytes, format, subsong, firstSong) {
       // ZXTune gives files with multiple songs a separate path for each song.
       const {tracks} = decoder.detect(pointer, size);
       if (!tracks.length) throw error;
-      const track = tracks.find(item => item.subpath === `#${firstSong}`) || tracks[0];
+      const track = tracks.find(item => item.subpath === `#${defaultSubsong}`) || tracks[0];
       return decoder.load(pointer, size, track.subpath);
     }
   });
@@ -159,7 +167,7 @@ async function openZXTune({url, format, libraries, sampleRate, subsong, defaultS
   decoder = module;
   const info = readSubsongInfo(bytes, format);
   if (format === "nsfe" && defaultSubsong > 0) info.defaultSubsong = defaultSubsong;
-  const track = loadTrack(bytes, format, subsong, info.defaultSubsong);
+  const track = loadTrack(bytes, format, subsong, info);
   let player, duration;
   try {
     await loadLibraries(track, libraries);

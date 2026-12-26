@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Browse GameDB’s home consoles, handhelds, and computers by manufacturer and era.">
+  <meta name="description" content="Browse GameDB’s home consoles, handhelds, computers and arcade boards by manufacturer and era.">
   <title>GameDB</title>
-  <link rel="stylesheet" href="/styles.css?v=21">
-  <link rel="stylesheet" href="/home.css?v=20">
-  <script src="/home.js?v=7" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=22">
+  <link rel="stylesheet" href="/home.css?v=23">
+  <script src="/home.js?v=8" defer></script>
 </head>
 <body class="catalog-home">
   <header class="home-bar">
@@ -16,6 +16,7 @@
       <div class="home-navigation">
         <a class="home-jump" href="#handhelds">Handhelds</a>
         <a class="home-jump" href="#computers">Computers</a>
+        <a class="home-jump" href="#arcade">Arcade</a>
         <a class="home-archive" href="/archive">V1 archive <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
@@ -870,6 +871,21 @@
           </tr>
         </tbody>
       </table>
+    </section>
+    <section class="catalog-section arcade-section" aria-labelledby="arcade">
+      <header class="catalog-heading">
+        <h2 id="arcade">Arcade</h2>
+        <a class="home-jump" href="/catalog/arcade">Browse all arcade titles →</a>
+        <span class="catalog-count"></span>
+      </header>
+      <table class="system-matrix arcade-matrix" role="table" aria-label="Arcade title counts by manufacturer and technology">
+        <colgroup><col class="maker-column"></colgroup>
+        <thead role="rowgroup">
+          <tr role="row"><th scope="col" role="columnheader">Manufacturer</th></tr>
+        </thead>
+        <tbody role="rowgroup"></tbody>
+      </table>
+      <nav class="arcade-machines" aria-label="Other arcade machines"></nav>
     </section>
   </main>
 </body>

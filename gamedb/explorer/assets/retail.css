@@ -635,9 +635,24 @@
   max-width: 45%;
 }
 .computer-catalog .snes-platform-logo:is([data-platform="amiga"], [data-platform="mo5"]) { background: #221f25; }
-.computer-catalog .snes-browse-controls { max-width: 70rem; flex-basis: 55rem; }
+:is(.computer-catalog, .arcade-catalog) .snes-browse-controls { max-width: 70rem; flex-basis: 55rem; }
 .computer-catalog .snes-hardware { flex-basis: 9rem; }
 .computer-catalog .snes-search { flex-basis: 15rem; }
+.arcade-catalog .snes-search { flex-basis: 11rem; }
+.arcade-catalog #arcade-maker { flex-basis: 9rem; }
+.arcade-catalog .snes-genre { flex-basis: 8rem; }
+.arcade-catalog :is(.snes-hardware, .snes-genre) { padding-inline: .5rem; }
+.arcade-catalog .snes-markets { flex-direction: column; }
+.arcade-catalog .snes-platform-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 10.25rem;
+  height: 3.15rem;
+  gap: .3rem;
+  --snes-logo-height: 2rem;
+}
+.arcade-catalog .snes-platform-logo img { min-width: 0; }
 .computer-catalog .snes-game-cover { aspect-ratio: 4 / 5; }
 .computer-catalog .snes-game-cover::before {
   width: 68%;
@@ -674,22 +689,22 @@
 .computer-releases summary { padding: .7rem 0; color: var(--accent-strong); cursor: pointer; font-size: .92rem; }
 .computer-releases .snes-facts { margin: .25rem 0 1rem; grid-template-columns: minmax(6rem, 11rem) minmax(0, 1fr); }
 @media (max-width: 56rem) {
-  .computer-catalog .snes-heading .snes-browse-controls {
+  :is(.computer-catalog, .arcade-catalog) .snes-heading .snes-browse-controls {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas: none;
     flex-basis: 100%;
   }
-  .computer-catalog .snes-browse-controls > * { grid-area: auto; width: 100%; }
-  .computer-catalog .snes-browse-controls .snes-search { grid-column: 1 / -1; }
-  .computer-catalog .snes-browse-controls .snes-pagination { display: none; }
+  :is(.computer-catalog, .arcade-catalog) .snes-browse-controls > * { grid-area: auto; width: 100%; }
+  :is(.computer-catalog, .arcade-catalog) .snes-browse-controls .snes-search { grid-column: 1 / -1; }
+  :is(.computer-catalog, .arcade-catalog) .snes-browse-controls .snes-pagination { display: none; }
   .computer-catalog .snes-browse-controls #snes-hardware[hidden] ~ #retail-region { grid-column: 1 / -1; }
   .computer-releases .snes-facts { grid-template-columns: 34% minmax(0, 1fr); }
 }
 @media (max-width: 32rem) {
   .computer-catalog .snes-topbar { padding-block: .55rem; row-gap: .45rem; }
   .computer-catalog #snes-back { order: 2; flex-basis: 100%; }
-  .computer-catalog .snes-browse-controls select { font-size: .875rem; }
+  :is(.computer-catalog, .arcade-catalog) .snes-browse-controls select { font-size: .875rem; }
 }
 
 .computer-releases .computer-disks thead th:nth-child(2) { width: 25%; }
@@ -718,3 +733,25 @@
 }
 .computer-releases table + table { margin-top: 1.25rem; }
 .computer-disks .disk-with-base { margin-top: .35rem; font-size: .82rem; }
+
+.arcade-catalog .snes-game-cover { aspect-ratio: 4 / 5; }
+.arcade-catalog .artwork-zoom { position: relative; }
+.arcade-releases caption select {
+  margin-inline-start: .7rem;
+  padding: .3rem .6rem;
+  font: 500 .85rem var(--font-sans);
+}
+.arcade-releases td:last-child div { display: flex; flex-wrap: wrap; gap: .1rem .7rem; }
+.arcade-releases td:last-child div + div { margin-top: .24rem; }
+.arcade-releases .arcade-set-match { background: var(--panel-selected); }
+@media (max-width: 54rem) {
+  .arcade-releases caption select { display: block; margin: .55rem 0 0; }
+  .arcade-releases tbody tr + tr { margin-top: .5rem; }
+  .arcade-releases tbody td:last-child { grid-column: 1 / -1; }
+  .arcade-releases tbody tr { grid-template-columns: minmax(0, .35fr) minmax(0, .65fr); }
+  .arcade-releases tbody td:nth-child(2) { grid-row: 1 / 3; grid-column: 2; }
+}
+@media (max-width: 40rem) {
+  .arcade-catalog .snes-art { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .arcade-catalog .snes-art figure:only-child { grid-column: 1 / -1; }
+}

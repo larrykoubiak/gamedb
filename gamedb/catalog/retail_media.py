@@ -442,6 +442,11 @@ def _launchbox_art(release, keys, images, *, country_markets=COUNTRY_MARKETS, ch
             }
 
 
+def launchbox_checksum_reviews():
+    return {(filename, review["previousCrc32"]): review["crc32"]
+            for filename, review in json.loads(LAUNCHBOX_IMAGE_CHECKSUMS.read_text(encoding="utf-8")).items()}
+
+
 def add_descriptions_and_art(connection, catalog, indexes, reference, *,
                              platforms=LAUNCHBOX_PLATFORMS, thumbnails=THUMBNAILS,
                              thumbnail_key="snes", country_markets=COUNTRY_MARKETS,
@@ -450,8 +455,7 @@ def add_descriptions_and_art(connection, catalog, indexes, reference, *,
     unavailable = set(reference.get("unavailableImages", ()))
     artwork_regions = {(record["archiveName"], record["kind"]): record
                        for record in reference.get("artworkRegions", ())}
-    checksum_reviews = {(filename, review["previousCrc32"]): review["crc32"]
-                        for filename, review in json.loads(LAUNCHBOX_IMAGE_CHECKSUMS.read_text(encoding="utf-8")).items()}
+    checksum_reviews = launchbox_checksum_reviews()
     launchbox_options = {"neutral_screens": True, "known_launchbox": known_launchbox} if include_unmatched else {}
     release_ids, images = _scope_launchbox(connection, catalog, reviewed, platforms=platforms, **launchbox_options)
     paths = _libretro_paths(indexes, thumbnails)

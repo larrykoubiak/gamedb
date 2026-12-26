@@ -91,6 +91,49 @@ class ExplorerTests(unittest.TestCase):
             self.assertIsNotNone(RETAIL_API.fullmatch(f"/api/{platform}-retail"))
         repository.locally_backed_retail_platforms.assert_called_once_with(set())
 
+    def test_arcade_matrix_combines_boards_per_maker_and_generation_when_published(self):
+        template = (ASSET_DIRECTORY / "index.html").read_bytes()
+        repository = Mock()
+        repository.published_retail_platforms.return_value = []
+        repository.locally_backed_retail_platforms.return_value = []
+        repository.systems.return_value = []
+        page = BeautifulSoup(_library_home(template, repository), "html.parser")
+        self.assertIsNone(page.select_one('.arcade-section, a[href="#arcade"]'))
+        repository.arcade_summary.assert_not_called()
+
+        repository.published_retail_platforms.return_value = ["arcade"]
+        repository.arcade_summary.return_value = {
+            "games": 12, "makers": {"sega": "Sega", "pinball": "Pinball"},
+            "boards": [
+                {"id": "superscaler", "label": "Super Scaler", "maker": "sega", "generation": "advanced", "games": 3},
+                {"id": "segasystem32", "label": "System 32", "maker": "sega", "generation": "advanced", "games": 2},
+                {"id": "naomi2", "label": "NAOMI 2", "maker": "sega", "generation": "modern", "games": 4},
+                {"id": "pinball-8bit", "label": "8-bit", "maker": "pinball", "generation": "8bit", "games": 3},
+            ],
+        }
+        page = BeautifulSoup(_library_home(template, repository), "html.parser")
+        repository.locally_backed_retail_platforms.assert_called_with(set())
+        self.assertIsNotNone(RETAIL_PAGE.fullmatch("/catalog/arcade"))
+        self.assertIsNotNone(RETAIL_API.fullmatch("/api/arcade-retail"))
+        self.assertIsNotNone(page.select_one('a[href="#arcade"]'))
+        self.assertEqual(page.select_one(".arcade-section .catalog-count").text, "12 titles")
+        self.assertEqual(page.select_one(".arcade-machines a")["href"], "/catalog/arcade?maker=pinball")
+        self.assertEqual(page.select_one(".arcade-matrix tbody th a")["href"], "/catalog/arcade?maker=sega")
+        self.assertEqual(page.select_one(".arcade-matrix thead a")["href"], "/catalog/arcade?generation=advanced")
+        scaler, naomi = page.select(".arcade-matrix .catalog-card")
+        self.assertEqual(scaler["href"], "/catalog/arcade?maker=sega&generation=advanced")
+        self.assertEqual(scaler.small.text, "5")
+        self.assertEqual(scaler.strong.text, "Super Scaler")
+        self.assertEqual(scaler.sup.text, "+1")
+        self.assertIn("Super Scaler, System 32", scaler["title"])
+        self.assertEqual(naomi["href"], "/catalog/arcade?maker=sega&generation=modern")
+        self.assertEqual(page.select_one(".arcade-matrix tbody th a").text, "Sega")
+        self.assertIsNone(page.select_one(".arcade-matrix th img"))
+        logo = naomi.select_one(".catalog-card-art img")
+        self.assertEqual(logo["src"], "/system-icons/arcade-logo-naomi2.png")
+        self.assertEqual(logo["alt"], "NAOMI 2")
+        self.assertTrue((ASSET_DIRECTORY / logo["src"].lstrip("/")).is_file())
+
     def test_pc98_family_keeps_both_archives_before_publication(self):
         repository = Mock()
         repository.published_retail_platforms.return_value = []

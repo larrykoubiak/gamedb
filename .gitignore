@@ -10,6 +10,7 @@ __pycache__/
 data/pgdata/
 data/rdb/
 data/libretro-database/
+data/libretro-thumbnails/catalog/arcade/
 data/media/
 
 .DS_Store
