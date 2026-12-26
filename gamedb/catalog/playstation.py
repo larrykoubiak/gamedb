@@ -8,6 +8,7 @@ from gamedb.vgm.inventory import BROWSER_AUDIO
 
 from . import retail
 from .disc_catalog import DISC_SYSTEMS, redump_archives
+from .genres import genre_values, read_genre_aliases
 from .playstation_dat import REGIONS, load_plan
 from .playstation_media import add_manuals, apply_reviewed_artwork, manual_inventory
 from .playstation_source import retail_list
@@ -88,6 +89,23 @@ def add_pressings(catalog, archives, reviews):
             claimed.add(archive["signature"])
 
 
+def normalize_playstation_genres(catalog):
+    """Use the shared genre labels for the release details and browse fallback."""
+    aliases = read_genre_aliases(PROJECT_ROOT / "reference/genre_aliases.csv")
+    for game in catalog["games"]:
+        genres = {genre for value in game.get("genres") or ()
+                  for genre in genre_values(value, "libretro-database", aliases)}
+        for release in game["releases"]:
+            if value := release.get("genre"):
+                source = release.get("source", {}).get("name")
+                provider = "game-rave" if source == "Game-Rave" else "libretro-database"
+                mapped = genre_values(value, provider, aliases)
+                release["genre"] = "; ".join(mapped)
+                genres.update(mapped)
+        if genres:
+            game["genres"] = sorted(genres)
+
+
 def seed_playstation(report=None, *, publish_catalog=False, sources=None, world=None):
     plan = load_plan(world) if world else None
     markets = {**MARKETS, **REGIONS} if plan else MARKETS
@@ -118,6 +136,7 @@ def seed_playstation(report=None, *, publish_catalog=False, sources=None, world=
                 raise ValueError("No complete international pressings matched the export. Run without --publish for an audit.")
             retail.summarize_matches(catalog, len(archives) + audit["eligibleArchives"], markets)
             catalog["summary"]["world"] = {k: len(v) if isinstance(v, (list, dict)) else v for k, v in audit.items()}
+        normalize_playstation_genres(catalog)
         catalog["summary"]["metadata"] = retail.enrichment_coverage(catalog, markets)
         catalog["summary"]["soundtracks"] = add_soundtracks(
             connection, catalog, platform=SYSTEM, secondary_platform=None,

@@ -1,7 +1,13 @@
-"""Reviewed genre aliases shared by both metadata providers."""
+"""Reviewed genre aliases shared by the metadata providers."""
 import csv
 import re
 import unicodedata
+
+
+_GENRE_SEPARATORS = {
+    'libretro-database': r';|(?<=\s)/|/(?=\s)',
+    'game-rave': r'[;,]|(?<=\s)/|/(?=\s)',
+}
 
 
 def genre_key(value):
@@ -23,9 +29,8 @@ def read_genre_aliases(path):
 
 
 def genre_values(value, provider, aliases):
-    # LaunchBox uses semicolons; RDB also has explicit spaced-slash lists.
-    # Keep hierarchy colons and embedded slashes (Copy/Backup) intact.
-    parts = re.split(r';|\s+/\s+', value) if provider == 'libretro-database' else value.split(';')
+    # Keep hierarchy colons and embedded slashes such as Copy/Backup intact.
+    parts = re.split(_GENRE_SEPARATORS.get(provider, ';'), value)
     return sorted({aliases.get(genre_key(part), part.strip())
                    for part in parts if part.strip()})
 

@@ -166,8 +166,6 @@ def add_world(connection, catalog, plan, thumbs, thumbnails, reference):
                              platforms={"Sony Playstation"}, thumbnails=thumbnails, thumbnail_key="playstation",
                              country_markets=COUNTRIES, include_unmatched=True, known_launchbox=known)
     apply_supplements(games, plan, set(reference.get("unavailableImages", [])))
-    for game in games:
-        game["genres"] = sorted({r["genre"] for r in game["releases"] if r.get("genre")})
     linked = merge_games(catalog, games, index, plan["titleIds"])
     catalog["releaseSources"] = plan["sources"]
     catalog["source"]["revision"] = sha256(

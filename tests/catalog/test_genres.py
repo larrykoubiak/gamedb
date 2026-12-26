@@ -30,6 +30,8 @@ class GenreTests(unittest.TestCase):
     def test_rdb_lists_and_explicit_hierarchy_aliases(self):
         self.assertEqual(genre_values('Board / Card', 'libretro-database', self.aliases),
                          ['Board Game', 'Card Game'])
+        self.assertEqual(genre_values('Board /Shogi; Mahjong/ Card', 'libretro-database', self.aliases),
+                         ['Board Game', 'Card Game', 'Mahjong', 'Shogi'])
         self.assertEqual(genre_values('Arcade: Shoot-em-up', 'libretro-database', self.aliases),
                          ["Shoot 'em Up"])
 

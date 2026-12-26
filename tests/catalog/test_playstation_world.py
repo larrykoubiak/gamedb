@@ -9,6 +9,7 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
 from gamedb.catalog.disc_translations import _reviewed_bases
+from gamedb.catalog.playstation import normalize_playstation_genres
 from gamedb.catalog.playstation_dat import disc_sets, load_plan, prepare, read_dat
 from gamedb.catalog.playstation_supplement import (
     ARTWORK,
@@ -50,6 +51,23 @@ class PlaystationWorldTests(unittest.TestCase):
             dat_game(self.tree, name)
         ET.ElementTree(self.tree).write(self.dat)
         return read_dat(self.dat, reviews)[0]
+
+    def test_published_genres_share_aliases_across_regional_sources(self):
+        catalog = {"games": [{"genres": ["Educational"], "releases": [
+            {"source": {"name": "Game-Rave"}, "genre": "Role Playing Game, Platformer"},
+            {"source": {"name": "Redump"}, "genre": "Role-playing (RPG); Board /Shogi"},
+        ]}, {"releases": [{"source": {"name": "Redump"}}]}]}
+
+        normalize_playstation_genres(catalog)
+
+        game, unclassified = catalog["games"]
+        self.assertEqual(game["genres"], ["Board Game", "Education", "Platform", "Role-Playing", "Shogi"])
+        self.assertEqual([release["genre"] for release in game["releases"]],
+                         ["Platform; Role-Playing", "Board Game; Role-Playing; Shogi"])
+        self.assertNotIn("genres", unclassified)
+        before = json.dumps(catalog)
+        normalize_playstation_genres(catalog)
+        self.assertEqual(json.dumps(catalog), before)
 
     def test_parse_scope_and_preserve_shared_regions(self):
         dat_game(self.tree, "Demo (Japan)", "Demos")
